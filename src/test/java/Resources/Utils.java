@@ -61,6 +61,10 @@ public RequestSpecification requestSpecification() throws IOException {
             throw new RuntimeException("Response is not JSON: " + resp);
         }
 
-        return js.get(key).toString();
+        Object value = js.get(key);
+        if (value == null) {
+            return null;  // Return null instead of throwing NPE
+        }
+        return value.toString();
     }
 }
