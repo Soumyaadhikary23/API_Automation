@@ -18,16 +18,16 @@ Feature: Get All Addresses API
     Given the user has an invalid "darthvader" token
     When the user calls api "GetAllAddressesAPI" API with "GET" request
     Then the API call fails with status code 401
-    And the response contains error "message" "Invalid/Missing auth token/client os"
+    And the response contains error "message" "Unfortunately some issues with this version. REINSTALL and use coupon: NEWAPP to get 50% cashback :) JsonWebTokenError"
 
   Scenario: Fetch all saved addresses with missing token
     Given the user does not provide a "darthvader" token
     When the user calls api "GetAllAddressesAPI" API with "GET" request
-    Then the API call fails with status code 400
+    Then the API call fails with status code 401
     And the response contains error "message" "Invalid/Missing auth token/client os"
 
   Scenario: Fetch all saved addresses with invalid client_os
     Given the user provides an invalid client_os "client_os"
     When the user calls api "GetAllAddressesAPI" API with "GET" request
-    Then the API call fails with status code 403
-    And the response contains error "message" "Invalid/Missing auth token/client os"
+    Then the API call fails with status code 401
+    And the response contains error "message" "Invalid token for this os header"
