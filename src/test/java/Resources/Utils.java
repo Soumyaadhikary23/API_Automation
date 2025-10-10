@@ -17,23 +17,24 @@ import java.util.Properties;
 public class Utils {
   public static   RequestSpecification req;
     ResponseSpecification respSpec;
+    private static PrintStream log;
 
 public RequestSpecification requestSpecification() throws IOException {
-
-    if(req == null) {
-        PrintStream log = new PrintStream(Files.newOutputStream(Paths.get("logging.txt")));
-        req = new RequestSpecBuilder().setBaseUri(getGlobalValue("baseURL"))
-                .addQueryParam("app_version", getGlobalValue("appversion"))
-                .addQueryParam("device_id", getGlobalValue("deviceid"))
-                .addQueryParam("client_os", getGlobalValue("clientOS"))
-                .addFilter(RequestLoggingFilter.logRequestTo(log))
-                .addFilter(ResponseLoggingFilter.logResponseTo(log))
-                .addHeader("Content-Type", "application/json")
-                .addHeader("Client-Os", getGlobalValue("clientOS")).build();
-        return req;
+    // Initialize log only once
+    if(log == null) {
+        log = new PrintStream(Files.newOutputStream(Paths.get("logging.txt")));
     }
+    
+    // Always create a fresh RequestSpecification to avoid token conflicts
+    req = new RequestSpecBuilder().setBaseUri(getGlobalValue("baseURL"))
+            .addQueryParam("app_version", getGlobalValue("appversion"))
+            .addQueryParam("device_id", getGlobalValue("deviceid"))
+            .addQueryParam("client_os", getGlobalValue("clientOS"))
+            .addFilter(RequestLoggingFilter.logRequestTo(log))
+            .addFilter(ResponseLoggingFilter.logResponseTo(log))
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Client-Os", getGlobalValue("clientOS")).build();
     return req;
-
     }
 
     public ResponseSpecification responseSpecification() {

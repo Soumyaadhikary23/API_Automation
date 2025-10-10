@@ -3,7 +3,6 @@ package StepDefinations;
 import Resources.Enum;
 import Resources.TokenManager;
 import Resources.Utils;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -74,6 +73,16 @@ public class GetALLAddress_StepDefination extends Utils {
                     .queryParam("darthvader", TokenManager.getToken())
                     .queryParam("brand_id", "134")
                     .queryParam("client_os", "eatsure");
+        }
+
+        @Then("the API call fails with status code {int}")
+        public void theAPICallFailsWithStatusCode(int statusCode) {
+            assertEquals(response.getStatusCode(), statusCode);
+        }
+
+        @And("the response contains error {string} {string}")
+        public void theResponseContainsError(String key, String expectedValue) {
+            assertEquals(getJsonPath(response, key), expectedValue);
         }
     }
 
