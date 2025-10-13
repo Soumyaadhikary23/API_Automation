@@ -1,16 +1,14 @@
-package StepDefinations;
+package com.rebelfoods.eatsure.stepDefinition;
 
-import Resources.TokenManager;
-import Resources.Utils;
+import com.rebelfoods.eatsure.utils.TokenManager;
+import com.rebelfoods.eatsure.utils.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
-import java.io.IOException;
-
 import static io.restassured.RestAssured.given;
-import static org.junit.Assert.assertEquals;
+import static org.testng.Assert.assertEquals;
 
 public class GetALLAddress_StepDefination extends Utils {
 

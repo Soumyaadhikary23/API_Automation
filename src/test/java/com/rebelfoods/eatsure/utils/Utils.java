@@ -1,4 +1,4 @@
-package Resources;
+package com.rebelfoods.eatsure.utils;
 
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.builder.ResponseSpecBuilder;
@@ -90,10 +90,9 @@ public RequestSpecification requestSpecification() throws IOException {
 
     public static String getGlobalValue(String key) throws IOException {
         Properties prop = new Properties();
-        FileInputStream fis = new FileInputStream("D:\\INTELIJE\\EatsureTestApi\\src\\test\\java\\Resources\\Global.properties");
+        FileInputStream fis = new FileInputStream("src/test/java/resources/global.properties");
         prop.load(fis);
-       return prop.getProperty(key);
-
+        return prop.getProperty(key);
     }
 
     public String getJsonPath(Response response, String key){

@@ -1,8 +1,8 @@
-package StepDefinations;
+package com.rebelfoods.eatsure.stepDefinition;
 
-import Resources.Enum;
-import Resources.TestDataBuild;
-import Resources.Utils;
+import com.rebelfoods.eatsure.utils.Enum;
+import com.rebelfoods.eatsure.utils.TestDataBuild;
+import com.rebelfoods.eatsure.utils.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -13,7 +13,7 @@ import io.restassured.specification.RequestSpecification;
 import java.io.IOException;
 
 import static io.restassured.RestAssured.given;
-import static org.testng.AssertJUnit.assertEquals;
+import static org.testng.Assert.assertEquals;
 
 public class loginwithOTP_Stepdefination extends Utils {
 

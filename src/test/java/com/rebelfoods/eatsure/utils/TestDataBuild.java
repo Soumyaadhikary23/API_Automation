@@ -1,11 +1,9 @@
-package Resources;
-
-import pojo.GenerateOTP;
-import pojo.VerifyOTP;
+package com.rebelfoods.eatsure.utils;
 
 import java.io.IOException;
 
-import static Resources.Utils.getGlobalValue;
+import com.rebelfoods.eatsure.pojo.GenerateOTP;
+import com.rebelfoods.eatsure.pojo.VerifyOTP;
 
 public class TestDataBuild {
 
@@ -24,12 +22,12 @@ public class TestDataBuild {
 
     public VerifyOTP VerifyOTPPayload(String otp) throws IOException {
         VerifyOTP vo = new VerifyOTP();
-        vo.setDevice_id(getGlobalValue("deviceid"));
+        vo.setDevice_id(Utils.getGlobalValue("deviceid"));
         vo.setOtp(otp);
         vo.setBrand_id("134");
         vo.setClient_source("13");
         vo.setDialing_code("91");
-        vo.setPhone_number("8240334514");
+        vo.setPhone_number("7059920149");
         vo.setWhatsapp_opt_in("1");
         vo.setConsent_source("App");
 

@@ -1,17 +1,26 @@
-package StepDefinations;
+package com.rebelfoods.eatsure.hooks;
 
-import Resources.TokenManager;
+import com.rebelfoods.eatsure.stepDefinition.GetALLAddress_StepDefination;
+import com.rebelfoods.eatsure.stepDefinition.GetCustomerAllDetails_StepDefination;
+import com.rebelfoods.eatsure.stepDefinition.loginwithOTP_Stepdefination;
+import com.rebelfoods.eatsure.utils.TokenManager;
+import com.rebelfoods.eatsure.utils.Utils;
+
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.BeforeAll;
-
-import static Resources.Utils.getGlobalValue;
+import io.qameta.allure.restassured.AllureRestAssured;
+import io.restassured.RestAssured;
 
 public class Hooks {
 
+    @BeforeAll
+    public static void beforeAll() {
+        RestAssured.filters(new AllureRestAssured());
+    }
 
     @Before(order = 0)
-    public  void ensureTokenGenerated() throws Exception {
+    public void ensureTokenGenerated() throws Exception {
         String token = TokenManager.getToken();
         System.out.println("Token available before scenario: " + token);
     }
@@ -30,7 +39,8 @@ public class Hooks {
     @Before("@VerifyOTP_Negative")
     public void beforeNegativeOTP() throws Exception {
         loginwithOTP_Stepdefination ls = new loginwithOTP_Stepdefination();
-        ls.generateOTPPayloadWith(getGlobalValue("mobile_number"), "sms");
+        ls.generateOTPPayloadWith(Utils.getGlobalValue("mobile_number"), "sms");
         ls.userCallSAPIWithHttpRequest("GenerateOTPAPI", "POST");
     }
+
 }

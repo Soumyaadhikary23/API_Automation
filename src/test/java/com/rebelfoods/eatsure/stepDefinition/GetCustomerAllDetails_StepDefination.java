@@ -1,7 +1,7 @@
-package StepDefinations;
+package com.rebelfoods.eatsure.stepDefinition;
 
-import Resources.TokenManager;
-import Resources.Utils;
+import com.rebelfoods.eatsure.utils.TokenManager;
+import com.rebelfoods.eatsure.utils.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.restassured.response.Response;
@@ -10,7 +10,7 @@ import io.restassured.specification.RequestSpecification;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
-import static org.junit.Assert.*;
+import static org.testng.Assert.*;
 
 public class GetCustomerAllDetails_StepDefination extends Utils {
 
@@ -37,30 +37,30 @@ public class GetCustomerAllDetails_StepDefination extends Utils {
     @And("the response contains customer details with {string}")
     public void theResponseContainsCustomerDetailsWith(String key) {
         String value = getJsonPath(response, key);
-        assertNotNull("Customer " + key + " should not be null", value);
-        assertFalse("Customer " + key + " should not be empty", value.isEmpty());
+        assertNotNull(value, "Customer " + key + " should not be null");
+        assertFalse(value.isEmpty(), "Customer " + key + " should not be empty");
     }
 
     @And("the response contains customer {string}")
     public void theResponseContainsCustomer(String key) {
         String value = getJsonPath(response, key);
-        assertNotNull("Customer " + key + " should not be null", value);
-        assertFalse("Customer " + key + " should not be empty", value.isEmpty());
+        assertNotNull(value, "Customer " + key + " should not be null");
+        assertFalse(value.isEmpty(), "Customer " + key + " should not be empty");
     }
 
     @And("the response contains customer {string} array")
     public void theResponseContainsCustomerArray(String key) {
         String locations = getJsonPath(response, key);
-        assertNotNull("Customer " + key + " array should not be null", locations);
+        assertNotNull(locations, "Customer " + key + " array should not be null");
         
         // Verify it's an array by checking if it starts with '['
-        assertTrue("Response should contain " + key + " array", 
-                   locations.startsWith("[") || response.jsonPath().getList(key) != null);
+        assertTrue(locations.startsWith("[") || response.jsonPath().getList(key) != null,
+                   "Response should contain " + key + " array");
         
         // Verify array is not empty
         List<Object> locationList = response.jsonPath().getList(key);
-        assertNotNull("Location list should not be null", locationList);
-        assertTrue("Location array should contain at least one address", locationList.size() > 0);
+        assertNotNull(locationList, "Location list should not be null");
+        assertTrue(locationList.size() > 0, "Location array should contain at least one address");
         
         System.out.println("Total addresses found: " + locationList.size());
     }

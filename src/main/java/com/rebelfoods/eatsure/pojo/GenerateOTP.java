@@ -1,4 +1,4 @@
-package pojo;
+package com.rebelfoods.eatsure.pojo;
 
 public class GenerateOTP {
 

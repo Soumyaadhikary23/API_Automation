@@ -36,3 +36,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Allure ###
+allure-results
+allure-report
+logging.txt
+
+
+.vscode
+.idea

@@ -1,14 +1,14 @@
-package StepDefinations;
+package com.rebelfoods.eatsure.stepDefinition;
 
-import Resources.Enum;
-import Resources.Utils;
+import static org.testng.Assert.assertEquals;
+
+import com.rebelfoods.eatsure.utils.Utils;
+
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
-
-import static org.junit.Assert.assertEquals;
 
 /**
  * Common step definitions shared across multiple feature files
@@ -21,34 +21,34 @@ public class CommonStepDefinitions extends Utils {
         // Priority: GetCustomerAllDetails first, then GetALLAddress
         // This ensures the most recently set request is used
         RequestSpecification request = null;
-        
+
         if (GetCustomerAllDetails_StepDefination.request != null) {
             request = GetCustomerAllDetails_StepDefination.request;
         } else if (GetALLAddress_StepDefination.request != null) {
             request = GetALLAddress_StepDefination.request;
         }
-        
+
         if (request == null) {
             throw new IllegalStateException("No request specification found. Ensure a Given step has been executed.");
         }
-        
+
         return request;
     }
 
     private Response getResponse() {
         // Priority: GetCustomerAllDetails first, then GetALLAddress
         Response response = null;
-        
+
         if (GetCustomerAllDetails_StepDefination.response != null) {
             response = GetCustomerAllDetails_StepDefination.response;
         } else if (GetALLAddress_StepDefination.response != null) {
             response = GetALLAddress_StepDefination.response;
         }
-        
+
         if (response == null) {
             throw new IllegalStateException("No response found. Ensure a When step has been executed.");
         }
-        
+
         return response;
     }
 
@@ -60,7 +60,7 @@ public class CommonStepDefinitions extends Utils {
 
     @When("the user calls api {string} API with {string} request")
     public void theUserCallsApiAPIWithRequest(String resource, String method) {
-        Resources.Enum resourceApi = Enum.valueOf(resource);
+        com.rebelfoods.eatsure.utils.Enum resourceApi = com.rebelfoods.eatsure.utils.Enum.valueOf(resource);
         RequestSpecification request = getRequest();
 
         Response response;
@@ -71,7 +71,7 @@ public class CommonStepDefinitions extends Utils {
         } else {
             throw new IllegalArgumentException("Unsupported HTTP method: " + method);
         }
-        
+
         setResponse(response);
     }
 
