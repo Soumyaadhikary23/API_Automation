@@ -1,12 +1,9 @@
 package StepDefinations;
 
-import Resources.Enum;
 import Resources.TokenManager;
 import Resources.Utils;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
 
@@ -39,22 +36,7 @@ public class GetALLAddress_StepDefination extends Utils {
 
         }
 
-        @When("the user calls api {string} API with {string} request")
-        public void theUserCallsApiAPIWithRequest(String resource, String method) {
-            Resources.Enum resourceApi= Enum.valueOf(resource);
-
-            if(method.equalsIgnoreCase("POST"))
-                response= request.when().post(resourceApi.getResource());
-            else if(method.equalsIgnoreCase("GET")){
-                response= request.when().get(resourceApi.getResource());
-            }
-
-        }
-
-        @Then("the API call is successful with status code {int}")
-        public void theAPICallIsSuccessfulWithStatusCode(int statusCode) {
-            assertEquals(response.getStatusCode(), statusCode);
-        }
+        // Moved to CommonStepDefinitions.java to avoid duplication
 
         @And("the response contains a list of saved addresses")
         public void theResponseContainsAListOfSavedAddresses() {
@@ -104,15 +86,7 @@ public class GetALLAddress_StepDefination extends Utils {
                     .queryParam("brand_id", "134");
         }
 
-        @Then("the API call fails with status code {int}")
-        public void theAPICallFailsWithStatusCode(int statusCode) {
-            assertEquals(response.getStatusCode(), statusCode);
-        }
-
-        @And("the response contains error {string} {string}")
-        public void theResponseContainsError(String key, String expectedValue) {
-            assertEquals(getJsonPath(response, key), expectedValue);
-        }
+        // Moved to CommonStepDefinitions.java to avoid duplication
     }
 
 
