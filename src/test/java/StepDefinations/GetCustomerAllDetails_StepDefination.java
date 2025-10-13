@@ -19,22 +19,13 @@ public class GetCustomerAllDetails_StepDefination extends Utils {
 
     @Given("the user has a valid {string} token for customer details")
     public void theUserHasAValidTokenForCustomerDetails(String arg0) throws Exception {
+        // Use the new customerRequestSpecification with all common parameters
         String token = TokenManager.getToken();
-        request = given().log().all().spec(requestSpecification())
-                .header("darthvader", token)
-                .header("Client-Source", "13")
-                .header("Brand-Id", "134")
-                .header("App-Version", getGlobalValue("appversion"))
-                .header("device_id", getGlobalValue("deviceid"))
+        request = given().log().all().spec(customerRequestSpecification(token))
+                // Add API-specific headers
                 .header("latitude", "19.01352")
                 .header("longitude", "73.030255")
-                .queryParam("darthvader", token)
-                .queryParam("brand_id", "134")
-                .queryParam("Brand-Id", "134")
-                .queryParam("Client-Os", getGlobalValue("clientOS"))
-                .queryParam("client_source", "13")
-                .queryParam("platform", getGlobalValue("clientOS"))
-                .queryParam("version_code", getGlobalValue("appversion"))
+                // Add API-specific query parameters
                 .queryParam("gcm_id", "fRJ4W7_YRwq4P_8lPFhR0K:APA91bHrjyuG9EB2ahaixv-6Mn0k4n0BssjdQTHZ0zrf9KuALer2UlT1geu1rpUOHewMcMjdyVHRgSMIUAXPvo3it5CKpsBhn-tRmiTh9-vj9XaXbPSok5c")
                 .queryParam("check_force_update", "0")
                 .queryParam("send_plotline_events", "1")
@@ -77,25 +68,21 @@ public class GetCustomerAllDetails_StepDefination extends Utils {
     @Given("the user has an invalid {string} token for customer details")
     public void theUserHasAnInvalidTokenForCustomerDetails(String arg0) throws Exception {
         String invalidToken = TokenManager.getToken() + "invalid";
-        request = given().log().all().spec(requestSpecification())
-                .header("darthvader", invalidToken)
-                .header("Client-Source", "13")
-                .header("Brand-Id", "134")
+        request = given().log().all().spec(customerRequestSpecification(invalidToken))
                 .header("latitude", "19.01352")
-                .header("longitude", "73.030255")
-                .queryParam("darthvader", invalidToken)
-                .queryParam("brand_id", "134");
+                .header("longitude", "73.030255");
     }
 
     @Given("the user does not provide a {string} token for customer details")
     public void theUserDoesNotProvideATokenForCustomerDetails(String arg0) throws Exception {
+        // Use basic requestSpecification without token
         request = given().log().all().spec(requestSpecification())
                 .header("Client-Source", "13")
                 .header("Brand-Id", "134")
                 .header("latitude", "19.01352")
                 .header("longitude", "73.030255")
                 .queryParam("brand_id", "134");
-        // No darthvader token provided
+        // No darthvader token provided - this is the test scenario
     }
 
     @Given("the user provides an invalid client_os for customer details")

@@ -18,22 +18,9 @@ public class GetALLAddress_StepDefination extends Utils {
     public static Response response;
         @Given("the user has a valid {string} token")
         public void theUserHasAValidToken(String arg0) throws Exception {
-            // Write code here that turns the phrase above into concrete actions
+            // Use the new customerRequestSpecification with all common parameters
             String token = TokenManager.getToken();
-            request = given().log().all().spec(requestSpecification())
-                    .header("darthvader", token)  // Token as header (CRITICAL!)
-                    .header("Client-Source", "13")
-                    .header("Brand-Id", "134")
-                    .header("App-Version", getGlobalValue("appversion"))
-                    .header("device_id", getGlobalValue("deviceid"))
-                    .queryParam("darthvader", token)  // Token as query param
-                    .queryParam("brand_id", "134")
-                    .queryParam("Brand-Id", "134")
-                    .queryParam("Client-Os", getGlobalValue("clientOS"))
-                    .queryParam("client_source", "13")
-                    .queryParam("platform", getGlobalValue("clientOS"))
-                    .queryParam("version_code", getGlobalValue("appversion"));
-
+            request = given().log().all().spec(customerRequestSpecification(token));
         }
 
         // Moved to CommonStepDefinitions.java to avoid duplication
@@ -49,13 +36,7 @@ public class GetALLAddress_StepDefination extends Utils {
         @Given("the user has an invalid {string} token")
         public void theUserHasAnInvalidToken(String arg0) throws Exception {
             String invalidToken = TokenManager.getToken() + "ertt";
-            request = given().spec(requestSpecification())
-                    .header("darthvader", invalidToken)
-                    .header("Client-Source", "13")
-                    .header("Brand-Id", "134")
-                    .queryParam("darthvader", invalidToken)
-                    .queryParam("brand_id", "134");
-
+            request = given().spec(customerRequestSpecification(invalidToken));
         }
 
         @Given("the user does not provide a {string} token")
