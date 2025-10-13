@@ -1,0 +1,71 @@
+package com.rebelfoods.eatsure.stepDefinition;
+
+import com.rebelfoods.eatsure.utils.TokenManager;
+import com.rebelfoods.eatsure.utils.Utils;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Given;
+import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
+
+import static io.restassured.RestAssured.given;
+import static org.testng.Assert.assertEquals;
+
+public class GetALLAddress_StepDefination extends Utils {
+
+    public static RequestSpecification request;
+    public static Response response;
+        @Given("the user has a valid {string} token")
+        public void theUserHasAValidToken(String arg0) throws Exception {
+            // Use the new customerRequestSpecification with all common parameters
+            String token = TokenManager.getToken();
+            request = given().log().all().spec(customerRequestSpecification(token));
+        }
+
+        // Moved to CommonStepDefinitions.java to avoid duplication
+
+        @And("the response contains a list of saved addresses")
+        public void theResponseContainsAListOfSavedAddresses() {
+            // Write code here that turns the phrase above into concrete actions
+            // The API returns "location" key, not "addresses"
+            String locations = getJsonPath(response, "location");
+            assertEquals(locations != null && !locations.isEmpty(), true);
+        }
+
+        @Given("the user has an invalid {string} token")
+        public void theUserHasAnInvalidToken(String arg0) throws Exception {
+            String invalidToken = TokenManager.getToken() + "ertt";
+            request = given().spec(customerRequestSpecification(invalidToken));
+        }
+
+        @Given("the user does not provide a {string} token")
+        public void theUserDoesNotProvideAToken(String arg0) throws Exception {
+            request = given().spec(requestSpecification())
+                    .header("Client-Source", "13")
+                    .header("Brand-Id", "134")
+                    .queryParam("brand_id", "134");
+                    // No darthvader token provided - this is the test scenario
+
+        }
+
+        @Given("the user provides an invalid client_os {string}")
+        public void theUserProvidesAnInvalid(String arg0) throws Exception {
+            String token = TokenManager.getToken();
+            // Don't use requestSpecification() to avoid duplicate client_os
+            request = given().log().all()
+                    .baseUri(getGlobalValue("baseURL"))
+                    .header("Content-Type", "application/json")
+                    .header("Client-Os", "eatsure_android")
+                    .header("darthvader", token)
+                    .header("Client-Source", "13")
+                    .header("Brand-Id", "134")
+                    .queryParam("app_version", getGlobalValue("appversion"))
+                    .queryParam("device_id", getGlobalValue("deviceid"))
+                    .queryParam("client_os", "eatsure")  // Invalid client_os
+                    .queryParam("darthvader", token)
+                    .queryParam("brand_id", "134");
+        }
+
+        // Moved to CommonStepDefinitions.java to avoid duplication
+    }
+
+
