@@ -20,7 +20,7 @@ public class Utils {
     private static PrintStream log;
 
 public RequestSpecification requestSpecification() throws IOException {
-    // Initialize log only once 1
+
     if(log == null) {
         log = new PrintStream(Files.newOutputStream(Paths.get("logging.txt")));
     }
