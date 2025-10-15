@@ -21,7 +21,7 @@ Body:
     "communication_channel": "sms"
 }
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:24:56 GMT
+Date: Mon, 13 Oct 2025 13:45:21 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 106
 Connection: keep-alive
@@ -32,12 +32,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361896672
-watchdog_cr_id: rkWhTO5Txe
+watchdog_init: 1760363120932
+watchdog_cr_id: HkKuMF5peg
 watchdog_path: /v3/customer/generate_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
 X-Content-Type-Options: nosniff
 ETag: W/"6a-7b1e161"
-X-Response-Time: 25.689ms
+X-Response-Time: 126.184ms
 
 {
     "message": "Success",
@@ -66,7 +66,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:24:57 GMT
+Date: Mon, 13 Oct 2025 13:45:22 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 12
 Connection: keep-alive
@@ -77,15 +77,15 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361897120
-watchdog_cr_id: B1-Z2pd9pgl
+watchdog_init: 1760363122058
+watchdog_cr_id: rJ9OGYc6eg
 watchdog_path: /v1/customer/get_otp_by_phone_number.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&phone_number=8240334514&anakin=eab8102088f011e894012940773d1c99
 X-Content-Type-Options: nosniff
-ETag: W/"c-6e13279b"
-X-Response-Time: 6.273ms
+ETag: W/"c-e8ceccf8"
+X-Response-Time: 10.946ms
 
 {
-    "otp": 9028
+    "otp": 6048
 }
 Request method:	POST
 Request URI:	https://thanos.qa.faasos.io/v3/customer/verify_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
@@ -105,7 +105,7 @@ Body:
 {
     "device_id": "859a0b78fabfa8c7",
     "phone_number": "8240334514",
-    "otp": "9028",
+    "otp": "6048",
     "dialing_code": "91",
     "whatsapp_opt_in": "1",
     "brand_id": "134",
@@ -114,7 +114,7 @@ Body:
     "send_plotline_events": null
 }
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:24:57 GMT
+Date: Mon, 13 Oct 2025 13:45:22 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 1016368
 Connection: keep-alive
@@ -125,12 +125,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361897241
-watchdog_cr_id: BkzZ3adcaxe
+watchdog_init: 1760363122157
+watchdog_cr_id: r1equMK5axx
 watchdog_path: /v3/customer/verify_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
 X-Content-Type-Options: nosniff
-ETag: W/"Aqge40OR2ZvpIQW7TN8X7g=="
-X-Response-Time: 116.353ms
+ETag: W/"U9x2Mq0kL6Vw3Oj5QlfKHA=="
+X-Response-Time: 170.210ms
 
 {
     "message": "Success",
@@ -139,8 +139,8 @@ X-Response-Time: 116.353ms
         "message": "otp verified successfully",
         "customer": {
             "events": null,
-            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0",
-            "expiry": 1765545897,
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg",
+            "expiry": 1765547122,
             "id": 10022199,
             "phone_number": "8240334514",
             "name": "Sam Adhikary",
@@ -148,7 +148,7 @@ X-Response-Time: 116.353ms
             "status": "approved",
             "is_email_verified": 2,
             "created_at": "2021-06-09T12:11:00.000Z",
-            "updated_at": "2025-10-13T12:38:12.000Z",
+            "updated_at": "2025-10-13T13:25:00.000Z",
             "location": [
                 {
                     "id": 41706151,
@@ -21623,8 +21623,8 @@ X-Response-Time: 116.353ms
     },
     "customer": {
         "events": null,
-        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0",
-        "expiry": 1765545897,
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg",
+        "expiry": 1765547122,
         "id": 10022199,
         "phone_number": "8240334514",
         "name": "Sam Adhikary",
@@ -21632,7 +21632,7 @@ X-Response-Time: 116.353ms
         "status": "approved",
         "is_email_verified": 2,
         "created_at": "2021-06-09T12:11:00.000Z",
-        "updated_at": "2025-10-13T12:38:12.000Z",
+        "updated_at": "2025-10-13T13:25:00.000Z",
         "location": [
             {
                 "id": 41706151,
@@ -43106,13 +43106,13 @@ X-Response-Time: 116.353ms
     }
 }
 Request method:	GET
-Request URI:	https://thanos.qa.faasos.io/v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+Request URI:	https://thanos.qa.faasos.io/v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 Proxy:			<none>
 Request params:	<none>
 Query params:	app_version=10361
 				device_id=859a0b78fabfa8c7
 				client_os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg
 				brand_id=134
 				Brand-Id=134
 				Client-Os=eatsure_android
@@ -43122,7 +43122,7 @@ Query params:	app_version=10361
 Form params:	<none>
 Path params:	<none>
 Headers:		Client-Os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg
 				Client-Source=13
 				Brand-Id=134
 				App-Version=10361
@@ -43133,7 +43133,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:24:58 GMT
+Date: Mon, 13 Oct 2025 13:45:23 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 541199
 Connection: keep-alive
@@ -43144,12 +43144,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361898339
-watchdog_cr_id: S1M2T_9Tgl
-watchdog_path: /v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+watchdog_init: 1760363123788
+watchdog_cr_id: rJhOft5Txg
+watchdog_path: /v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 X-Content-Type-Options: nosniff
 ETag: W/"UK/5nBe3SFXqyONr+KGTxA=="
-X-Response-Time: 66.033ms
+X-Response-Time: 84.850ms
 
 {
     "location": [
@@ -66228,13 +66228,13 @@ X-Response-Time: 66.033ms
     ]
 }
 Request method:	GET
-Request URI:	https://thanos.qa.faasos.io/v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0ertt&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+Request URI:	https://thanos.qa.faasos.io/v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plgertt&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 Proxy:			<none>
 Request params:	<none>
 Query params:	app_version=10361
 				device_id=859a0b78fabfa8c7
 				client_os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0ertt
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plgertt
 				brand_id=134
 				Brand-Id=134
 				Client-Os=eatsure_android
@@ -66244,7 +66244,7 @@ Query params:	app_version=10361
 Form params:	<none>
 Path params:	<none>
 Headers:		Client-Os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0ertt
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plgertt
 				Client-Source=13
 				Brand-Id=134
 				App-Version=10361
@@ -66255,7 +66255,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 401 Unauthorized
-Date: Mon, 13 Oct 2025 13:24:58 GMT
+Date: Mon, 13 Oct 2025 13:45:24 GMT
 Content-Type: text/html; charset=utf-8
 Content-Length: 148
 Connection: keep-alive
@@ -66266,11 +66266,11 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361898824
-watchdog_cr_id: H1Q26dcage
-watchdog_path: /v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0ertt&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+watchdog_init: 1760363124366
+watchdog_cr_id: Hye2uGKqage
+watchdog_path: /v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plgertt&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 ETag: W/"94-89b80e2c"
-X-Response-Time: 5.120ms
+X-Response-Time: 4.393ms
 
 <html>
   <body>{"message":"Unfortunately some issues with this version. REINSTALL and use coupon: NEWAPP to get 50% cashback :) JsonWebTokenError","errorCode":401}</body>
@@ -66294,7 +66294,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 401 Unauthorized
-Date: Mon, 13 Oct 2025 13:24:59 GMT
+Date: Mon, 13 Oct 2025 13:45:24 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 66
 Connection: keep-alive
@@ -66305,24 +66305,24 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361899174
-watchdog_cr_id: B1emhpuqTgg
+watchdog_init: 1760363124890
+watchdog_cr_id: SypOGt9Tge
 watchdog_path: /v3/customer/get_all_addresses.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&brand_id=134
 ETag: W/"42-e29ed6f1"
-X-Response-Time: 0.981ms
+X-Response-Time: 0.950ms
 
 {
     "message": "Invalid/Missing auth token/client os",
     "errorCode": 401
 }
 Request method:	GET
-Request URI:	https://thanos.qa.faasos.io/v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361&gcm_id=fRJ4W7_YRwq4P_8lPFhR0K%3AAPA91bHrjyuG9EB2ahaixv-6Mn0k4n0BssjdQTHZ0zrf9KuALer2UlT1geu1rpUOHewMcMjdyVHRgSMIUAXPvo3it5CKpsBhn-tRmiTh9-vj9XaXbPSok5c&check_force_update=0&send_plotline_events=1&order_count_not_required=true
+Request URI:	https://thanos.qa.faasos.io/v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361&gcm_id=fRJ4W7_YRwq4P_8lPFhR0K%3AAPA91bHrjyuG9EB2ahaixv-6Mn0k4n0BssjdQTHZ0zrf9KuALer2UlT1geu1rpUOHewMcMjdyVHRgSMIUAXPvo3it5CKpsBhn-tRmiTh9-vj9XaXbPSok5c&check_force_update=0&send_plotline_events=1&order_count_not_required=true
 Proxy:			<none>
 Request params:	<none>
 Query params:	app_version=10361
 				device_id=859a0b78fabfa8c7
 				client_os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg
 				brand_id=134
 				Brand-Id=134
 				Client-Os=eatsure_android
@@ -66336,7 +66336,7 @@ Query params:	app_version=10361
 Form params:	<none>
 Path params:	<none>
 Headers:		Client-Os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg
 				Client-Source=13
 				Brand-Id=134
 				App-Version=10361
@@ -66349,7 +66349,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:24:59 GMT
+Date: Mon, 13 Oct 2025 13:45:25 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 508615
 Connection: keep-alive
@@ -66360,12 +66360,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361899345
-watchdog_cr_id: BJf7naO5Tgl
-watchdog_path: /v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361&gcm_id=fRJ4W7_YRwq4P_8lPFhR0K%3AAPA91bHrjyuG9EB2ahaixv-6Mn0k4n0BssjdQTHZ0zrf9KuALer2UlT1geu1rpUOHewMcMjdyVHRgSMIUAXPvo3it5CKpsBhn-tRmiTh9-vj9XaXbPSok5c&check_force_update=0&send_plotline_events=1&order_count_not_required=true
+watchdog_init: 1760363125137
+watchdog_cr_id: B1WTdMt9aee
+watchdog_path: /v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361&gcm_id=fRJ4W7_YRwq4P_8lPFhR0K%3AAPA91bHrjyuG9EB2ahaixv-6Mn0k4n0BssjdQTHZ0zrf9KuALer2UlT1geu1rpUOHewMcMjdyVHRgSMIUAXPvo3it5CKpsBhn-tRmiTh9-vj9XaXbPSok5c&check_force_update=0&send_plotline_events=1&order_count_not_required=true
 X-Content-Type-Options: nosniff
-ETag: W/"JMLDQYhHZrNkHR9kiiaSEQ=="
-X-Response-Time: 95.944ms
+ETag: W/"SmhWI5GovI5zm7uUuVsfhg=="
+X-Response-Time: 91.042ms
 
 {
     "id": 10022199,
@@ -66376,8 +66376,8 @@ X-Response-Time: 95.944ms
     "mailing_address": "v-soumya.adhikary@rebelfoods.com",
     "postal_code": null,
     "created_at": "2021-06-09T12:11:00.000Z",
-    "updated_at": "2025-10-13T13:24:57.000Z",
-    "device_code": "046a5dc0-a838-11f0-a59f-2f7ba50c3888",
+    "updated_at": "2025-10-13T13:45:22.000Z",
+    "device_code": "df09db20-a83a-11f0-a59f-2f7ba50c3888",
     "status": "approved",
     "date_of_birth": "2021-08-23",
     "gender": "male",
@@ -66402,7 +66402,7 @@ X-Response-Time: 95.944ms
     "active_dialing_code": "+91",
     "brand_id": "134",
     "customer_id": 10022199,
-    "activation_date": "2025-10-13T13:24:57.000Z",
+    "activation_date": "2025-10-13T13:45:22.000Z",
     "encrypted_phone_number": {
         "type": "Buffer",
         "data": [
@@ -87857,10 +87857,10 @@ X-Response-Time: 95.944ms
     "profile_completion_credit": 50,
     "last_order_date": null,
     "last_payment_mode": null,
-    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0",
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plg",
     "dataValues": {
         "client_os": "eatsure_android",
-        "device_code": "046a5dc0-a838-11f0-a59f-2f7ba50c3888",
+        "device_code": "df09db20-a83a-11f0-a59f-2f7ba50c3888",
         "rfm_segment_code": null
     },
     "customer_cohorts": [
@@ -87880,13 +87880,13 @@ X-Response-Time: 95.944ms
     }
 }
 Request method:	GET
-Request URI:	https://thanos.qa.faasos.io/v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0invalid&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+Request URI:	https://thanos.qa.faasos.io/v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plginvalid&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 Proxy:			<none>
 Request params:	<none>
 Query params:	app_version=10361
 				device_id=859a0b78fabfa8c7
 				client_os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0invalid
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plginvalid
 				brand_id=134
 				Brand-Id=134
 				Client-Os=eatsure_android
@@ -87896,7 +87896,7 @@ Query params:	app_version=10361
 Form params:	<none>
 Path params:	<none>
 Headers:		Client-Os=eatsure_android
-				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0invalid
+				darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plginvalid
 				Client-Source=13
 				Brand-Id=134
 				App-Version=10361
@@ -87909,7 +87909,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 401 Unauthorized
-Date: Mon, 13 Oct 2025 13:25:00 GMT
+Date: Mon, 13 Oct 2025 13:45:26 GMT
 Content-Type: text/html; charset=utf-8
 Content-Length: 148
 Connection: keep-alive
@@ -87920,11 +87920,11 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361900276
-watchdog_cr_id: HyGV3p_c6ex
-watchdog_path: /v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE4OTcsImV4cCI6MTc2NTU0NTg5NywiaXNzIjoiRkBAJG8kISJ9.Wmk6AmUb01jWKY-m0MCmOr3soA-1_U8hiXsXdbxmuj0invalid&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
+watchdog_init: 1760363126277
+watchdog_cr_id: SkCOGYq6gx
+watchdog_path: /v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&darthvader=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjIsImV4cCI6MTc2NTU0NzEyMiwiaXNzIjoiRkBAJG8kISJ9.sGVEXkRPMrO5DPSQWLVt1clOnhF0jxqS4Q2-omv5plginvalid&brand_id=134&Brand-Id=134&Client-Os=eatsure_android&client_source=13&platform=eatsure_android&version_code=10361
 ETag: W/"94-89b80e2c"
-X-Response-Time: 14.511ms
+X-Response-Time: 4.246ms
 
 <html>
   <body>{"message":"Unfortunately some issues with this version. REINSTALL and use coupon: NEWAPP to get 50% cashback :) JsonWebTokenError","errorCode":401}</body>
@@ -87950,7 +87950,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 401 Unauthorized
-Date: Mon, 13 Oct 2025 13:25:00 GMT
+Date: Mon, 13 Oct 2025 13:45:26 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 66
 Connection: keep-alive
@@ -87961,11 +87961,11 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361900361
-watchdog_cr_id: By7EhTuqage
+watchdog_init: 1760363126362
+watchdog_cr_id: SJgCdzYc6xg
 watchdog_path: /v3/customer/get/all/details.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&brand_id=134
 ETag: W/"42-e29ed6f1"
-X-Response-Time: 1.636ms
+X-Response-Time: 0.984ms
 
 {
     "message": "Invalid/Missing auth token/client os",
@@ -87994,7 +87994,7 @@ Body:
     "communication_channel": "sms"
 }
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:25:00 GMT
+Date: Mon, 13 Oct 2025 13:45:26 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 106
 Connection: keep-alive
@@ -88005,12 +88005,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361900504
-watchdog_cr_id: HkHEna_5Txg
+watchdog_init: 1760363126662
+watchdog_cr_id: SykYGFq6ee
 watchdog_path: /v3/customer/generate_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
 X-Content-Type-Options: nosniff
 ETag: W/"6a-7b1e161"
-X-Response-Time: 36.677ms
+X-Response-Time: 17.254ms
 
 {
     "message": "Success",
@@ -88039,7 +88039,7 @@ Cookies:		<none>
 Multiparts:		<none>
 Body:			<none>
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:25:00 GMT
+Date: Mon, 13 Oct 2025 13:45:26 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 12
 Connection: keep-alive
@@ -88050,15 +88050,15 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361900616
-watchdog_cr_id: r1rnaOcplx
+watchdog_init: 1760363126844
+watchdog_cr_id: SylkYMtqTgl
 watchdog_path: /v1/customer/get_otp_by_phone_number.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android&phone_number=8240334514&anakin=eab8102088f011e894012940773d1c99
 X-Content-Type-Options: nosniff
-ETag: W/"c-ded0babe"
-X-Response-Time: 12.674ms
+ETag: W/"c-5c70f598"
+X-Response-Time: 5.544ms
 
 {
-    "otp": 7467
+    "otp": 7644
 }
 Request method:	POST
 Request URI:	https://thanos.qa.faasos.io/v3/customer/verify_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
@@ -88078,7 +88078,7 @@ Body:
 {
     "device_id": "859a0b78fabfa8c7",
     "phone_number": "8240334514",
-    "otp": "7467",
+    "otp": "7644",
     "dialing_code": "91",
     "whatsapp_opt_in": "1",
     "brand_id": "134",
@@ -88087,7 +88087,7 @@ Body:
     "send_plotline_events": null
 }
 HTTP/1.1 200 OK
-Date: Mon, 13 Oct 2025 13:25:00 GMT
+Date: Mon, 13 Oct 2025 13:45:27 GMT
 Content-Type: application/json; charset=utf-8
 Content-Length: 1016368
 Connection: keep-alive
@@ -88098,12 +88098,12 @@ Access-Control-Allow-Methods: GET,HEAD,OPTIONS,POST,PUT,DELETE
 Access-Control-Allow-Headers: Access-Control-Allow-Headers, Origin,Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, authorization
 Access-Control-Expose-Headers: date
 Cache-Control: no-cache
-watchdog_init: 1760361900715
-watchdog_cr_id: rkxBhpdqTxg
+watchdog_init: 1760363126979
+watchdog_cr_id: HkZkYMt9ael
 watchdog_path: /v3/customer/verify_otp.json?app_version=10361&device_id=859a0b78fabfa8c7&client_os=eatsure_android
 X-Content-Type-Options: nosniff
-ETag: W/"HIAJiyZJ8MrmCNOpz/B6oQ=="
-X-Response-Time: 151.347ms
+ETag: W/"X6O7hMMvEWebsqtoM9bToA=="
+X-Response-Time: 97.618ms
 
 {
     "message": "Success",
@@ -88112,8 +88112,8 @@ X-Response-Time: 151.347ms
         "message": "otp verified successfully",
         "customer": {
             "events": null,
-            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE5MDAsImV4cCI6MTc2NTU0NTkwMCwiaXNzIjoiRkBAJG8kISJ9.u_H-3Ahkbt8wGMGM6PgCc9GmHuSS9qUMev4r5fWf6F4",
-            "expiry": 1765545900,
+            "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjYsImV4cCI6MTc2NTU0NzEyNiwiaXNzIjoiRkBAJG8kISJ9.8njKIyGjMJnmXOzlzRAoMYGyjfuJMLFhJ-lgL2c96fs",
+            "expiry": 1765547126,
             "id": 10022199,
             "phone_number": "8240334514",
             "name": "Sam Adhikary",
@@ -88121,7 +88121,7 @@ X-Response-Time: 151.347ms
             "status": "approved",
             "is_email_verified": 2,
             "created_at": "2021-06-09T12:11:00.000Z",
-            "updated_at": "2025-10-13T13:24:57.000Z",
+            "updated_at": "2025-10-13T13:45:22.000Z",
             "location": [
                 {
                     "id": 41706151,
@@ -109596,8 +109596,8 @@ X-Response-Time: 151.347ms
     },
     "customer": {
         "events": null,
-        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjE5MDAsImV4cCI6MTc2NTU0NTkwMCwiaXNzIjoiRkBAJG8kISJ9.u_H-3Ahkbt8wGMGM6PgCc9GmHuSS9qUMev4r5fWf6F4",
-        "expiry": 1765545900,
+        "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjIxOTksInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiODU5YTBiNzhmYWJmYThjNyIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NjAzNjMxMjYsImV4cCI6MTc2NTU0NzEyNiwiaXNzIjoiRkBAJG8kISJ9.8njKIyGjMJnmXOzlzRAoMYGyjfuJMLFhJ-lgL2c96fs",
+        "expiry": 1765547126,
         "id": 10022199,
         "phone_number": "8240334514",
         "name": "Sam Adhikary",
@@ -109605,7 +109605,7 @@ X-Response-Time: 151.347ms
         "status": "approved",
         "is_email_verified": 2,
         "created_at": "2021-06-09T12:11:00.000Z",
-        "updated_at": "2025-10-13T13:24:57.000Z",
+        "updated_at": "2025-10-13T13:45:22.000Z",
         "location": [
             {
                 "id": 41706151,

@@ -1,0 +1,513 @@
+# 🍽️ Eatsure API QA Automation
+
+[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://www.oracle.com/java/)
+[![Maven](https://img.shields.io/badge/Maven-3.8+-blue.svg)](https://maven.apache.org/)
+[![RestAssured](https://img.shields.io/badge/RestAssured-5.5.6-green.svg)](https://rest-assured.io/)
+[![Cucumber](https://img.shields.io/badge/Cucumber-7.14.0-brightgreen.svg)](https://cucumber.io/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red.svg)](https://testng.org/)
+[![Allure](https://img.shields.io/badge/Allure-2.24.0-yellow.svg)](https://docs.qameta.io/allure/)
+
+A robust and scalable **API Test Automation Framework** for Eatsure, built with industry-standard tools and best practices. This framework leverages **RestAssured** for API testing, **Cucumber BDD** for behavior-driven development, **TestNG** for test execution, and **Allure** for comprehensive reporting.
+
+---
+
+## 📋 Table of Contents
+
+- [Features](#-features)
+- [Tech Stack](#-tech-stack)
+- [Project Structure](#-project-structure)
+- [Prerequisites](#-prerequisites)
+- [Installation](#-installation)
+- [Configuration](#-configuration)
+- [Running Tests](#-running-tests)
+- [Reporting](#-reporting)
+- [Writing Tests](#-writing-tests)
+- [Best Practices](#-best-practices)
+- [CI/CD Integration](#-cicd-integration)
+- [Troubleshooting](#-troubleshooting)
+- [Contributing](#-contributing)
+
+---
+
+## ✨ Features
+
+- 🎯 **BDD Framework** - Cucumber-based behavior-driven development approach
+- 🔌 **API Testing** - Comprehensive REST API testing with RestAssured
+- 📊 **Rich Reporting** - Allure and Cucumber HTML reports with detailed insights
+- 🗄️ **Database Validation** - MySQL integration for data verification
+- 🔄 **Parallel Execution** - Support for parallel test execution
+- 📝 **Detailed Logging** - Comprehensive logging for debugging
+- 🎨 **Clean Architecture** - Well-organized project structure following best practices
+- 🔧 **Easy Configuration** - Centralized configuration management
+- 📦 **Maven Build** - Simplified dependency and build management
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| **Java** | 17 | Programming Language |
+| **Maven** | 3.8+ | Build & Dependency Management |
+| **RestAssured** | 5.5.6 | API Testing Library |
+| **Cucumber** | 7.14.0 | BDD Framework |
+| **TestNG** | 7.11.0 | Test Execution Framework |
+| **Allure** | 2.24.0 | Test Reporting |
+| **Jackson** | 2.20.0 | JSON Processing |
+| **MySQL Connector** | 9.4.0 | Database Connectivity |
+
+---
+
+## 📁 Project Structure
+
+```
+eatsure-api-qa-automation/
+├── src/
+│   ├── main/
+│   │   └── java/
+│   │       └── com/rebelfoods/eatsure/
+│   └── test/
+│       └── java/
+│           ├── com/rebelfoods/eatsure/
+│           │   ├── runner/
+│           │   │   └── RunnerTest.java          # TestNG Cucumber Runner
+│           │   ├── stepDefinition/              # Step Definition Classes
+│           │   ├── hooks/                       # Cucumber Hooks
+│           │   ├── utils/                       # Utility Classes
+│           │   └── models/                      # POJO Models
+│           └── resources/
+│               ├── features/                    # Cucumber Feature Files
+│               │   ├── CustomerAllAddress.feature
+│               │   ├── CustomerAllDetails.feature
+│               │   └── OTP.feature
+│               └── config/                      # Configuration Files
+├── allure-results/                              # Allure Test Results
+├── target/
+│   ├── jsonReports/                             # Cucumber JSON Reports
+│   └── custom-reports/                          # Cucumber HTML Reports
+├── pom.xml                                      # Maven Configuration
+└── README.md
+```
+
+---
+
+## 📦 Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- ☕ **Java JDK 17** or higher
+  ```bash
+  java -version
+  ```
+
+- 📦 **Apache Maven 3.8+**
+  ```bash
+  mvn -version
+  ```
+
+- 🗄️ **MySQL** (if database validation is required)
+
+- 🌐 **Git**
+  ```bash
+  git --version
+  ```
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/rebelfoods/eatsure-api-qa-automation.git
+cd eatsure-api-qa-automation
+```
+
+### 2. Install Dependencies
+
+```bash
+mvn clean install -DskipTests
+```
+
+This will download all required dependencies defined in `pom.xml`.
+
+### 3. Verify Installation
+
+```bash
+mvn clean compile
+```
+
+---
+
+## ⚙️ Configuration
+
+### Environment Configuration
+
+Create or update configuration files in `src/test/java/resources/config/`:
+
+- **API Base URL**: Configure your API endpoints
+- **Database Credentials**: Set up MySQL connection details
+- **Test Data**: Manage test data files
+
+### Maven Configuration
+
+The `pom.xml` includes pre-configured plugins:
+
+- **Maven Surefire Plugin** - Test execution with Allure AspectJ weaver
+- **Cucumber Reporting Plugin** - Generates detailed HTML reports
+- **Maven Compiler Plugin** - Java 17 compilation
+
+---
+
+## 🏃 Running Tests
+
+### Run All Tests
+
+```bash
+mvn clean test
+```
+
+### Run Specific Feature
+
+```bash
+mvn clean test -Dcucumber.filter.tags="@YourTag"
+```
+
+### Run with Specific Runner
+
+```bash
+mvn clean test -Dtest=RunnerTest
+```
+
+### Parallel Execution
+
+Modify the `@DataProvider` annotation in `RunnerTest.java`:
+
+```java
+@DataProvider(parallel = true)
+public Object[][] scenarios() {
+    return super.scenarios();
+}
+```
+
+---
+
+## 📊 Reporting
+
+### Allure Reports
+
+#### Generate Allure Report
+
+```bash
+mvn allure:serve
+```
+
+Or manually:
+
+```bash
+mvn allure:report
+```
+
+Then open `target/site/allure-maven-plugin/index.html` in your browser.
+
+#### Allure Features:
+- ✅ Test execution timeline
+- 📈 Graphical test statistics
+- 🔍 Detailed step-by-step execution
+- 📎 Request/Response attachments
+- 📊 Trend analysis
+
+### Cucumber Reports
+
+After test execution, reports are generated in:
+
+- **JSON Report**: `target/jsonReports/cucumber-reports.json`
+- **HTML Report**: `target/custom-reports/cucumber-htmlreports.html`
+
+Open the HTML report in your browser for a detailed view.
+
+---
+
+## ✍️ Writing Tests
+
+### Feature File Example
+
+Create a new feature file in `src/test/java/resources/features/`:
+
+```gherkin
+@API @Regression
+Feature: User Authentication
+
+  @Smoke @Login
+  Scenario: Successful user login with valid credentials
+    Given the user has valid credentials
+    When the user sends a POST request to "/api/v1/login"
+    Then the response status code should be 200
+    And the response should contain authentication token
+    And the token should be valid for 24 hours
+
+  @Negative
+  Scenario Outline: Failed login with invalid credentials
+    Given the user has invalid credentials with "<username>" and "<password>"
+    When the user sends a POST request to "/api/v1/login"
+    Then the response status code should be 401
+    And the response should contain error message "<error>"
+
+    Examples:
+      | username        | password    | error                  |
+      | invalid@test.com| wrongpass   | Invalid credentials    |
+      | test@test.com   | wrongpass   | Invalid password       |
+```
+
+### Step Definition Example
+
+Create corresponding step definitions in `src/test/java/com/rebelfoods/eatsure/stepDefinition/`:
+
+```java
+package com.rebelfoods.eatsure.stepDefinition;
+
+import io.cucumber.java.en.*;
+import io.restassured.response.Response;
+import static io.restassured.RestAssured.*;
+import static org.testng.Assert.*;
+
+public class AuthenticationSteps {
+    
+    private Response response;
+    
+    @Given("the user has valid credentials")
+    public void userHasValidCredentials() {
+        // Setup valid credentials
+    }
+    
+    @When("the user sends a POST request to {string}")
+    public void sendPostRequest(String endpoint) {
+        response = given()
+            .contentType("application/json")
+            .body(requestBody)
+        .when()
+            .post(endpoint);
+    }
+    
+    @Then("the response status code should be {int}")
+    public void verifyStatusCode(int expectedStatusCode) {
+        assertEquals(response.getStatusCode(), expectedStatusCode);
+    }
+}
+```
+
+---
+
+## 🎯 Best Practices
+
+### 1. **Feature File Organization**
+- Group related scenarios in the same feature file
+- Use meaningful tags (@Smoke, @Regression, @API)
+- Keep scenarios independent and atomic
+
+### 2. **Step Definitions**
+- Follow the DRY (Don't Repeat Yourself) principle
+- Use parameterized steps for reusability
+- Keep step definitions simple and focused
+
+### 3. **Test Data Management**
+- Externalize test data from feature files
+- Use data tables for multiple test cases
+- Avoid hardcoding sensitive data
+
+### 4. **Assertions**
+- Use meaningful assertion messages
+- Validate both positive and negative scenarios
+- Check response status, headers, and body
+
+### 5. **Logging**
+- Log important test steps
+- Capture request/response for debugging
+- Use appropriate log levels
+
+---
+
+## 🔄 CI/CD Integration
+
+### Jenkins Pipeline Example
+
+```groovy
+pipeline {
+    agent any
+    
+    tools {
+        maven 'Maven 3.8'
+        jdk 'JDK 17'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                git 'https://github.com/rebelfoods/eatsure-api-qa-automation.git'
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                sh 'mvn clean test'
+            }
+        }
+        
+        stage('Generate Report') {
+            steps {
+                allure includeProperties: false,
+                       jdk: '',
+                       results: [[path: 'allure-results']]
+            }
+        }
+    }
+    
+    post {
+        always {
+            publishHTML([
+                reportDir: 'target/custom-reports',
+                reportFiles: 'cucumber-htmlreports.html',
+                reportName: 'Cucumber Report'
+            ])
+        }
+    }
+}
+```
+
+### GitHub Actions Example
+
+```yaml
+name: API Test Automation
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up JDK 17
+      uses: actions/setup-java@v3
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        
+    - name: Cache Maven packages
+      uses: actions/cache@v3
+      with:
+        path: ~/.m2
+        key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+        
+    - name: Run Tests
+      run: mvn clean test
+      
+    - name: Generate Allure Report
+      uses: simple-elf/allure-report-action@master
+      if: always()
+      with:
+        allure_results: allure-results
+        
+    - name: Upload Test Results
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-results
+        path: target/
+```
+
+---
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+#### 1. **Maven Dependencies Not Downloading**
+```bash
+mvn clean install -U
+```
+
+#### 2. **Java Version Mismatch**
+Ensure Java 17 is set as default:
+```bash
+export JAVA_HOME=/path/to/java17
+```
+
+#### 3. **Allure Report Not Generating**
+Install Allure CLI:
+```bash
+# macOS
+brew install allure
+
+# Windows
+scoop install allure
+
+# Linux
+sudo apt-add-repository ppa:qameta/allure
+sudo apt-get update
+sudo apt-get install allure
+```
+
+#### 4. **Tests Not Running**
+- Verify `RunnerTest.java` is in the correct package
+- Check feature file paths in `@CucumberOptions`
+- Ensure step definitions are in the glue path
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these guidelines:
+
+1. **Fork** the repository
+2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
+3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
+4. **Push** to the branch (`git push origin feature/AmazingFeature`)
+5. **Open** a Pull Request
+
+### Code Standards
+- Follow Java naming conventions
+- Write meaningful commit messages
+- Add comments for complex logic
+- Update documentation as needed
+- Ensure all tests pass before submitting PR
+
+---
+
+## 📄 License
+
+This project is proprietary and confidential. © 2024 Rebel Foods. All rights reserved.
+
+---
+
+## 📞 Contact & Support
+
+For questions or support, please contact:
+
+- **Team**: QA Automation Team
+- **Email**: qa-automation@rebelfoods.com
+- **Slack**: #eatsure-qa-automation
+
+---
+
+## 🙏 Acknowledgments
+
+- **Rebel Foods** - For providing the platform and support
+- **RestAssured** - For the excellent API testing library
+- **Cucumber** - For the BDD framework
+- **Allure** - For comprehensive reporting capabilities
+
+---
+
+**Happy Testing! 🚀**
