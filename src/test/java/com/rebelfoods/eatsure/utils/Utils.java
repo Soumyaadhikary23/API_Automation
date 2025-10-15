@@ -20,7 +20,7 @@ public class Utils {
     private static PrintStream log;
 
 public RequestSpecification requestSpecification() throws IOException {
-    // Initialize log only once 1
+
     if(log == null) {
         log = new PrintStream(Files.newOutputStream(Paths.get("logging.txt")));
     }
@@ -90,7 +90,7 @@ public RequestSpecification requestSpecification() throws IOException {
 
     public static String getGlobalValue(String key) throws IOException {
         Properties prop = new Properties();
-        FileInputStream fis = new FileInputStream("src/test/java/resources/global.properties");
+        FileInputStream fis = new FileInputStream("src/test/java/Resources/Global.properties");
         prop.load(fis);
         return prop.getProperty(key);
     }

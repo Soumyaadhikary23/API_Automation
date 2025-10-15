@@ -5,12 +5,12 @@ import io.cucumber.testng.CucumberOptions;
 import org.testng.annotations.DataProvider;
 
 @CucumberOptions(
-        features = "src/test/java/resources/features",
+        features = "src/test/java/Resources/features",
         glue = {
             "com.rebelfoods.eatsure.stepDefinition",
             "com.rebelfoods.eatsure.hooks"
         },
-        //tags = "@Test",
+       // tags = "@VerifyOTP",
         plugin = {
                 "pretty",
                 "json:target/jsonReports/cucumber-reports.json",
@@ -20,6 +20,7 @@ import org.testng.annotations.DataProvider;
         monochrome = true
 )
 public class RunnerTest extends AbstractTestNGCucumberTests{
+    @Override
     @DataProvider(parallel = false)
     public Object[][] scenarios() {
         return super.scenarios();
