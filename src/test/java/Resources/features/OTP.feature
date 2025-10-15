@@ -10,8 +10,8 @@ Feature: Validating login otp API
     And Verify the otp from the "GetOTP" Api
 
     Examples:
-      | phone_number | Communication_channel |
-      |   7059920149 | sms                   |
+      | phone_number  | Communication_channel |
+      | mobile_number | sms                   |
 
   @VerifyOTP
   Scenario: Verify the login with  OTP successfully

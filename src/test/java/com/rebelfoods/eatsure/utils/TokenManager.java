@@ -2,7 +2,7 @@ package com.rebelfoods.eatsure.utils;
 
 import com.rebelfoods.eatsure.stepDefinition.loginwithOTP_Stepdefination;
 
-public class TokenManager {
+public class TokenManager extends Utils {
 
     private static String token;
 
@@ -24,7 +24,7 @@ public class TokenManager {
         loginwithOTP_Stepdefination steps = new loginwithOTP_Stepdefination();
 
         // 1. Generate OTP
-        steps.generateOTPPayloadWith("7059920149", "sms");
+        steps.generateOTPPayloadWith(getGlobalValue("mobile_number"), "sms");
         steps.userCallSAPIWithHttpRequest("GenerateOTPAPI", "POST");
         steps.theApiCallIsSuccessWithStatusCode(200);
 

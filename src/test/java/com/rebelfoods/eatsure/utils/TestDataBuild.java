@@ -27,7 +27,7 @@ public class TestDataBuild {
         vo.setBrand_id("134");
         vo.setClient_source("13");
         vo.setDialing_code("91");
-        vo.setPhone_number("7059920149");
+        vo.setPhone_number(Utils.getGlobalValue("mobile_number"));
         vo.setWhatsapp_opt_in("1");
         vo.setConsent_source("App");
 

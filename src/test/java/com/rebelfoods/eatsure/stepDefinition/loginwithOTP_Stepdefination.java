@@ -26,7 +26,9 @@ public class loginwithOTP_Stepdefination extends Utils {
     TestDataBuild data=new TestDataBuild();
     @Given("Generate OTP payload with {string} {string}")
     public void generateOTPPayloadWith(String number, String channel) throws IOException {
-        request=given().spec(requestSpecification()).body(data.GenerateOTPPayload(number,channel));
+        // If number is "mobile_number", read from properties file, otherwise use the provided value
+        String phoneNumber = number.equals("mobile_number") ? getGlobalValue("mobile_number") : number;
+        request=given().spec(requestSpecification()).body(data.GenerateOTPPayload(phoneNumber,channel));
     }
 
     @When("user call's {string} API with {string} http request")
