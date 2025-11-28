@@ -41,6 +41,7 @@ public class Hooks {
         loginwithOTP_Stepdefination ls = new loginwithOTP_Stepdefination();
         ls.generateOTPPayloadWith(Utils.getGlobalValue("mobile_number"), "sms");
         ls.userCallSAPIWithHttpRequest("GenerateOTPAPI", "POST");
+
     }
 
 }

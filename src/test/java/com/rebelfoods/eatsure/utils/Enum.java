@@ -9,6 +9,7 @@ public enum Enum {
     GetAllAddressesAPI("/v3/customer/get_all_addresses.json"),
     GetCustomerAllDetails("/v3/customer/get/all/details.json");
 
+
     private String resources;
 
     Enum(String resources) {
