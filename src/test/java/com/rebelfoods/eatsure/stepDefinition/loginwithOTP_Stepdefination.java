@@ -26,9 +26,11 @@ public class loginwithOTP_Stepdefination extends Utils {
     TestDataBuild data=new TestDataBuild();
     @Given("Generate OTP payload with {string} {string}")
     public void generateOTPPayloadWith(String number, String channel) throws IOException {
-        // If number is "mobile_number", read from properties file, otherwise use the provided value
-        String phoneNumber = number.equals("mobile_number") ? getGlobalValue("mobile_number") : number;
-        request=given().spec(requestSpecification()).body(data.GenerateOTPPayload(phoneNumber,channel));
+        // Always read the phone number from Global.properties, ignore the incoming placeholder
+        String phoneNumber = getGlobalValue("mobile_number");
+        request = given()
+                .spec(requestSpecification())
+                .body(data.GenerateOTPPayload(phoneNumber, channel));
     }
 
     @When("user call's {string} API with {string} http request")
@@ -57,10 +59,12 @@ public class loginwithOTP_Stepdefination extends Utils {
 
     @And("Verify the otp from the {string} Api")
     public void verifyTheOtpFromTheApi(String resource) throws IOException {
-        String mobileNum= getJsonPath(response,"mobile_number");
-        request=given().spec(requestSpecification()).
-                queryParam("phone_number",mobileNum)
-                .queryParam("anakin","eab8102088f011e894012940773d1c99");
+        // Always read the phone number from Global.properties
+        String mobileNum = getGlobalValue("mobile_number");
+
+        request = given().spec(requestSpecification())
+                .queryParam("phone_number", mobileNum)
+                .queryParam("anakin", "eab8102088f011e894012940773d1c99");
         userCallSAPIWithHttpRequest(resource,"GET");
         otp= getJsonPath(response,"otp");
 

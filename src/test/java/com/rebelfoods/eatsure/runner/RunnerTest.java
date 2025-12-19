@@ -24,5 +24,6 @@ public class RunnerTest extends AbstractTestNGCucumberTests{
     @DataProvider(parallel = false)
     public Object[][] scenarios() {
         return super.scenarios();
+
     }
 }
