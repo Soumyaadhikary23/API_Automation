@@ -1,7 +1,7 @@
 package com.rebelfoods.eatsure.utils;
 
 //enum is special class in java which has collection of constant or method
-public enum Enum {
+public enum ApiEndpoint {
 
     GenerateOTPAPI("/v3/customer/generate_otp.json"),
     GetOTP("/v1/customer/get_otp_by_phone_number.json"),
@@ -10,14 +10,14 @@ public enum Enum {
     GetCustomerAllDetails("/v3/customer/get/all/details.json");
 
 
-    private String resources;
+    private String resource;
 
-    Enum(String resources) {
-        this.resources = resources;
+    ApiEndpoint(String resource) {
+        this.resource = resource;
     }
 
     public String getResource() {
-        return resources;
+        return resource;
     }
 
 }

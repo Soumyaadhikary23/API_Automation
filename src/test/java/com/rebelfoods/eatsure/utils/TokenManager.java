@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.utils;
 
-import com.rebelfoods.eatsure.stepDefinition.loginwithOTP_Stepdefination;
+import com.rebelfoods.eatsure.stepDefinition.LoginWithOtpStepDefinitions;
 
 public class TokenManager extends Utils {
 
@@ -21,7 +21,7 @@ public class TokenManager extends Utils {
     }
 
     private static String generateNewToken() throws Exception {
-        loginwithOTP_Stepdefination steps = new loginwithOTP_Stepdefination();
+        LoginWithOtpStepDefinitions steps = new LoginWithOtpStepDefinitions();
 
         // 1. Generate OTP
         steps.generateOTPPayloadWith(getGlobalValue("mobile_number"), "sms");
@@ -40,7 +40,7 @@ public class TokenManager extends Utils {
         // 4. Extract token
         steps.getThe("customer.access_token");
 
-        return loginwithOTP_Stepdefination.token;
+        return LoginWithOtpStepDefinitions.token;
     }
 
 }

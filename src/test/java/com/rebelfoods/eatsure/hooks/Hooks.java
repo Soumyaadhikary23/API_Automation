@@ -1,8 +1,8 @@
 package com.rebelfoods.eatsure.hooks;
 
-import com.rebelfoods.eatsure.stepDefinition.GetALLAddress_StepDefination;
-import com.rebelfoods.eatsure.stepDefinition.GetCustomerAllDetails_StepDefination;
-import com.rebelfoods.eatsure.stepDefinition.loginwithOTP_Stepdefination;
+import com.rebelfoods.eatsure.stepDefinition.GetAllAddressStepDefinitions;
+import com.rebelfoods.eatsure.stepDefinition.GetCustomerAllDetailsStepDefinitions;
+import com.rebelfoods.eatsure.stepDefinition.LoginWithOtpStepDefinitions;
 import com.rebelfoods.eatsure.utils.TokenManager;
 import com.rebelfoods.eatsure.utils.Utils;
 
@@ -28,17 +28,17 @@ public class Hooks {
     @After(order = 0)
     public void cleanupAfterScenario() {
         // Clear request and response objects to avoid state leakage between scenarios
-        GetALLAddress_StepDefination.request = null;
-        GetALLAddress_StepDefination.response = null;
-        GetCustomerAllDetails_StepDefination.request = null;
-        GetCustomerAllDetails_StepDefination.response = null;
+        GetAllAddressStepDefinitions.request = null;
+        GetAllAddressStepDefinitions.response = null;
+        GetCustomerAllDetailsStepDefinitions.request = null;
+        GetCustomerAllDetailsStepDefinitions.response = null;
         System.out.println("Cleaned up request/response objects after scenario");
     }
 
     // Run only before scenarios tagged with @VerifyOTP_Negative
     @Before("@VerifyOTP_Negative")
     public void beforeNegativeOTP() throws Exception {
-        loginwithOTP_Stepdefination ls = new loginwithOTP_Stepdefination();
+        LoginWithOtpStepDefinitions ls = new LoginWithOtpStepDefinitions();
         ls.generateOTPPayloadWith(Utils.getGlobalValue("mobile_number"), "sms");
         ls.userCallSAPIWithHttpRequest("GenerateOTPAPI", "POST");
 

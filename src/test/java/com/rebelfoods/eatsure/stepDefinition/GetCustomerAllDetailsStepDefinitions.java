@@ -12,7 +12,7 @@ import java.util.List;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.*;
 
-public class GetCustomerAllDetails_StepDefination extends Utils {
+public class GetCustomerAllDetailsStepDefinitions extends Utils {
 
     public static RequestSpecification request;
     public static Response response;

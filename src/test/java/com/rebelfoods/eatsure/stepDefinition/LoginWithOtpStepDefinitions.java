@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.stepDefinition;
 
-import com.rebelfoods.eatsure.utils.Enum;
+import com.rebelfoods.eatsure.utils.ApiEndpoint;
 import com.rebelfoods.eatsure.utils.TestDataBuild;
 import com.rebelfoods.eatsure.utils.Utils;
 import io.cucumber.java.en.And;
@@ -15,7 +15,7 @@ import java.io.IOException;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
 
-public class loginwithOTP_Stepdefination extends Utils {
+public class LoginWithOtpStepDefinitions extends Utils {
 
     public static RequestSpecification request;
     public static Response response;
@@ -35,7 +35,7 @@ public class loginwithOTP_Stepdefination extends Utils {
 
     @When("user call's {string} API with {string} http request")
     public void userCallSAPIWithHttpRequest(String resource, String method) {
-        Enum resourceApi= Enum.valueOf(resource);
+        ApiEndpoint resourceApi = ApiEndpoint.valueOf(resource);
 
         if(method.equalsIgnoreCase("POST"))
             response= request.when().post(resourceApi.getResource());
