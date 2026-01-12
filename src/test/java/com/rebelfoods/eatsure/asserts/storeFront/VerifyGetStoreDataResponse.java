@@ -4,9 +4,13 @@ import java.util.List;
 import java.util.Map;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
+import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
 
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDataResponse> {
 
     private Map<String, Object> currentStore;
@@ -334,6 +338,167 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
                 .describedAs("response time")
                 .isLessThan(milliseconds);
         return this;
+    }
+
+    @Step("Validate basic store details - Store ID, Name, and Code")
+    public static void validateBasicStoreDetails(Response response, StoreTestData testData) {
+        log.info("[ASSERTION GROUP] Validating basic store details for store code: {}", testData.getExpectedStoreCode());
+        log.info("[EXECUTING] Assertions: statusCode=200, storesArrayNotNull, storeId, storeName, storeCode");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .storesArrayIsNotNull()
+                .findStoreByCode(testData.getExpectedStoreCode())
+                .hasStoreId(testData.getExpectedStoreId())
+                .hasStoreName(testData.getExpectedStoreName())
+                .hasStoreCode(testData.getExpectedStoreCode())
+                .assertAll();
+        
+        log.info("[PASSED] Basic store details validation completed successfully");
+    }
+
+    @Step("Validate location details - Latitude, Longitude, Landmark, and City")
+    public static void validateLocationDetails(Response response, StoreTestData testData) {
+        log.info("[ASSERTION GROUP] Validating location details for store: {}", testData.getExpectedStoreCode());
+        log.info("[EXECUTING] Assertions: latitude, longitude, landmark, cityId");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .findStoreByCode(testData.getExpectedStoreCode())
+                .hasLatitude(testData.getExpectedLatitude())
+                .hasLongitude(testData.getExpectedLongitude())
+                .hasLandmark(testData.getExpectedLandmark())
+                .hasCityId(testData.getExpectedCityId())
+                .assertAll();
+        
+        log.info("[PASSED] Location details validation completed successfully");
+    }
+
+    @Step("Validate API response time is acceptable")
+    public static void validateResponseTime(Response response) {
+        long responseTime = response.getTime();
+        log.info("[ASSERTION GROUP] Validating response time");
+        log.info("[EXECUTING] Assertion: responseTime < 5000ms | Actual: {} ms", responseTime);
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .responseTimeIsLessThan(5000L)
+                .assertAll();
+        
+        log.info("[PASSED] Response time validation completed successfully");
+    }
+
+    @Step("Validate response structure contains all required top-level fields")
+    public static void validateResponseStructure(Response response) {
+        log.info("[ASSERTION GROUP] Validating response structure");
+        log.info("[EXECUTING] Assertion: hasResponseStructure (all required top-level fields present)");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasResponseStructure()
+                .assertAll();
+        
+        log.info("[PASSED] Response structure validation completed successfully");
+    }
+
+    @Step("Validate store status and service availability")
+    public static void validateStoreStatus(Response response, StoreTestData testData) {
+        log.info("[ASSERTION GROUP] Validating store status and service availability for store: {}", testData.getExpectedStoreCode());
+        log.info("[EXECUTING] Assertions: storeStatus, pickupEnabled, takeawayEnabled, deliveryEnabled, dineInEnabled");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .findStoreByCode(testData.getExpectedStoreCode())
+                .hasStoreStatus(testData.getExpectedStoreStatus())
+                .hasPickupEnabled()
+                .hasTakeawayEnabled()
+                .hasDeliveryEnabled()
+                .hasDineInEnabled()
+                .assertAll();
+        
+        log.info("[PASSED] Store status validation completed successfully");
+    }
+
+    @Step("Validate brand details are present")
+    public static void validateBrandDetails(Response response, StoreTestData testData) {
+        log.info("[ASSERTION GROUP] Validating brand details for store: {}", testData.getExpectedStoreCode());
+        log.info("[EXECUTING] Assertion: hasBrandDetailsArray");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .findStoreByCode(testData.getExpectedStoreCode())
+                .hasBrandDetailsArray()
+                .assertAll();
+        
+        log.info("[PASSED] Brand details validation completed successfully");
+    }
+
+    @Step("Validate taxes are returned in response")
+    public static void validateTaxes(Response response) {
+        log.info("[ASSERTION GROUP] Validating taxes in response");
+        log.info("[EXECUTING] Assertion: hasTaxes");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasTaxes()
+                .assertAll();
+        
+        log.info("[PASSED] Taxes validation completed successfully");
+    }
+
+    @Step("Validate delivery options are available")
+    public static void validateDeliveryOptions(Response response) {
+        log.info("[ASSERTION GROUP] Validating delivery options in response");
+        log.info("[EXECUTING] Assertion: hasDeliveryOptions");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasDeliveryOptions()
+                .assertAll();
+        
+        log.info("[PASSED] Delivery options validation completed successfully");
+    }
+
+    @Step("Validate country specification details")
+    public static void validateCountrySpecification(Response response) {
+        log.info("[ASSERTION GROUP] Validating country specification for India");
+        log.info("[EXECUTING] Assertion: hasCountrySpecification(IND, ₹, INR, India, Asia/Kolkata)");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasCountrySpecification("IND", "₹", "INR", "India", "Asia/Kolkata")
+                .assertAll();
+        
+        log.info("[PASSED] Country specification validation completed successfully");
+    }
+
+    @Step("Validate feature flags are present")
+    public static void validateFeatureFlags(Response response) {
+        log.info("[ASSERTION GROUP] Validating feature flags in response");
+        log.info("[EXECUTING] Assertion: hasFeatureFlags");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasFeatureFlags()
+                .assertAll();
+        
+        log.info("[PASSED] Feature flags validation completed successfully");
+    }
+
+    @Step("Validate store type and quick commerce eligibility")
+    public static void validateStoreType(Response response, StoreTestData testData) {
+        log.info("[ASSERTION GROUP] Validating store type and commerce eligibility for store: {}", testData.getExpectedStoreCode());
+        log.info("[EXECUTING] Assertions: storeType, isNotQuickCommerceEligible, isNotQuickies");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .findStoreByCode(testData.getExpectedStoreCode())
+                .hasStoreType(testData.getExpectedStoreType())
+                .isNotQuickCommerceEligible()
+                .isNotQuickies()
+                .assertAll();
+        
+        log.info("[PASSED] Store type validation completed successfully");
     }
 
 }
