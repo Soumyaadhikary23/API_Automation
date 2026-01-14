@@ -20,9 +20,9 @@ public class StoreDataProvider {
 
     private static GetStoreTestDataWrapper loadTestData() {
         String environment = ConfigFactory.getConfig().environment();
-        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" 
+        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/"
                 + environment + "/getStoreTestData.json";
-        
+
         ObjectMapper mapper = new ObjectMapper();
         try {
             return mapper.readValue(new File(filePath), GetStoreTestDataWrapper.class);
@@ -36,49 +36,14 @@ public class StoreDataProvider {
     public static Object[][] getValidStoreDataForAllPlatforms() {
         GetStoreTestDataWrapper wrapper = loadTestData();
         List<Object[]> testDataList = new ArrayList<>();
-        
+
         for (StoreTestData data : wrapper.getTestData()) {
             for (CLIENT_OS clientOS : CLIENT_OS.values()) {
-                testDataList.add(new Object[]{clientOS, data});
+                testDataList.add(new Object[] { clientOS, data });
             }
         }
-        
+
         return testDataList.toArray(new Object[0][]);
     }
 
-    @DataProvider(name = "validStoreDataAndroid")
-    public static Object[][] getValidStoreDataForAndroid() {
-        GetStoreTestDataWrapper wrapper = loadTestData();
-        List<Object[]> testDataList = new ArrayList<>();
-        
-        for (StoreTestData data : wrapper.getTestData()) {
-            testDataList.add(new Object[]{CLIENT_OS.eatsure_android, data});
-        }
-        
-        return testDataList.toArray(new Object[0][]);
-    }
-
-    @DataProvider(name = "validStoreDataIOS")
-    public static Object[][] getValidStoreDataForIOS() {
-        GetStoreTestDataWrapper wrapper = loadTestData();
-        List<Object[]> testDataList = new ArrayList<>();
-        
-        for (StoreTestData data : wrapper.getTestData()) {
-            testDataList.add(new Object[]{CLIENT_OS.eatsure_ios, data});
-        }
-        
-        return testDataList.toArray(new Object[0][]);
-    }
-
-    @DataProvider(name = "validStoreDataWeb")
-    public static Object[][] getValidStoreDataForWeb() {
-        GetStoreTestDataWrapper wrapper = loadTestData();
-        List<Object[]> testDataList = new ArrayList<>();
-        
-        for (StoreTestData data : wrapper.getTestData()) {
-            testDataList.add(new Object[]{CLIENT_OS.eatsure_web, data});
-        }
-        
-        return testDataList.toArray(new Object[0][]);
-    }
 }

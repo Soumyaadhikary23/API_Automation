@@ -30,6 +30,29 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    public VerifyGetStoreDataResponse hasBusinessErrorCode(Integer expectedErrorCode) {
+        softAssertions.assertThat(response.jsonPath().getInt("business_error_code"))
+                .describedAs("business_error_code")
+                .isEqualTo(expectedErrorCode);
+        return this;
+    }
+
+    public VerifyGetStoreDataResponse hasBusinessErrorMessage(String expectedErrorMessage) {
+        softAssertions.assertThat(response.jsonPath().getString("message"))
+                .describedAs("business error message")
+                .isEqualTo(expectedErrorMessage);
+        return this;
+    }
+
+    public VerifyGetStoreDataResponse storesArrayIsEmpty() {
+        List<Object> stores = response.jsonPath().getList("stores");
+        softAssertions.assertThat(stores)
+                .describedAs("stores array")
+                .isNotNull()
+                .isEmpty();
+        return this;
+    }
+
     public VerifyGetStoreDataResponse findStoreByCode(String storeCode) {
         List<Map<String, Object>> stores = response.jsonPath().getList("stores");
         softAssertions.assertThat(stores)
@@ -499,6 +522,21 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
                 .assertAll();
         
         log.info("[PASSED] Store type validation completed successfully");
+    }
+
+    @Step("Validate business error response when stores are not found")
+    public static void validateBusinessErrorForNoStores(Response response) {
+        log.info("[ASSERTION GROUP] Validating business error response for no stores found");
+        log.info("[EXECUTING] Assertions: statusCode=200, businessErrorCode=1101, message='We will open in your location soon!', storesArrayEmpty");
+        
+        assertThat(response)
+                .statusCodeIs(200)
+                .hasBusinessErrorCode(1101)
+                .hasBusinessErrorMessage("We will open in your location soon!")
+                .storesArrayIsEmpty()
+                .assertAll();
+        
+        log.info("[PASSED] Business error validation completed successfully");
     }
 
 }
