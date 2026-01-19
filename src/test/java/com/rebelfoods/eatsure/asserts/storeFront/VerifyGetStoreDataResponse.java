@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Map;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
-import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
 
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
@@ -23,6 +22,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return new VerifyGetStoreDataResponse(response);
     }
 
+    @Step("Validate stores array is not null")
     public VerifyGetStoreDataResponse storesArrayIsNotNull() {
         softAssertions.assertThat(response.jsonPath().getList("stores"))
                 .describedAs("stores array")
@@ -30,6 +30,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate business error code: {expectedErrorCode}")
     public VerifyGetStoreDataResponse hasBusinessErrorCode(Integer expectedErrorCode) {
         softAssertions.assertThat(response.jsonPath().getInt("business_error_code"))
                 .describedAs("business_error_code")
@@ -37,6 +38,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate business error message: {expectedErrorMessage}")
     public VerifyGetStoreDataResponse hasBusinessErrorMessage(String expectedErrorMessage) {
         softAssertions.assertThat(response.jsonPath().getString("message"))
                 .describedAs("business error message")
@@ -44,6 +46,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate stores array is empty")
     public VerifyGetStoreDataResponse storesArrayIsEmpty() {
         List<Object> stores = response.jsonPath().getList("stores");
         softAssertions.assertThat(stores)
@@ -53,6 +56,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Find store by code: {storeCode}")
     public VerifyGetStoreDataResponse findStoreByCode(String storeCode) {
         List<Map<String, Object>> stores = response.jsonPath().getList("stores");
         softAssertions.assertThat(stores)
@@ -71,6 +75,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate store ID: {expectedStoreId}")
     public VerifyGetStoreDataResponse hasStoreId(Integer expectedStoreId) {
         if (expectedStoreId != null && currentStore != null) {
             softAssertions.assertThat(currentStore.get("store_id"))
@@ -80,6 +85,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate store name: {expectedStoreName}")
     public VerifyGetStoreDataResponse hasStoreName(String expectedStoreName) {
         if (expectedStoreName != null && currentStore != null) {
             softAssertions.assertThat(currentStore.get("name"))
@@ -89,6 +95,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate store code: {expectedStoreCode}")
     public VerifyGetStoreDataResponse hasStoreCode(String expectedStoreCode) {
         if (expectedStoreCode != null && currentStore != null) {
             softAssertions.assertThat(currentStore.get("store_code"))
@@ -98,6 +105,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate city name: {expectedCityName}")
     public VerifyGetStoreDataResponse hasCityName(String expectedCityName) {
         if (expectedCityName != null && currentStore != null) {
             Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
@@ -113,6 +121,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate city ID: {expectedCityId}")
     public VerifyGetStoreDataResponse hasCityId(Integer expectedCityId) {
         if (expectedCityId != null && currentStore != null) {
             Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
@@ -125,6 +134,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate latitude: {expectedLatitude}")
     public VerifyGetStoreDataResponse hasLatitude(Double expectedLatitude) {
         if (expectedLatitude != null && currentStore != null) {
             Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
@@ -138,6 +148,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate longitude: {expectedLongitude}")
     public VerifyGetStoreDataResponse hasLongitude(Double expectedLongitude) {
         if (expectedLongitude != null && currentStore != null) {
             Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
@@ -151,6 +162,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate landmark: {expectedLandmark}")
     public VerifyGetStoreDataResponse hasLandmark(String expectedLandmark) {
         if (expectedLandmark != null && currentStore != null) {
             Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
@@ -163,6 +175,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate store type: {expectedStoreType}")
     public VerifyGetStoreDataResponse hasStoreType(String expectedStoreType) {
         if (expectedStoreType != null && currentStore != null) {
             softAssertions.assertThat(currentStore.get("store_type"))
@@ -172,6 +185,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate is rebel plus: {expectedIsRebelPlus}")
     public VerifyGetStoreDataResponse hasIsRebelPlus(Integer expectedIsRebelPlus) {
         if (expectedIsRebelPlus != null && currentStore != null) {
             softAssertions.assertThat(currentStore.get("is_rebel_plus"))
@@ -181,6 +195,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate store status: {expectedStoreStatus}")
     public VerifyGetStoreDataResponse hasStoreStatus(String expectedStoreStatus) {
         if (expectedStoreStatus != null && currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -193,6 +208,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate is opened: {expectedIsOpened}")
     public VerifyGetStoreDataResponse hasIsOpened(Integer expectedIsOpened) {
         if (expectedIsOpened != null && currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -205,6 +221,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate pickup is enabled")
     public VerifyGetStoreDataResponse hasPickupEnabled() {
         if (currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -217,6 +234,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate takeaway is enabled")
     public VerifyGetStoreDataResponse hasTakeawayEnabled() {
         if (currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -229,6 +247,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate delivery is enabled")
     public VerifyGetStoreDataResponse hasDeliveryEnabled() {
         if (currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -241,6 +260,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate dine-in is enabled")
     public VerifyGetStoreDataResponse hasDineInEnabled() {
         if (currentStore != null) {
             Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
@@ -253,6 +273,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate brand details array is present")
     public VerifyGetStoreDataResponse hasBrandDetailsArray() {
         if (currentStore != null) {
             List<Map<String, Object>> brandDetails = (List<Map<String, Object>>) currentStore.get("brand_details");
@@ -263,6 +284,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate not quick commerce eligible")
     public VerifyGetStoreDataResponse isNotQuickCommerceEligible() {
         if (currentStore != null) {
             softAssertions.assertThat(currentStore.get("is_quick_commerce_eligible"))
@@ -272,6 +294,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate not quickies")
     public VerifyGetStoreDataResponse isNotQuickies() {
         if (currentStore != null) {
             softAssertions.assertThat(currentStore.get("is_quickies"))
@@ -281,6 +304,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate taxes are present")
     public VerifyGetStoreDataResponse hasTaxes() {
         List<Map<String, Object>> taxes = response.jsonPath().getList("taxes");
         softAssertions.assertThat(taxes)
@@ -295,6 +319,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate delivery options are available")
     public VerifyGetStoreDataResponse hasDeliveryOptions() {
         Map<String, Object> deliveryOptions = response.jsonPath().getMap("available_delivery_options");
         softAssertions.assertThat(deliveryOptions)
@@ -304,6 +329,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate country specification: {isoCode}, {currencySymbol}, {currencyCode}, {countryName}, {timeZone}")
     public VerifyGetStoreDataResponse hasCountrySpecification(String isoCode, String currencySymbol,
             String currencyCode, String countryName, String timeZone) {
         Map<String, Object> countrySpec = response.jsonPath().getMap("country_specification");
@@ -330,6 +356,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate feature flags are present")
     public VerifyGetStoreDataResponse hasFeatureFlags() {
         Map<String, Object> featureFlags = response.jsonPath().getMap("feature_flags");
         softAssertions.assertThat(featureFlags)
@@ -338,6 +365,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate AB test details are present")
     public VerifyGetStoreDataResponse hasABTestDetails() {
         List<Map<String, Object>> abTestDetails = response.jsonPath().getList("ab_test_details");
         softAssertions.assertThat(abTestDetails)
@@ -347,6 +375,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate response structure")
     public VerifyGetStoreDataResponse hasResponseStructure() {
         Map<String, Object> responseBody = response.jsonPath().getMap("$");
         softAssertions.assertThat(responseBody)
@@ -356,187 +385,12 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
+    @Step("Validate response time is less than {milliseconds}ms")
     public VerifyGetStoreDataResponse responseTimeIsLessThan(long milliseconds) {
         softAssertions.assertThat(response.getTime())
                 .describedAs("response time")
                 .isLessThan(milliseconds);
         return this;
-    }
-
-    @Step("Validate basic store details - Store ID, Name, and Code")
-    public static void validateBasicStoreDetails(Response response, StoreTestData testData) {
-        log.info("[ASSERTION GROUP] Validating basic store details for store code: {}", testData.getExpectedStoreCode());
-        log.info("[EXECUTING] Assertions: statusCode=200, storesArrayNotNull, storeId, storeName, storeCode");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .storesArrayIsNotNull()
-                .findStoreByCode(testData.getExpectedStoreCode())
-                .hasStoreId(testData.getExpectedStoreId())
-                .hasStoreName(testData.getExpectedStoreName())
-                .hasStoreCode(testData.getExpectedStoreCode())
-                .assertAll();
-        
-        log.info("[PASSED] Basic store details validation completed successfully");
-    }
-
-    @Step("Validate location details - Latitude, Longitude, Landmark, and City")
-    public static void validateLocationDetails(Response response, StoreTestData testData) {
-        log.info("[ASSERTION GROUP] Validating location details for store: {}", testData.getExpectedStoreCode());
-        log.info("[EXECUTING] Assertions: latitude, longitude, landmark, cityId");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .findStoreByCode(testData.getExpectedStoreCode())
-                .hasLatitude(testData.getExpectedLatitude())
-                .hasLongitude(testData.getExpectedLongitude())
-                .hasLandmark(testData.getExpectedLandmark())
-                .hasCityId(testData.getExpectedCityId())
-                .assertAll();
-        
-        log.info("[PASSED] Location details validation completed successfully");
-    }
-
-    @Step("Validate API response time is acceptable")
-    public static void validateResponseTime(Response response) {
-        long responseTime = response.getTime();
-        log.info("[ASSERTION GROUP] Validating response time");
-        log.info("[EXECUTING] Assertion: responseTime < 5000ms | Actual: {} ms", responseTime);
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .responseTimeIsLessThan(5000L)
-                .assertAll();
-        
-        log.info("[PASSED] Response time validation completed successfully");
-    }
-
-    @Step("Validate response structure contains all required top-level fields")
-    public static void validateResponseStructure(Response response) {
-        log.info("[ASSERTION GROUP] Validating response structure");
-        log.info("[EXECUTING] Assertion: hasResponseStructure (all required top-level fields present)");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasResponseStructure()
-                .assertAll();
-        
-        log.info("[PASSED] Response structure validation completed successfully");
-    }
-
-    @Step("Validate store status and service availability")
-    public static void validateStoreStatus(Response response, StoreTestData testData) {
-        log.info("[ASSERTION GROUP] Validating store status and service availability for store: {}", testData.getExpectedStoreCode());
-        log.info("[EXECUTING] Assertions: storeStatus, pickupEnabled, takeawayEnabled, deliveryEnabled, dineInEnabled");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .findStoreByCode(testData.getExpectedStoreCode())
-                .hasStoreStatus(testData.getExpectedStoreStatus())
-                .hasPickupEnabled()
-                .hasTakeawayEnabled()
-                .hasDeliveryEnabled()
-                .hasDineInEnabled()
-                .assertAll();
-        
-        log.info("[PASSED] Store status validation completed successfully");
-    }
-
-    @Step("Validate brand details are present")
-    public static void validateBrandDetails(Response response, StoreTestData testData) {
-        log.info("[ASSERTION GROUP] Validating brand details for store: {}", testData.getExpectedStoreCode());
-        log.info("[EXECUTING] Assertion: hasBrandDetailsArray");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .findStoreByCode(testData.getExpectedStoreCode())
-                .hasBrandDetailsArray()
-                .assertAll();
-        
-        log.info("[PASSED] Brand details validation completed successfully");
-    }
-
-    @Step("Validate taxes are returned in response")
-    public static void validateTaxes(Response response) {
-        log.info("[ASSERTION GROUP] Validating taxes in response");
-        log.info("[EXECUTING] Assertion: hasTaxes");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasTaxes()
-                .assertAll();
-        
-        log.info("[PASSED] Taxes validation completed successfully");
-    }
-
-    @Step("Validate delivery options are available")
-    public static void validateDeliveryOptions(Response response) {
-        log.info("[ASSERTION GROUP] Validating delivery options in response");
-        log.info("[EXECUTING] Assertion: hasDeliveryOptions");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasDeliveryOptions()
-                .assertAll();
-        
-        log.info("[PASSED] Delivery options validation completed successfully");
-    }
-
-    @Step("Validate country specification details")
-    public static void validateCountrySpecification(Response response) {
-        log.info("[ASSERTION GROUP] Validating country specification for India");
-        log.info("[EXECUTING] Assertion: hasCountrySpecification(IND, ₹, INR, India, Asia/Kolkata)");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasCountrySpecification("IND", "₹", "INR", "India", "Asia/Kolkata")
-                .assertAll();
-        
-        log.info("[PASSED] Country specification validation completed successfully");
-    }
-
-    @Step("Validate feature flags are present")
-    public static void validateFeatureFlags(Response response) {
-        log.info("[ASSERTION GROUP] Validating feature flags in response");
-        log.info("[EXECUTING] Assertion: hasFeatureFlags");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasFeatureFlags()
-                .assertAll();
-        
-        log.info("[PASSED] Feature flags validation completed successfully");
-    }
-
-    @Step("Validate store type and quick commerce eligibility")
-    public static void validateStoreType(Response response, StoreTestData testData) {
-        log.info("[ASSERTION GROUP] Validating store type and commerce eligibility for store: {}", testData.getExpectedStoreCode());
-        log.info("[EXECUTING] Assertions: storeType, isNotQuickCommerceEligible, isNotQuickies");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .findStoreByCode(testData.getExpectedStoreCode())
-                .hasStoreType(testData.getExpectedStoreType())
-                .isNotQuickCommerceEligible()
-                .isNotQuickies()
-                .assertAll();
-        
-        log.info("[PASSED] Store type validation completed successfully");
-    }
-
-    @Step("Validate business error response when stores are not found")
-    public static void validateBusinessErrorForNoStores(Response response) {
-        log.info("[ASSERTION GROUP] Validating business error response for no stores found");
-        log.info("[EXECUTING] Assertions: statusCode=200, businessErrorCode=1101, message='We will open in your location soon!', storesArrayEmpty");
-        
-        assertThat(response)
-                .statusCodeIs(200)
-                .hasBusinessErrorCode(1101)
-                .hasBusinessErrorMessage("We will open in your location soon!")
-                .storesArrayIsEmpty()
-                .assertAll();
-        
-        log.info("[PASSED] Business error validation completed successfully");
     }
 
 }

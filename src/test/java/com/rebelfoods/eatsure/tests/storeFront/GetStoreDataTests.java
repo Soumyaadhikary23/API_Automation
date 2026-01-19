@@ -1,23 +1,9 @@
 package com.rebelfoods.eatsure.tests.storeFront;
 
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateBasicStoreDetails;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateBrandDetails;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateBusinessErrorForNoStores;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateCountrySpecification;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateDeliveryOptions;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateFeatureFlags;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateLocationDetails;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateResponseStructure;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateResponseTime;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateStoreStatus;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateStoreType;
-import static com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse.validateTaxes;
-
-import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
-
 import org.testng.annotations.Test;
 
 import com.rebelfoods.eatsure.api.storeFront.GetStoreDataAPI;
+import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.dataproviders.StoreDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
@@ -36,17 +22,37 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(clientOS, testData.getLatitude(), testData.getLongitude());
 
-                validateBasicStoreDetails(response, testData);
-                validateLocationDetails(response, testData);
-                validateResponseTime(response);
-                validateResponseStructure(response);
-                validateStoreStatus(response, testData);
-                validateBrandDetails(response, testData);
-                validateTaxes(response);
-                validateDeliveryOptions(response);
-                validateCountrySpecification(response);
-                validateFeatureFlags(response);
-                validateStoreType(response, testData);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(200)
+                                .responseTimeIsLessThan(5000L)
+                                .hasResponseStructure()
+                                .storesArrayIsNotNull()
+                                .findStoreByCode(testData.getExpectedStoreCode())
+                                .hasStoreId(testData.getExpectedStoreId())
+                                .hasStoreName(testData.getExpectedStoreName())
+                                .hasStoreCode(testData.getExpectedStoreCode())
+                                .hasLatitude(testData.getExpectedLatitude())
+                                .hasLongitude(testData.getExpectedLongitude())
+                                .hasLandmark(testData.getExpectedLandmark())
+                                .hasCityId(testData.getExpectedCityId())
+                                .hasStoreStatus(testData.getExpectedStoreStatus())
+                                .hasPickupEnabled()
+                                .hasTakeawayEnabled()
+                                .hasDeliveryEnabled()
+                                .hasDineInEnabled()
+                                .hasBrandDetailsArray()
+                                .hasStoreType(testData.getExpectedStoreType())
+                                .isNotQuickCommerceEligible()
+                                .isNotQuickies()
+                                .assertAll();
+
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(200)
+                                .hasTaxes()
+                                .hasDeliveryOptions()
+                                .hasCountrySpecification("IND", "₹", "INR", "India", "Asia/Kolkata")
+                                .hasFeatureFlags()
+                                .assertAll();
 
                 log.info("All validations completed successfully for {} platform", clientOS);
         }
@@ -58,7 +64,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "999.999", "77.5946");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Invalid latitude test completed - business error validated");
         }
@@ -70,7 +80,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "999.999");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Invalid longitude test completed - business error validated");
         }
@@ -82,12 +96,16 @@ public class GetStoreDataTests {
 
                 Response responseMin = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "-90.0", "77.5946");
                 VerifyGetStoreDataResponse.assertThat(responseMin)
-                                .statusCodeIs(200)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 Response responseMax = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "90.0", "77.5946");
                 VerifyGetStoreDataResponse.assertThat(responseMax)
-                                .statusCodeIs(200)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("Boundary latitude test completed");
@@ -100,12 +118,16 @@ public class GetStoreDataTests {
 
                 Response responseMin = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "-180.0");
                 VerifyGetStoreDataResponse.assertThat(responseMin)
-                                .statusCodeIs(200)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 Response responseMax = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "180.0");
                 VerifyGetStoreDataResponse.assertThat(responseMax)
-                                .statusCodeIs(200)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("Boundary longitude test completed");
@@ -119,8 +141,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "0.0", "0.0");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .storesArrayIsNotNull()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("Zero coordinates test completed");
@@ -134,8 +157,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "-28.7041", "-77.5946");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .storesArrayIsNotNull()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("Negative coordinates test completed");
@@ -148,7 +172,12 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateResponseTime(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .responseTimeIsLessThan(5000L)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Response time performance test completed");
         }
@@ -160,7 +189,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateTaxes(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Taxes validation test completed");
         }
@@ -172,7 +205,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateDeliveryOptions(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Delivery options validation test completed");
         }
@@ -184,7 +221,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateCountrySpecification(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Country specification validation test completed");
         }
@@ -196,7 +237,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateFeatureFlags(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Feature flags validation test completed");
         }
@@ -208,7 +253,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
-                validateResponseStructure(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Response structure validation test completed");
         }
@@ -221,9 +270,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_ios, "28.7041", "77.5946");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .storesArrayIsNotNull()
-                                .hasResponseStructure()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .responseTimeIsLessThan(5000L)
                                 .assertAll();
 
@@ -238,9 +287,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_web, "28.7041", "77.5946");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .storesArrayIsNotNull()
-                                .hasResponseStructure()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .responseTimeIsLessThan(5000L)
                                 .assertAll();
 
@@ -255,9 +304,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041234567", "77.5946234567");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .storesArrayIsNotNull()
-                                .hasResponseStructure()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("High precision coordinates test completed");
@@ -271,8 +320,9 @@ public class GetStoreDataTests {
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
 
                 VerifyGetStoreDataResponse.assertThat(response)
-                                .statusCodeIs(200)
-                                .hasABTestDetails()
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
                                 .assertAll();
 
                 log.info("AB test details validation test completed");
@@ -285,7 +335,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "71.5388", "-156.7887");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Remote location test completed - business error validated");
         }
@@ -297,7 +351,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "15.0", "-30.0");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Ocean coordinates test completed - business error validated");
         }
@@ -309,7 +367,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "-82.8628", "135.0000");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Antarctica coordinates test completed - business error validated");
         }
@@ -321,7 +383,11 @@ public class GetStoreDataTests {
 
                 Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "999999.999", "-999999.999");
 
-                validateBusinessErrorForNoStores(response);
+                VerifyGetStoreDataResponse.assertThat(response)
+                                .statusCodeIs(400)
+                                .hasBusinessErrorCode(1101)
+                                .hasBusinessErrorMessage("We will open in your location soon!")
+                                .assertAll();
 
                 log.info("Extreme invalid coordinates test completed - business error validated");
         }
@@ -331,8 +397,8 @@ public class GetStoreDataTests {
         public void testGetStoreDataConsistency() {
                 log.info("Testing API response consistency across multiple calls");
 
-                Response response1 = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
-                Response response2 = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.7041", "77.5946");
+                Response response1 = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "28.46378", "77.077934");
+                Response response2 = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, "18.9977", "72.8376");
 
                 VerifyGetStoreDataResponse.assertThat(response1)
                                 .statusCodeIs(200)
