@@ -1,12 +1,12 @@
-package com.rebelfoods.eatsure.tests.storeFront;
+package com.rebelfoods.eatsure.tests.storefront;
 
 import org.testng.annotations.Test;
 
-import com.rebelfoods.eatsure.api.storeFront.GetStoreDataAPI;
-import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
+import com.rebelfoods.eatsure.api.storefront.GetStoreDataAPI;
+import com.rebelfoods.eatsure.asserts.storefront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.dataproviders.StoreDataProvider;
-import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
+import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;

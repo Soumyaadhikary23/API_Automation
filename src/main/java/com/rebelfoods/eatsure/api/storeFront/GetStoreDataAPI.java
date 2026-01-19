@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.api.storeFront;
+package com.rebelfoods.eatsure.api.storefront;
 
 import static io.restassured.RestAssured.given;
 
@@ -9,7 +9,7 @@ import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import io.restassured.response.Response;
 
 public final class GetStoreDataAPI {
-
+    
     private GetStoreDataAPI() {
     }
 

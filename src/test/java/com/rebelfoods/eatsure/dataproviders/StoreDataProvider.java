@@ -11,7 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
 import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.pojo.testdata.GetStoreTestDataWrapper;
-import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
+import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
 import lombok.extern.slf4j.Slf4j;
 
