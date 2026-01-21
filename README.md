@@ -1,193 +1,153 @@
-# 🍽️ Eatsure API QA Automation
+# Eatsure API Test Automation Framework
 
 [![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://www.oracle.com/java/)
-[![Maven](https://img.shields.io/badge/Maven-3.8+-blue.svg)](https://maven.apache.org/)
-[![RestAssured](https://img.shields.io/badge/RestAssured-5.5.6-green.svg)](https://rest-assured.io/)
-[![Cucumber](https://img.shields.io/badge/Cucumber-7.14.0-brightgreen.svg)](https://cucumber.io/)
-[![TestNG](https://img.shields.io/badge/TestNG-7.11.0-red.svg)](https://testng.org/)
-[![Allure](https://img.shields.io/badge/Allure-2.24.0-yellow.svg)](https://docs.qameta.io/allure/)
+[![Maven](https://img.shields.io/badge/Maven-3.6+-blue.svg)](https://maven.apache.org/)
+[![RestAssured](https://img.shields.io/badge/RestAssured-5.5.0-green.svg)](https://rest-assured.io/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.10.2-red.svg)](https://testng.org/)
+[![Allure](https://img.shields.io/badge/Allure-2.29.1-yellow.svg)](https://docs.qameta.io/allure/)
 
-A robust and scalable **API Test Automation Framework** for Eatsure, built with industry-standard tools and best practices. This framework leverages **RestAssured** for API testing, **Cucumber BDD** for behavior-driven development, **TestNG** for test execution, and **Allure** for comprehensive reporting.
+## 📋 Overview
 
----
+Enterprise-grade **REST API Test Automation Framework** for the **Eatsure Platform** at Rebel Foods. Built with industry best practices using RestAssured, TestNG, and Maven, this framework provides comprehensive API testing capabilities across multiple modules including store management, menu operations, order processing, and customer services.
 
-## 📋 Table of Contents
+### Key Features
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Prerequisites](#-prerequisites)
-- [Installation](#-installation)
-- [Configuration](#-configuration)
-- [Running Tests](#-running-tests)
-- [Reporting](#-reporting)
-- [Writing Tests](#-writing-tests)
-- [Best Practices](#-best-practices)
-- [CI/CD Integration](#-cicd-integration)
-- [Troubleshooting](#-troubleshooting)
-- [Contributing](#-contributing)
+✅ **Modern Tech Stack**: Java 17, RestAssured 5.5.0, TestNG 7.10.2  
+✅ **Fluent Assertions**: Custom AssertJ-based validation framework  
+✅ **Data-Driven Testing**: JSON-based DataProvider support  
+✅ **Configuration Management**: Owner library for multi-source configs  
+✅ **Builder Pattern**: Simplified API and request construction  
+✅ **Allure Reporting**: Rich HTML reports with step-by-step execution  
+✅ **Parallel Execution**: TestNG parallel test execution support  
+✅ **Type Safety**: Lombok-powered POJOs with compile-time validation  
 
 ---
 
-## ✨ Features
+## 📚 Documentation
 
-- 🎯 **BDD Framework** - Cucumber-based behavior-driven development approach
-- 🔌 **API Testing** - Comprehensive REST API testing with RestAssured
-- 📊 **Rich Reporting** - Allure and Cucumber HTML reports with detailed insights
-- 🗄️ **Database Validation** - MySQL integration for data verification
-- 🔄 **Parallel Execution** - Support for parallel test execution
-- 📝 **Detailed Logging** - Comprehensive logging for debugging
-- 🎨 **Clean Architecture** - Well-organized project structure following best practices
-- 🔧 **Easy Configuration** - Centralized configuration management
-- 📦 **Maven Build** - Simplified dependency and build management
+This framework provides **three comprehensive guides** for different audiences:
+
+| Guide | Audience | Purpose |
+|-------|----------|---------|
+| **[This README](#quick-start)** | Quick reference | Setup, running tests, basic examples |
+| **[README_DEVELOPER_GUIDE.md](./docs/README_DEVELOPER_GUIDE.md)** | Human developers | Complete step-by-step tutorial for adding API tests |
+| **[README_AGENTIC_IDE_GUIDE.md](./docs/README_AGENTIC_IDE_GUIDE.md)** | AI-powered IDEs | Sequential implementation guide from cURL to tests |
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Quick Start
 
-| Technology | Version | Purpose |
-|------------|---------|---------|
-| **Java** | 17 | Programming Language |
-| **Maven** | 3.8+ | Build & Dependency Management |
-| **RestAssured** | 5.5.6 | API Testing Library |
-| **Cucumber** | 7.14.0 | BDD Framework |
-| **TestNG** | 7.11.0 | Test Execution Framework |
-| **Allure** | 2.24.0 | Test Reporting |
-| **Jackson** | 2.20.0 | JSON Processing |
-| **MySQL Connector** | 9.4.0 | Database Connectivity |
+### Prerequisites
+
+- **JDK 17** or higher
+- **Maven 3.6+**
+- **Git**
+- **IDE**: IntelliJ IDEA or Eclipse with Lombok plugin
+
+### Installation
+
+```bash
+# 1. Clone repository
+git clone git@bitbucket.org:faasos/eatsure-api-qa-automation.git
+cd eatsure-api-qa-automation
+
+# 2. Install dependencies
+mvn clean install -DskipTests
+
+# 3. Verify setup
+mvn clean test -Dgroups=Smoke
+```
+
+### Setup Lombok in IDE
+
+**IntelliJ IDEA:**
+1. Go to `File → Settings → Plugins`
+2. Search for "Lombok" and install
+3. Enable annotation processing: `Settings → Build → Compiler → Annotation Processors`
+
+**Eclipse:**
+1. Download `lombok.jar` from https://projectlombok.org/download
+2. Run: `java -jar lombok.jar`
+3. Select Eclipse installation and install
 
 ---
 
-## 📁 Project Structure
+## 🏗️ Framework Architecture
 
 ```
 eatsure-api-qa-automation/
-├── src/
-│   ├── main/
-│   │   └── java/
-│   │       └── com/rebelfoods/eatsure/
-│   └── test/
-│       └── java/
-│           ├── com/rebelfoods/eatsure/
-│           │   ├── runner/
-│           │   │   └── RunnerTest.java          # TestNG Cucumber Runner
-│           │   ├── stepDefinition/              # Step Definition Classes
-│           │   ├── hooks/                       # Cucumber Hooks
-│           │   ├── utils/                       # Utility Classes
-│           │   └── models/                      # POJO Models
-│           └── resources/
-│               ├── features/                    # Cucumber Feature Files
-│               │   ├── CustomerAllAddress.feature
-│               │   ├── CustomerAllDetails.feature
-│               │   └── OTP.feature
-│               └── config/                      # Configuration Files
-├── allure-results/                              # Allure Test Results
-├── target/
-│   ├── jsonReports/                             # Cucumber JSON Reports
-│   └── custom-reports/                          # Cucumber HTML Reports
-├── pom.xml                                      # Maven Configuration
-└── README.md
+├── src/main/java/com/rebelfoods/eatsure/
+│   ├── api/              # API classes (StoreAPI, MenuAPI, etc.)
+│   ├── builders/         # Request builders
+│   ├── config/           # Configuration management (Owner library)
+│   ├── entities/         # Request/Response POJOs
+│   ├── auth/             # Authentication utilities
+│   ├── baseSpec/         # RestAssured request specs
+│   └── utils/            # Utility classes
+│
+├── src/test/java/com/rebelfoods/eatsure/
+│   ├── asserts/          # Custom assertion classes
+│   ├── tests/            # Test classes
+│   ├── listeners/        # TestNG listeners
+│   └── utils/            # Test utilities
+│
+└── src/test/resources/
+    ├── config.properties     # Common configuration
+    ├── api.properties        # API endpoints
+    └── test-data/            # JSON test data files
+        └── qa/
+            └── store-data.json
 ```
 
----
+### Design Patterns
 
-## 📦 Prerequisites
-
-Before you begin, ensure you have the following installed:
-
-- ☕ **Java JDK 17** or higher
-  ```bash
-  java -version
-  ```
-
-- 📦 **Apache Maven 3.8+**
-  ```bash
-  mvn -version
-  ```
-
-- 🗄️ **MySQL** (if database validation is required)
-
-- 🌐 **Git**
-  ```bash
-  git --version
-  ```
-
----
-
-## 🚀 Installation
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/rebelfoods/eatsure-api-qa-automation.git
-cd eatsure-api-qa-automation
-```
-
-### 2. Install Dependencies
-
-```bash
-mvn clean install -DskipTests
-```
-
-This will download all required dependencies defined in `pom.xml`.
-
-### 3. Verify Installation
-
-```bash
-mvn clean compile
-```
-
----
-
-## ⚙️ Configuration
-
-### Environment Configuration
-
-Create or update configuration files in `src/test/java/resources/config/`:
-
-- **API Base URL**: Configure your API endpoints
-- **Database Credentials**: Set up MySQL connection details
-- **Test Data**: Manage test data files
-
-### Maven Configuration
-
-The `pom.xml` includes pre-configured plugins:
-
-- **Maven Surefire Plugin** - Test execution with Allure AspectJ weaver
-- **Cucumber Reporting Plugin** - Generates detailed HTML reports
-- **Maven Compiler Plugin** - Java 17 compilation
+1. **API Object Model**: One class per module (e.g., `StoreAPI.java`)
+2. **Builder Pattern**: Fluent API construction (`StoreAPI.useAs(UserType.STOREMANAGER)`)
+3. **Fluent Assertions**: Chainable validations (`assertThat(response).statusCodeIs(200).assertAll()`)
+4. **Factory Pattern**: Configuration and authentication management
+5. **Data-Driven**: JSON + TestNG DataProvider
 
 ---
 
 ## 🏃 Running Tests
 
-### Run All Tests
+### Basic Commands
 
 ```bash
+# Run all tests
 mvn clean test
+
+# Run specific test class
+mvn clean test -Dtest=GetStoreDataTests
+
+# Run specific test method
+mvn clean test -Dtest=GetStoreDataTests#testGetStoreDataWithValidCoordinates
+
+# Run with test groups
+mvn clean test -Dgroups=Smoke
+mvn clean test -Dgroups=storeFrontRegression,getStoreTests
+mvn clean test -DexcludedGroups=NegativeTests
+
+# Run with environment override
+mvn clean test -Denvironment=staging
+
+# Run with API logs enabled
+mvn clean test -DenableAPILogs=true
+
+# Parallel execution
+mvn clean test -Dparallel=tests -DthreadCount=5
 ```
 
-### Run Specific Feature
+### IDE Execution
 
+**IntelliJ IDEA:**
+- Right-click on test class → Run
+- Right-click on test method → Run
+- Right-click on package → Run All Tests
+
+**Using TestNG XML:**
 ```bash
-mvn clean test -Dcucumber.filter.tags="@YourTag"
-```
-
-### Run with Specific Runner
-
-```bash
-mvn clean test -Dtest=RunnerTest
-```
-
-### Parallel Execution
-
-Modify the `@DataProvider` annotation in `RunnerTest.java`:
-
-```java
-@DataProvider(parallel = true)
-public Object[][] scenarios() {
-    return super.scenarios();
-}
+mvn clean test -DsuiteXmlFile=testng.xml
 ```
 
 ---
@@ -196,317 +156,275 @@ public Object[][] scenarios() {
 
 ### Allure Reports
 
-#### Generate Allure Report
-
 ```bash
+# Generate and view report
+mvn clean test
 mvn allure:serve
-```
 
-Or manually:
-
-```bash
+# Generate static report
 mvn allure:report
+# Report location: target/site/allure-maven-plugin/index.html
 ```
 
-Then open `target/site/allure-maven-plugin/index.html` in your browser.
-
-#### Allure Features:
-- ✅ Test execution timeline
-- 📈 Graphical test statistics
-- 🔍 Detailed step-by-step execution
-- 📎 Request/Response attachments
-- 📊 Trend analysis
-
-### Cucumber Reports
-
-After test execution, reports are generated in:
-
-- **JSON Report**: `target/jsonReports/cucumber-reports.json`
-- **HTML Report**: `target/custom-reports/cucumber-htmlreports.html`
-
-Open the HTML report in your browser for a detailed view.
+**Report Features:**
+- Test execution trends and statistics
+- Step-by-step test execution with @Step annotations
+- Request/Response details
+- Test duration and timing
+- Failure screenshots and logs
+- Test categories by severity and features
 
 ---
 
-## ✍️ Writing Tests
+## 📝 Quick Example
 
-### Feature File Example
-
-Create a new feature file in `src/test/java/resources/features/`:
-
-```gherkin
-@API @Regression
-Feature: User Authentication
-
-  @Smoke @Login
-  Scenario: Successful user login with valid credentials
-    Given the user has valid credentials
-    When the user sends a POST request to "/api/v1/login"
-    Then the response status code should be 200
-    And the response should contain authentication token
-    And the token should be valid for 24 hours
-
-  @Negative
-  Scenario Outline: Failed login with invalid credentials
-    Given the user has invalid credentials with "<username>" and "<password>"
-    When the user sends a POST request to "/api/v1/login"
-    Then the response status code should be 401
-    And the response should contain error message "<error>"
-
-    Examples:
-      | username        | password    | error                  |
-      | invalid@test.com| wrongpass   | Invalid credentials    |
-      | test@test.com   | wrongpass   | Invalid password       |
-```
-
-### Step Definition Example
-
-Create corresponding step definitions in `src/test/java/com/rebelfoods/eatsure/stepDefinition/`:
+### 1. API Class Pattern
 
 ```java
-package com.rebelfoods.eatsure.stepDefinition;
-
-import io.cucumber.java.en.*;
-import io.restassured.response.Response;
-import static io.restassured.RestAssured.*;
-import static org.testng.Assert.*;
-
-public class AuthenticationSteps {
-    
-    private Response response;
-    
-    @Given("the user has valid credentials")
-    public void userHasValidCredentials() {
-        // Setup valid credentials
+public final class GetStoreDataAPI {
+    private GetStoreDataAPI() {
     }
     
-    @When("the user sends a POST request to {string}")
-    public void sendPostRequest(String endpoint) {
-        response = given()
-            .contentType("application/json")
-            .body(requestBody)
-        .when()
-            .post(endpoint);
-    }
-    
-    @Then("the response status code should be {int}")
-    public void verifyStatusCode(int expectedStatusCode) {
-        assertEquals(response.getStatusCode(), expectedStatusCode);
+    public static Response get(CLIENT_OS clientOS, String latitude, String longitude) {
+        return given()
+                .spec(SpecFactory.getSpecFor(clientOS).build())
+                .basePath(ApiConfigFactory.getConfig().storeFront())
+                .queryParam("lat", latitude)
+                .queryParam("long", longitude)
+                .log().ifValidationFails()
+                .when()
+                .get(ApiConfigFactory.getConfig().getStoreData())
+                .then()
+                .log().ifError()
+                .extract()
+                .response();
     }
 }
 ```
+
+### 2. Custom Assertion Pattern
+
+```java
+public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDataResponse> {
+    
+    private VerifyGetStoreDataResponse(Response response) {
+        super(VerifyGetStoreDataResponse.class, response);
+    }
+    
+    public static VerifyGetStoreDataResponse assertThat(Response response) {
+        return new VerifyGetStoreDataResponse(response);
+    }
+    
+    @Step("Stores array is not null")
+    public VerifyGetStoreDataResponse storesArrayIsNotNull() {
+        softAssertions.assertThat(response.jsonPath().getList("stores"))
+                .describedAs("stores array")
+                .isNotNull();
+        return this;
+    }
+}
+```
+
+### 3. Test Pattern
+
+```java
+@Feature("Store Management")
+@Slf4j
+public class GetStoreDataTests {
+    
+    @Test(groups = {"storeFrontRegression", "Smoke"}, 
+          description = "Verify get store data API")
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGetStoreData() {
+        log.info("=== Test: Get Store Data ===");
+        
+        // Arrange
+        String latitude = "12.9716";
+        String longitude = "77.5946";
+        
+        // Act
+        Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, latitude, longitude);
+        
+        // Assert
+        VerifyGetStoreDataResponse.assertThat(response)
+                .statusCodeIs(200)
+                .storesArrayIsNotNull()
+                .assertAll();
+        
+        log.info("Store data retrieved successfully");
+    }
+}
+```
+
+### 4. Data-Driven Test Pattern
+
+```java
+@DataProvider(name = "loginDataProvider")
+public Object[][] getLoginData() {
+    String environment = ConfigFactory.getConfig().environment();
+    String filePath = String.format("test-data/%s/login-data.json", environment);
+    LoginDataWrapper wrapper = JsonDataReader.readJsonFile(filePath, LoginDataWrapper.class);
+    return wrapper.getLoginData().stream()
+            .map(data -> new Object[]{data})
+            .toArray(Object[][]::new);
+}
+
+@Test(dataProvider = "loginDataProvider", 
+      groups = {"LoginRegression"})
+@Severity(SeverityLevel.CRITICAL)
+public void testLoginWithDataProvider(LoginData data) {
+    log.info("Testing login for role: {}", data.getRole());
+    
+    Response response = LoginApi.post(
+        LoginRequest.getLoginRequest(
+            data.getUserData(), 
+            data.getUsername(), 
+            data.getPassword()
+        )
+    );
+    
+    VerifyLoginResponse.assertThat(response)
+            .statusCodeIs(200)
+            .userTokenIsNotNull()
+            .assertAll();
+}
+```
+
+---
+
+## 🔧 Configuration
+
+### config.properties
+```properties
+environment=qa
+enableAPILogs=false
+```
+
+### api.properties
+```properties
+store_front=/storefront
+get_store_data=/get_store_data
+get_menu=/get_menu
+place_order=/place_order
+```
+
+### Reading Configuration
+
+```java
+// Framework config
+String env = ConfigFactory.getConfig().environment();
+
+// API config
+String endpoint = ApiConfigFactory.getConfig().getStoreData();
+```
+
+### Runtime Overrides
+
+```bash
+mvn clean test -Denvironment=staging -DenableAPILogs=true
+```
+
+---
+
+## 📖 Adding New API Tests
+
+For **human developers**, follow the comprehensive step-by-step guide:
+👉 **[README_DEVELOPER_GUIDE.md](./docs/README_DEVELOPER_GUIDE.md)**
+
+For **AI-powered IDEs** (Windsurf, Cursor, GitHub Copilot) to auto-generate tests from cURL:
+👉 **[README_AGENTIC_IDE_GUIDE.md](./docs/README_AGENTIC_IDE_GUIDE.md)**
+
+### Quick Checklist
+
+- [ ] Add endpoint to `api.properties`
+- [ ] Update `ApiConfig.java`
+- [ ] Create request entity POJOs
+- [ ] Create request builder
+- [ ] Create API class
+- [ ] Create custom assertion class
+- [ ] Create test class with tests
+- [ ] Add test data JSON (optional)
+- [ ] Run and verify tests
+
+---
+
+## 🧪 Test Categories
+
+| Group | Purpose | Example |
+|-------|---------|---------|
+| `Smoke` | Quick sanity tests | Basic endpoint validation |
+| `Regression` | Full test suite | All module tests |
+| `E2E` | End-to-end workflows | Complete business flows |
+| `NegativeTests` | Error handling | Invalid inputs, missing fields |
+| `DataDriven` | Multiple scenarios | JSON-based test data |
+| `{Module}Regression` | Module-specific | `storeFrontRegression`, `menuRegression` |
 
 ---
 
 ## 🎯 Best Practices
 
-### 1. **Feature File Organization**
-- Group related scenarios in the same feature file
-- Use meaningful tags (@Smoke, @Regression, @API)
-- Keep scenarios independent and atomic
+### ✅ DO
 
-### 2. **Step Definitions**
-- Follow the DRY (Don't Repeat Yourself) principle
-- Use parameterized steps for reusability
-- Keep step definitions simple and focused
-
-### 3. **Test Data Management**
-- Externalize test data from feature files
-- Use data tables for multiple test cases
-- Avoid hardcoding sensitive data
-
-### 4. **Assertions**
-- Use meaningful assertion messages
-- Validate both positive and negative scenarios
-- Check response status, headers, and body
-
-### 5. **Logging**
+- Use builder pattern for API classes
+- Create dedicated request builders
+- Use fluent assertions with `.assertAll()`
+- Add meaningful test descriptions
 - Log important test steps
-- Capture request/response for debugging
-- Use appropriate log levels
+- Use TestNG groups for organization
+- Store test data in JSON files
+- Use appropriate severity levels
+
+### ❌ DON'T
+
+- Hardcode URLs or credentials
+- Skip `.assertAll()` in assertions
+- Use magic numbers or strings
+- Create tests without groups
+- Leave tests without descriptions
+- Ignore logging best practices
+- Duplicate test data across files
 
 ---
 
-## 🔄 CI/CD Integration
+## 🛠️ Tech Stack
 
-### Jenkins Pipeline Example
-
-```groovy
-pipeline {
-    agent any
-    
-    tools {
-        maven 'Maven 3.8'
-        jdk 'JDK 17'
-    }
-    
-    stages {
-        stage('Checkout') {
-            steps {
-                git 'https://github.com/rebelfoods/eatsure-api-qa-automation.git'
-            }
-        }
-        
-        stage('Build') {
-            steps {
-                sh 'mvn clean compile'
-            }
-        }
-        
-        stage('Test') {
-            steps {
-                sh 'mvn clean test'
-            }
-        }
-        
-        stage('Generate Report') {
-            steps {
-                allure includeProperties: false,
-                       jdk: '',
-                       results: [[path: 'allure-results']]
-            }
-        }
-    }
-    
-    post {
-        always {
-            publishHTML([
-                reportDir: 'target/custom-reports',
-                reportFiles: 'cucumber-htmlreports.html',
-                reportName: 'Cucumber Report'
-            ])
-        }
-    }
-}
-```
-
-### GitHub Actions Example
-
-```yaml
-name: API Test Automation
-
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main ]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v3
-    
-    - name: Set up JDK 17
-      uses: actions/setup-java@v3
-      with:
-        java-version: '17'
-        distribution: 'temurin'
-        
-    - name: Cache Maven packages
-      uses: actions/cache@v3
-      with:
-        path: ~/.m2
-        key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
-        
-    - name: Run Tests
-      run: mvn clean test
-      
-    - name: Generate Allure Report
-      uses: simple-elf/allure-report-action@master
-      if: always()
-      with:
-        allure_results: allure-results
-        
-    - name: Upload Test Results
-      uses: actions/upload-artifact@v3
-      if: always()
-      with:
-        name: test-results
-        path: target/
-```
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Java | 17 | Programming language |
+| Maven | 3.6+ | Build tool |
+| RestAssured | 5.5.0 | API testing library |
+| TestNG | 7.10.2 | Testing framework |
+| Allure | 2.29.1 | Reporting |
+| Lombok | 1.18.36 | Boilerplate reduction |
+| Owner | 1.0.12 | Configuration management |
+| AssertJ | 3.26.3 | Fluent assertions |
+| Podam | 8.0.0 | Test data generation |
+| Jackson | 2.18.2 | JSON processing |
 
 ---
 
-## 🐛 Troubleshooting
+## 📞 Support
 
-### Common Issues
-
-#### 1. **Maven Dependencies Not Downloading**
-```bash
-mvn clean install -U
-```
-
-#### 2. **Java Version Mismatch**
-Ensure Java 17 is set as default:
-```bash
-export JAVA_HOME=/path/to/java17
-```
-
-#### 3. **Allure Report Not Generating**
-Install Allure CLI:
-```bash
-# macOS
-brew install allure
-
-# Windows
-scoop install allure
-
-# Linux
-sudo apt-add-repository ppa:qameta/allure
-sudo apt-get update
-sudo apt-get install allure
-```
-
-#### 4. **Tests Not Running**
-- Verify `RunnerTest.java` is in the correct package
-- Check feature file paths in `@CucumberOptions`
-- Ensure step definitions are in the glue path
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Please follow these guidelines:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/AmazingFeature`)
-3. **Commit** your changes (`git commit -m 'Add some AmazingFeature'`)
-4. **Push** to the branch (`git push origin feature/AmazingFeature`)
-5. **Open** a Pull Request
-
-### Code Standards
-- Follow Java naming conventions
-- Write meaningful commit messages
-- Add comments for complex logic
-- Update documentation as needed
-- Ensure all tests pass before submitting PR
+- **Author**: karan.sonkar@rebelfoods.com
+- **Repository**: https://bitbucket.org/faasos/eatsure-api-qa-automation/
+- **Internal Wiki**: [Eatsure API Automation Documentation]
 
 ---
 
 ## 📄 License
 
-This project is proprietary and confidential. © 2024 Rebel Foods. All rights reserved.
+Internal use only - Rebel Foods © 2026
 
 ---
 
-## 📞 Contact & Support
+## 🔗 Quick Links
 
-For questions or support, please contact:
-
-- **Team**: QA Automation Team
-- **Email**: qa-automation@rebelfoods.com
-- **Slack**: #eatsure-qa-automation
-
----
-
-## 🙏 Acknowledgments
-
-- **Rebel Foods** - For providing the platform and support
-- **RestAssured** - For the excellent API testing library
-- **Cucumber** - For the BDD framework
-- **Allure** - For comprehensive reporting capabilities
+- **[Developer Guide](./docs/README_DEVELOPER_GUIDE.md)** - Complete tutorial for adding API tests
+- **[Agentic IDE Guide](./docs/README_AGENTIC_IDE_GUIDE.md)** - Guide for AI-powered test generation
+- **[Allure Documentation](https://docs.qameta.io/allure/)** - Reporting framework
+- **[RestAssured Documentation](https://rest-assured.io/)** - API testing library
+- **[TestNG Documentation](https://testng.org/)** - Testing framework
+- **[Owner Documentation](http://owner.aeonbits.org/)** - Configuration management
 
 ---
 

@@ -10,7 +10,7 @@ import io.restassured.specification.RequestSpecification;
 import static io.restassured.RestAssured.given;
 import static org.testng.Assert.assertEquals;
 
-public class GetALLAddress_StepDefination extends Utils {
+public class GetAllAddressStepDefinitions extends Utils {
 
     public static RequestSpecification request;
     public static Response response;

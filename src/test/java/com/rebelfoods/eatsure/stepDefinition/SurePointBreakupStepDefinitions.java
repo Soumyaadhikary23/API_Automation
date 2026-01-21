@@ -14,7 +14,7 @@ import static org.testng.Assert.*;
 
 
 @Test
-public class SurePointBreakup_StepDefination extends Utils {
+public class SurePointBreakupStepDefinitions extends Utils {
     public static RequestSpecification request;
     public static Response response;
 

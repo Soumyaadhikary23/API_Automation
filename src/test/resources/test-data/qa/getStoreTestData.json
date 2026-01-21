@@ -1,0 +1,20 @@
+{
+  "testData": [
+    {
+      "testName": "CBD Belapur Store",
+      "latitude": "19.01352",
+      "longitude": "73.0302550000001",
+      "expectedStoreId": 10629,
+      "expectedStoreName": "CBD Belapur",
+      "expectedStoreCode": "PST001781127",
+      "expectedCityName": "Mumbai",
+      "expectedCityId": 14,
+      "expectedLatitude": 19.033,
+      "expectedLongitude": 73.0297,
+      "expectedLandmark": "CBD Belapur",
+      "expectedStoreType": "hybrid_store",
+      "expectedIsRebelPlus": 1,
+      "expectedStoreStatus": "paused"
+    }
+  ]
+}

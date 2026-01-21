@@ -1,0 +1,396 @@
+package com.rebelfoods.eatsure.asserts.storefront;
+
+import java.util.List;
+import java.util.Map;
+
+import com.rebelfoods.eatsure.asserts.VerifyResponse;
+
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDataResponse> {
+
+    private Map<String, Object> currentStore;
+
+    public VerifyGetStoreDataResponse(Response response) {
+        super(VerifyGetStoreDataResponse.class, response);
+    }
+
+    public static VerifyGetStoreDataResponse assertThat(Response response) {
+        return new VerifyGetStoreDataResponse(response);
+    }
+
+    @Step("Validate stores array is not null")
+    public VerifyGetStoreDataResponse storesArrayIsNotNull() {
+        softAssertions.assertThat(response.jsonPath().getList("stores"))
+                .describedAs("stores array")
+                .isNotNull();
+        return this;
+    }
+
+    @Step("Validate business error code: {expectedErrorCode}")
+    public VerifyGetStoreDataResponse hasBusinessErrorCode(Integer expectedErrorCode) {
+        softAssertions.assertThat(response.jsonPath().getInt("business_error_code"))
+                .describedAs("business_error_code")
+                .isEqualTo(expectedErrorCode);
+        return this;
+    }
+
+    @Step("Validate business error message: {expectedErrorMessage}")
+    public VerifyGetStoreDataResponse hasBusinessErrorMessage(String expectedErrorMessage) {
+        softAssertions.assertThat(response.jsonPath().getString("message"))
+                .describedAs("business error message")
+                .isEqualTo(expectedErrorMessage);
+        return this;
+    }
+
+    @Step("Validate stores array is empty")
+    public VerifyGetStoreDataResponse storesArrayIsEmpty() {
+        List<Object> stores = response.jsonPath().getList("stores");
+        softAssertions.assertThat(stores)
+                .describedAs("stores array")
+                .isNotNull()
+                .isEmpty();
+        return this;
+    }
+
+    @Step("Find store by code: {storeCode}")
+    public VerifyGetStoreDataResponse findStoreByCode(String storeCode) {
+        List<Map<String, Object>> stores = response.jsonPath().getList("stores");
+        softAssertions.assertThat(stores)
+                .describedAs("stores array")
+                .isNotNull()
+                .isNotEmpty();
+
+        this.currentStore = stores.stream()
+                .filter(store -> storeCode.equals(store.get("store_code")))
+                .findFirst()
+                .orElse(null);
+
+        softAssertions.assertThat(currentStore)
+                .describedAs("Store with code: " + storeCode)
+                .isNotNull();
+        return this;
+    }
+
+    @Step("Validate store ID: {expectedStoreId}")
+    public VerifyGetStoreDataResponse hasStoreId(Integer expectedStoreId) {
+        if (expectedStoreId != null && currentStore != null) {
+            softAssertions.assertThat(currentStore.get("store_id"))
+                    .describedAs("store_id")
+                    .isEqualTo(expectedStoreId);
+        }
+        return this;
+    }
+
+    @Step("Validate store name: {expectedStoreName}")
+    public VerifyGetStoreDataResponse hasStoreName(String expectedStoreName) {
+        if (expectedStoreName != null && currentStore != null) {
+            softAssertions.assertThat(currentStore.get("name"))
+                    .describedAs("store name")
+                    .isEqualTo(expectedStoreName);
+        }
+        return this;
+    }
+
+    @Step("Validate store code: {expectedStoreCode}")
+    public VerifyGetStoreDataResponse hasStoreCode(String expectedStoreCode) {
+        if (expectedStoreCode != null && currentStore != null) {
+            softAssertions.assertThat(currentStore.get("store_code"))
+                    .describedAs("store_code")
+                    .isEqualTo(expectedStoreCode);
+        }
+        return this;
+    }
+
+    @Step("Validate city name: {expectedCityName}")
+    public VerifyGetStoreDataResponse hasCityName(String expectedCityName) {
+        if (expectedCityName != null && currentStore != null) {
+            Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
+            softAssertions.assertThat(location)
+                    .describedAs("location object")
+                    .isNotNull();
+            if (location != null) {
+                softAssertions.assertThat(location.get("city_name"))
+                        .describedAs("city_name")
+                        .isEqualTo(expectedCityName);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate city ID: {expectedCityId}")
+    public VerifyGetStoreDataResponse hasCityId(Integer expectedCityId) {
+        if (expectedCityId != null && currentStore != null) {
+            Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
+            if (location != null) {
+                softAssertions.assertThat(location.get("city_id"))
+                        .describedAs("city_id")
+                        .isEqualTo(expectedCityId);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate latitude: {expectedLatitude}")
+    public VerifyGetStoreDataResponse hasLatitude(Double expectedLatitude) {
+        if (expectedLatitude != null && currentStore != null) {
+            Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
+            if (location != null) {
+                Object lat = location.get("latitude");
+                softAssertions.assertThat(lat)
+                        .describedAs("latitude")
+                        .isEqualTo(expectedLatitude.floatValue());
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate longitude: {expectedLongitude}")
+    public VerifyGetStoreDataResponse hasLongitude(Double expectedLongitude) {
+        if (expectedLongitude != null && currentStore != null) {
+            Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
+            if (location != null) {
+                Object lng = location.get("longitude");
+                softAssertions.assertThat(lng)
+                        .describedAs("longitude")
+                        .isEqualTo(expectedLongitude.floatValue());
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate landmark: {expectedLandmark}")
+    public VerifyGetStoreDataResponse hasLandmark(String expectedLandmark) {
+        if (expectedLandmark != null && currentStore != null) {
+            Map<String, Object> location = (Map<String, Object>) currentStore.get("location");
+            if (location != null) {
+                softAssertions.assertThat(location.get("landmark"))
+                        .describedAs("landmark")
+                        .isEqualTo(expectedLandmark);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate store type: {expectedStoreType}")
+    public VerifyGetStoreDataResponse hasStoreType(String expectedStoreType) {
+        if (expectedStoreType != null && currentStore != null) {
+            softAssertions.assertThat(currentStore.get("store_type"))
+                    .describedAs("store_type")
+                    .isEqualTo(expectedStoreType);
+        }
+        return this;
+    }
+
+    @Step("Validate is rebel plus: {expectedIsRebelPlus}")
+    public VerifyGetStoreDataResponse hasIsRebelPlus(Integer expectedIsRebelPlus) {
+        if (expectedIsRebelPlus != null && currentStore != null) {
+            softAssertions.assertThat(currentStore.get("is_rebel_plus"))
+                    .describedAs("is_rebel_plus")
+                    .isEqualTo(expectedIsRebelPlus);
+        }
+        return this;
+    }
+
+    @Step("Validate store status: {expectedStoreStatus}")
+    public VerifyGetStoreDataResponse hasStoreStatus(String expectedStoreStatus) {
+        if (expectedStoreStatus != null && currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("status"))
+                        .describedAs("store_status.status")
+                        .isEqualTo(expectedStoreStatus);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate is opened: {expectedIsOpened}")
+    public VerifyGetStoreDataResponse hasIsOpened(Integer expectedIsOpened) {
+        if (expectedIsOpened != null && currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("is_opened"))
+                        .describedAs("store_status.is_opened")
+                        .isEqualTo(expectedIsOpened);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate pickup is enabled")
+    public VerifyGetStoreDataResponse hasPickupEnabled() {
+        if (currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("pickup"))
+                        .describedAs("store_status.pickup")
+                        .isEqualTo(1);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate takeaway is enabled")
+    public VerifyGetStoreDataResponse hasTakeawayEnabled() {
+        if (currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("takeaway"))
+                        .describedAs("store_status.takeaway")
+                        .isEqualTo(1);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate delivery is enabled")
+    public VerifyGetStoreDataResponse hasDeliveryEnabled() {
+        if (currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("delivery"))
+                        .describedAs("store_status.delivery")
+                        .isEqualTo(1);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate dine-in is enabled")
+    public VerifyGetStoreDataResponse hasDineInEnabled() {
+        if (currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("dine_in"))
+                        .describedAs("store_status.dine_in")
+                        .isEqualTo(1);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate brand details array is present")
+    public VerifyGetStoreDataResponse hasBrandDetailsArray() {
+        if (currentStore != null) {
+            List<Map<String, Object>> brandDetails = (List<Map<String, Object>>) currentStore.get("brand_details");
+            softAssertions.assertThat(brandDetails)
+                    .describedAs("brand_details")
+                    .isNotNull();
+        }
+        return this;
+    }
+
+    @Step("Validate not quick commerce eligible")
+    public VerifyGetStoreDataResponse isNotQuickCommerceEligible() {
+        if (currentStore != null) {
+            softAssertions.assertThat(currentStore.get("is_quick_commerce_eligible"))
+                    .describedAs("is_quick_commerce_eligible")
+                    .isEqualTo(false);
+        }
+        return this;
+    }
+
+    @Step("Validate not quickies")
+    public VerifyGetStoreDataResponse isNotQuickies() {
+        if (currentStore != null) {
+            softAssertions.assertThat(currentStore.get("is_quickies"))
+                    .describedAs("is_quickies")
+                    .isEqualTo(false);
+        }
+        return this;
+    }
+
+    @Step("Validate taxes are present")
+    public VerifyGetStoreDataResponse hasTaxes() {
+        List<Map<String, Object>> taxes = response.jsonPath().getList("taxes");
+        softAssertions.assertThat(taxes)
+                .describedAs("taxes array")
+                .isNotNull()
+                .isNotEmpty();
+        if (taxes != null && !taxes.isEmpty()) {
+            softAssertions.assertThat(taxes.get(0))
+                    .describedAs("taxes[0]")
+                    .containsKeys("value", "tax_category", "name", "code");
+        }
+        return this;
+    }
+
+    @Step("Validate delivery options are available")
+    public VerifyGetStoreDataResponse hasDeliveryOptions() {
+        Map<String, Object> deliveryOptions = response.jsonPath().getMap("available_delivery_options");
+        softAssertions.assertThat(deliveryOptions)
+                .describedAs("available_delivery_options")
+                .isNotNull()
+                .containsKeys("deliver_now", "deliver_later", "takeaway", "dine_in", "quick_commerce");
+        return this;
+    }
+
+    @Step("Validate country specification: {isoCode}, {currencySymbol}, {currencyCode}, {countryName}, {timeZone}")
+    public VerifyGetStoreDataResponse hasCountrySpecification(String isoCode, String currencySymbol,
+            String currencyCode, String countryName, String timeZone) {
+        Map<String, Object> countrySpec = response.jsonPath().getMap("country_specification");
+        softAssertions.assertThat(countrySpec)
+                .describedAs("country_specification")
+                .isNotNull();
+        if (countrySpec != null) {
+            softAssertions.assertThat(countrySpec.get("iso_country_code"))
+                    .describedAs("iso_country_code")
+                    .isEqualTo(isoCode);
+            softAssertions.assertThat(countrySpec.get("currency_symbol"))
+                    .describedAs("currency_symbol")
+                    .isEqualTo(currencySymbol);
+            softAssertions.assertThat(countrySpec.get("currency_code"))
+                    .describedAs("currency_code")
+                    .isEqualTo(currencyCode);
+            softAssertions.assertThat(countrySpec.get("country_name"))
+                    .describedAs("country_name")
+                    .isEqualTo(countryName);
+            softAssertions.assertThat(countrySpec.get("time_zone"))
+                    .describedAs("time_zone")
+                    .isEqualTo(timeZone);
+        }
+        return this;
+    }
+
+    @Step("Validate feature flags are present")
+    public VerifyGetStoreDataResponse hasFeatureFlags() {
+        Map<String, Object> featureFlags = response.jsonPath().getMap("feature_flags");
+        softAssertions.assertThat(featureFlags)
+                .describedAs("feature_flags")
+                .isNotNull();
+        return this;
+    }
+
+    @Step("Validate AB test details are present")
+    public VerifyGetStoreDataResponse hasABTestDetails() {
+        List<Map<String, Object>> abTestDetails = response.jsonPath().getList("ab_test_details");
+        softAssertions.assertThat(abTestDetails)
+                .describedAs("ab_test_details array")
+                .isNotNull()
+                .isNotEmpty();
+        return this;
+    }
+
+    @Step("Validate response structure")
+    public VerifyGetStoreDataResponse hasResponseStructure() {
+        Map<String, Object> responseBody = response.jsonPath().getMap("$");
+        softAssertions.assertThat(responseBody)
+                .describedAs("response body")
+                .containsKeys("stores", "taxes", "available_delivery_options", "country_specification", "feature_flags",
+                        "ab_test_details");
+        return this;
+    }
+
+    @Step("Validate response time is less than {milliseconds}ms")
+    public VerifyGetStoreDataResponse responseTimeIsLessThan(long milliseconds) {
+        softAssertions.assertThat(response.getTime())
+                .describedAs("response time")
+                .isLessThan(milliseconds);
+        return this;
+    }
+
+}

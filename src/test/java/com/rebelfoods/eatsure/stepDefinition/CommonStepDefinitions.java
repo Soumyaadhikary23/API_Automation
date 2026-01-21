@@ -22,10 +22,10 @@ public class CommonStepDefinitions extends Utils {
         // This ensures the most recently set request is used
         RequestSpecification request = null;
 
-        if (GetCustomerAllDetails_StepDefination.request != null) {
-            request = GetCustomerAllDetails_StepDefination.request;
-        } else if (GetALLAddress_StepDefination.request != null) {
-            request = GetALLAddress_StepDefination.request;
+        if (GetCustomerAllDetailsStepDefinitions.request != null) {
+            request = GetCustomerAllDetailsStepDefinitions.request;
+        } else if (GetAllAddressStepDefinitions.request != null) {
+            request = GetAllAddressStepDefinitions.request;
         }
 
         if (request == null) {
@@ -39,10 +39,10 @@ public class CommonStepDefinitions extends Utils {
         // Priority: GetCustomerAllDetails first, then GetALLAddress
         Response response = null;
 
-        if (GetCustomerAllDetails_StepDefination.response != null) {
-            response = GetCustomerAllDetails_StepDefination.response;
-        } else if (GetALLAddress_StepDefination.response != null) {
-            response = GetALLAddress_StepDefination.response;
+        if (GetCustomerAllDetailsStepDefinitions.response != null) {
+            response = GetCustomerAllDetailsStepDefinitions.response;
+        } else if (GetAllAddressStepDefinitions.response != null) {
+            response = GetAllAddressStepDefinitions.response;
         }
 
         if (response == null) {
@@ -54,13 +54,13 @@ public class CommonStepDefinitions extends Utils {
 
     private void setResponse(Response response) {
         // Set response in both classes to ensure it's available
-        GetALLAddress_StepDefination.response = response;
-        GetCustomerAllDetails_StepDefination.response = response;
+        GetAllAddressStepDefinitions.response = response;
+        GetCustomerAllDetailsStepDefinitions.response = response;
     }
 
     @When("the user calls api {string} API with {string} request")
     public void theUserCallsApiAPIWithRequest(String resource, String method) {
-        com.rebelfoods.eatsure.utils.Enum resourceApi = com.rebelfoods.eatsure.utils.Enum.valueOf(resource);
+        com.rebelfoods.eatsure.utils.ApiEndpoint resourceApi = com.rebelfoods.eatsure.utils.ApiEndpoint.valueOf(resource);
         RequestSpecification request = getRequest();
 
         Response response;
