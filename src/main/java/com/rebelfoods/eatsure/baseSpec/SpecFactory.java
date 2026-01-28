@@ -2,7 +2,6 @@ package com.rebelfoods.eatsure.baseSpec;
 
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
 import com.rebelfoods.eatsure.config.factory.StagingConfigFactory;
-import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 
 import io.qameta.allure.restassured.AllureRestAssured;
 import io.restassured.builder.RequestSpecBuilder;
@@ -24,7 +23,7 @@ public class SpecFactory {
         return responseSpecBuilder;
     }
 
-    private static RequestSpecBuilder get(CLIENT_OS clientOS) {
+    private static RequestSpecBuilder get() {
         RequestSpecBuilder requestSpecBuilder = new RequestSpecBuilder()
                 .addHeader("Accept", "*/*")
                 .addFilter(new AllureRestAssured());
@@ -35,8 +34,8 @@ public class SpecFactory {
         return requestSpecBuilder;
     }
 
-    public static RequestSpecBuilder getForThanos(CLIENT_OS clientOS) {
-        return get(clientOS)
+    public static RequestSpecBuilder getForThanos() {
+        return get()
                 .setBaseUri(StagingConfigFactory.getConfig().thanosBaseUrl());
     }
 

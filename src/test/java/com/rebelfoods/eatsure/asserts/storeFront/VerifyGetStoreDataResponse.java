@@ -67,7 +67,7 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         this.currentStore = stores.stream()
                 .filter(store -> storeCode.equals(store.get("store_code")))
                 .findFirst()
-                .orElse(null);
+                .orElseThrow(() -> new AssertionError("Store with code: " + storeCode + " not found"));
 
         softAssertions.assertThat(currentStore)
                 .describedAs("Store with code: " + storeCode)
@@ -390,6 +390,85 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         softAssertions.assertThat(response.getTime())
                 .describedAs("response time")
                 .isLessThan(milliseconds);
+        return this;
+    }
+
+    @Step("Validate store_status.is_opened is {expectedIsOpened} and status is '{expectedStatus}'")
+    public VerifyGetStoreDataResponse hasStoreStatusOpenedAndStatus(Integer expectedIsOpened, String expectedStatus) {
+        if (currentStore != null) {
+            Map<String, Object> storeStatus = (Map<String, Object>) currentStore.get("store_status");
+            softAssertions.assertThat(storeStatus)
+                    .describedAs("store_status object")
+                    .isNotNull();
+            if (storeStatus != null) {
+                softAssertions.assertThat(storeStatus.get("is_opened"))
+                        .describedAs("store_status.is_opened")
+                        .isEqualTo(expectedIsOpened);
+                softAssertions.assertThat(storeStatus.get("status"))
+                        .describedAs("store_status.status")
+                        .isEqualTo(expectedStatus);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate available_delivery_options has deliver_now as active and default")
+    public VerifyGetStoreDataResponse hasDeliverNowAsActiveAndDefault() {
+        Map<String, Object> deliveryOptions = response.jsonPath().getMap("available_delivery_options");
+        softAssertions.assertThat(deliveryOptions)
+                .describedAs("available_delivery_options")
+                .isNotNull();
+        
+        if (deliveryOptions != null) {
+            Map<String, Object> deliverNow = (Map<String, Object>) deliveryOptions.get("deliver_now");
+            softAssertions.assertThat(deliverNow)
+                    .describedAs("deliver_now object")
+                    .isNotNull();
+            
+            if (deliverNow != null) {
+                softAssertions.assertThat(deliverNow.get("status"))
+                        .describedAs("deliver_now.status")
+                        .isEqualTo("active");
+                softAssertions.assertThat(deliverNow.get("is_default"))
+                        .describedAs("deliver_now.is_default")
+                        .isEqualTo(true);
+            }
+        }
+        return this;
+    }
+
+    @Step("Validate only deliver_now has is_default as true in available_delivery_options")
+    public VerifyGetStoreDataResponse hasOnlyDeliverNowAsDefault() {
+        Map<String, Object> deliveryOptions = response.jsonPath().getMap("available_delivery_options");
+        softAssertions.assertThat(deliveryOptions)
+                .describedAs("available_delivery_options")
+                .isNotNull();
+        
+        if (deliveryOptions != null) {
+            int defaultCount = 0;
+            String defaultOption = null;
+            
+            for (Map.Entry<String, Object> entry : deliveryOptions.entrySet()) {
+                String optionName = entry.getKey();
+                Map<String, Object> option = (Map<String, Object>) entry.getValue();
+                
+                if (option != null && option.get("is_default") != null) {
+                    Boolean isDefault = (Boolean) option.get("is_default");
+                    if (Boolean.TRUE.equals(isDefault)) {
+                        defaultCount++;
+                        defaultOption = optionName;
+                    }
+                }
+            }
+            
+            softAssertions.assertThat(defaultCount)
+                    .describedAs("Number of delivery options with is_default=true")
+                    .isEqualTo(1);
+            
+            softAssertions.assertThat(defaultOption)
+                    .describedAs("Delivery option with is_default=true")
+                    .isEqualTo("deliver_now");
+        }
         return this;
     }
 

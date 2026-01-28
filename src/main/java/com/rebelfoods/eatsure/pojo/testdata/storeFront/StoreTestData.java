@@ -47,4 +47,10 @@ public class StoreTestData {
     
     @JsonProperty("expectedStoreStatus")
     private String expectedStoreStatus;
+    
+    @JsonProperty("clientOs")
+    private String clientOs;
+    
+    @JsonProperty("deviceId")
+    private String deviceId;
 }

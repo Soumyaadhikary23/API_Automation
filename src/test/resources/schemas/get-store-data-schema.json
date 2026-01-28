@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["stores", "taxes", "available_delivery_options", "country_specification", "feature_flags", "ab_test_details"],
+  "properties": {
+    "stores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["store_id", "store_code", "name", "location", "store_status"],
+        "properties": {
+          "store_id": {"type": "integer"},
+          "store_code": {"type": "string"},
+          "name": {"type": "string"},
+          "location": {
+            "type": "object",
+            "required": ["latitude", "longitude", "city_id"],
+            "properties": {
+              "latitude": {"type": "number"},
+              "longitude": {"type": "number"},
+              "city_id": {"type": "integer"},
+              "city_name": {"type": "string"}
+            }
+          },
+          "store_status": {
+            "type": "object",
+            "required": ["is_opened", "status"],
+            "properties": {
+              "is_opened": {"type": "integer"},
+              "status": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "taxes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "tax_category", "name", "code"],
+        "properties": {
+          "value": {"type": "string"},
+          "tax_category": {"type": "integer"},
+          "name": {"type": "string"},
+          "code": {"type": "string"}
+        }
+      }
+    },
+    "available_delivery_options": {
+      "type": "object",
+      "required": ["deliver_now"],
+      "properties": {
+        "deliver_now": {
+          "type": "object",
+          "required": ["status", "is_default"],
+          "properties": {
+            "status": {"type": "string"},
+            "is_default": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "country_specification": {
+      "type": "object",
+      "required": ["iso_country_code", "currency_symbol", "currency_code", "country_name"],
+      "properties": {
+        "iso_country_code": {"type": "string"},
+        "currency_symbol": {"type": "string"},
+        "currency_code": {"type": "string"},
+        "country_name": {"type": "string"}
+      }
+    },
+    "feature_flags": {
+      "type": "object"
+    },
+    "ab_test_details": {
+      "type": "array"
+    }
+  }
+}

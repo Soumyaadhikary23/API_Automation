@@ -2,16 +2,12 @@ package com.rebelfoods.eatsure.dataproviders;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 import org.testng.annotations.DataProvider;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
-import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.pojo.testdata.GetStoreTestDataWrapper;
-import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -35,15 +31,18 @@ public class StoreDataProvider {
     @DataProvider(name = "validStoreDataAllPlatforms")
     public static Object[][] getValidStoreDataForAllPlatforms() {
         GetStoreTestDataWrapper wrapper = loadTestData();
-        List<Object[]> testDataList = new ArrayList<>();
+        return wrapper.getTestData().stream()
+                .map(data -> new Object[] { data })
+                .toArray(Object[][]::new);
+    }
 
-        for (StoreTestData data : wrapper.getTestData()) {
-            for (CLIENT_OS clientOS : CLIENT_OS.values()) {
-                testDataList.add(new Object[] { clientOS, data });
-            }
-        }
-
-        return testDataList.toArray(new Object[0][]);
+    @DataProvider(name = "bhandupStoreData")
+    public static Object[][] getBhandupStoreData() {
+        GetStoreTestDataWrapper wrapper = loadTestData();
+        return wrapper.getTestData().stream()
+                .filter(data -> "PST685671569".equals(data.getExpectedStoreCode()))
+                .map(data -> new Object[] { data })
+                .toArray(Object[][]::new);
     }
 
 }
