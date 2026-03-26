@@ -1,0 +1,7 @@
+Need to automate API tests for below cURL, pasting sample response as well below. 
+Follow guideline set in @[.windsurf/workflows/add-api-tests.md]
+
+curl --location --request GET 'PASTE_YOUR_CURL_URL_HERE'
+
+sample response:
+PASTE_YOUR_JSON_RESPONSE_HERE
