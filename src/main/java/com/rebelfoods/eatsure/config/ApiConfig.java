@@ -25,4 +25,13 @@ public interface ApiConfig extends Config {
     @Key("anakin")
     String anakin();
 
+    @Key("v3")
+    String v3();
+
+    @Key("mami")
+    String mami();
+
+    @Key("GET_PRODUCTS")
+    String getProducts();
+
 }

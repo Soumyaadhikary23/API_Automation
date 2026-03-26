@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["collections", "share", "show_banner_image", "safety_section"],
+  "properties": {
+    "collections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["collection_id", "collection_name", "sequence", "is_elite", "products", "combos"],
+        "properties": {
+          "collection_id": {"type": "integer"},
+          "collection_name": {"type": "string"},
+          "collection_imageUrl": {"type": "string"},
+          "sequence": {"type": "integer"},
+          "small_description": {"type": "string"},
+          "is_elite": {"type": "integer"},
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["product_id", "product_name", "price", "store_id", "brand_id", "is_veg", "is_available", "is_active", "display_price", "product_code"],
+              "properties": {
+                "product_id": {"type": "integer"},
+                "product_name": {"type": "string"},
+                "hsn_code": {"type": "string"},
+                "product_imageUrl": {"type": ["string", "null"]},
+                "benefits": {"type": "string"},
+                "sure_points": {"type": "integer"},
+                "product_category_id": {"type": "integer"},
+                "small_description": {"type": "string"},
+                "big_description": {"type": "string"},
+                "is_veg": {"type": "integer"},
+                "is_customizable": {"type": "integer"},
+                "is_customizable_group": {"type": "integer"},
+                "customization_limit": {"type": ["integer", "null"]},
+                "spice_level": {"type": ["string", "null"]},
+                "bought_count": {"type": ["integer", "null"]},
+                "rating": {"type": "number"},
+                "count_of_rating": {"type": "integer"},
+                "is_available": {"type": "integer"},
+                "is_active": {"type": "integer"},
+                "is_back_calculate_tax": {"type": "integer"},
+                "tax_category": {"type": "integer"},
+                "price": {"type": "number"},
+                "eatsure_exclusive_savings": {"type": "number"},
+                "store_id": {"type": "integer"},
+                "virtual_store_code": {"type": "string"},
+                "brand_id": {"type": "integer"},
+                "client_source_id": {"type": "integer"},
+                "offer_price": {"type": "number"},
+                "details": {
+                  "type": "object",
+                  "properties": {
+                    "big_description": {"type": ["string", "null"]},
+                    "nutritional": {"type": "array"},
+                    "tags": {"type": "array"},
+                    "nutritional_information": {"type": "array"},
+                    "ingredients": {"type": ["string", "null"]},
+                    "preparation_steps": {"type": "array"},
+                    "facts": {"type": "string"},
+                    "nutritional_information_header": {"type": "string"},
+                    "nutritional_information_message": {"type": "string"}
+                  }
+                },
+                "feature_tags": {"type": "array"},
+                "preparation_time": {"type": "integer"},
+                "tags": {"type": "array"},
+                "promo_tags": {"type": "array"},
+                "ml_tags": {"type": "array"},
+                "offer_tags": {"type": "array"},
+                "is_featured": {"type": "integer"},
+                "brand_name": {"type": "string"},
+                "brand_banner_image": {"type": "string"},
+                "brand_logo_image": {"type": "string"},
+                "brand_rectangle_logo": {"type": "string"},
+                "brand_banner_image_es": {"type": "string"},
+                "brand_banner_image_large": {"type": "string"},
+                "sequence": {"type": "integer"},
+                "display_price": {"type": "number"},
+                "share": {"type": ["object", "null"]},
+                "product_feedback": {"type": ["object", "null"]},
+                "product_code": {"type": "string"},
+                "is_switched_off": {"type": "integer"},
+                "switch_off_msg": {"type": "string"},
+                "brand_display_name": {"type": "string"},
+                "is_variation": {"type": "integer"},
+                "is_advance_order": {"type": "boolean"},
+                "is_crosslisted": {"type": "boolean"},
+                "price_without_tax": {"type": "number"},
+                "tax_amount": {"type": "number"}
+              }
+            }
+          },
+          "combos": {"type": "array"},
+          "sub_categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "name", "sequence", "products", "combos"],
+              "properties": {
+                "id": {"type": "integer"},
+                "name": {"type": "string"},
+                "sequence": {"type": "integer"},
+                "products": {"type": "array"},
+                "combos": {"type": "array"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "share": {
+      "type": "object",
+      "required": ["share_message", "content"],
+      "properties": {
+        "share_message": {"type": "string"},
+        "content": {
+          "type": "object",
+          "required": ["type", "share_content", "deep_link"],
+          "properties": {
+            "type": {"type": "integer"},
+            "share_content": {"type": "string"},
+            "deep_link": {"type": "string"}
+          }
+        }
+      }
+    },
+    "show_banner_image": {"type": "boolean"},
+    "safety_section": {
+      "type": "object",
+      "required": ["safety_content"],
+      "properties": {
+        "safety_content": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["redirect", "message", "image_url"],
+            "properties": {
+              "redirect": {"type": "string"},
+              "message": {"type": "string"},
+              "image_url": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
