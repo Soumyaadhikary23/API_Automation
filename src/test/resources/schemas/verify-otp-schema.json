@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["message", "status_code", "data"],
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "status_code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": ["message", "customer"],
+      "properties": {
+        "message": {
+          "type": "string"
+        },
+        "customer": {
+          "type": "object",
+          "required": ["access_token", "expiry", "id", "phone_number", "name", "status", "customer_id"],
+          "properties": {
+            "events": {
+              "type": ["object", "null"]
+            },
+            "access_token": {
+              "type": "string"
+            },
+            "expiry": {
+              "type": "integer"
+            },
+            "id": {
+              "type": "integer"
+            },
+            "phone_number": {
+              "type": "string"
+            },
+            "name": {
+              "type": ["string", "null"]
+            },
+            "mailing_address": {
+              "type": ["string", "null"]
+            },
+            "status": {
+              "type": "string"
+            },
+            "is_email_verified": {
+              "type": "integer"
+            },
+            "created_at": {
+              "type": "string"
+            },
+            "updated_at": {
+              "type": "string"
+            },
+            "location": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "integer" },
+                  "type": { "type": "string" },
+                  "society_name": { "type": ["string", "null"] },
+                  "street": { "type": ["string", "null"] },
+                  "flat_number": { "type": ["string", "null"] },
+                  "source": { "type": ["string", "null"] },
+                  "landmark": { "type": ["string", "null"] },
+                  "delivery_instruction": { "type": ["string", "null"] },
+                  "nick_name": { "type": ["string", "null"] },
+                  "latitude": { "type": ["string", "null"] },
+                  "longitude": { "type": ["string", "null"] },
+                  "delivery_locality_id": { "type": "integer" },
+                  "store_id": { "type": "integer" },
+                  "locality_name": { "type": ["string", "null"] },
+                  "city_id": { "type": "integer" },
+                  "city_name": { "type": ["string", "null"] },
+                  "country_code": { "type": ["string", "null"] },
+                  "phone_number": { "type": ["string", "null"] },
+                  "state_name": { "type": ["string", "null"] },
+                  "dialing_code": { "type": ["string", "null"] },
+                  "flag_icon_url": { "type": ["string", "null"] },
+                  "valid_mobile_number_lengths": {
+                    "type": "array",
+                    "items": { "type": "integer" }
+                  }
+                }
+              }
+            },
+            "profile_completion_credit": {
+              "type": ["integer", "null"]
+            },
+            "device_code": {
+              "type": ["string", "null"]
+            },
+            "brand_id": {
+              "type": ["string", "null"]
+            },
+            "customer_id": {
+              "type": "integer"
+            },
+            "dataValues": {
+              "type": ["object", "null"],
+              "properties": {
+                "client_os": { "type": ["string", "null"] },
+                "device_code": { "type": ["string", "null"] }
+              }
+            },
+            "active_dialing_code": {
+              "type": ["string", "null"]
+            },
+            "customer_code": {
+              "type": ["string", "null"]
+            },
+            "customer_comments": {
+              "type": ["string", "null"]
+            },
+            "date_of_birth": {
+              "type": ["string", "null"]
+            },
+            "elite_date": {
+              "type": ["string", "null"]
+            },
+            "gender": {
+              "type": ["string", "null"]
+            },
+            "is_elite": {
+              "type": ["integer", "null"]
+            },
+            "is_migrated": {
+              "type": ["integer", "null"]
+            },
+            "is_profile_completed": {
+              "type": ["integer", "null"]
+            },
+            "is_verified": {
+              "type": ["integer", "null"]
+            },
+            "last_order_date": {
+              "type": ["string", "null"]
+            },
+            "last_payment_mode": {
+              "type": ["string", "null"]
+            },
+            "show_plp_bogo_animation": {
+              "type": ["boolean", "null"]
+            },
+            "order_count": {
+              "type": ["integer", "null"]
+            },
+            "fp_user_category": {
+              "type": ["integer", "null"]
+            },
+            "photo": {
+              "type": ["string", "null"]
+            },
+            "profession": {
+              "type": ["string", "null"]
+            },
+            "referral_code": {
+              "type": ["string", "null"]
+            },
+            "rfm_segment_code": {
+              "type": ["string", "null"]
+            },
+            "splash": {
+              "type": ["string", "null"]
+            },
+            "total_order_amount_new": {
+              "type": ["number", "null"]
+            },
+            "original_country_code": {
+              "type": ["string", "null"]
+            },
+            "customer_cohorts": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "properties": {
+                  "customer_id": { "type": "integer" },
+                  "cohort": { "type": ["string", "null"] },
+                  "cohort_type": { "type": ["string", "null"] }
+                }
+              }
+            },
+            "wallet": {
+              "type": ["object", "null"],
+              "properties": {
+                "balance": { "type": ["number", "null"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "customer": {
+      "type": ["object", "null"]
+    }
+  }
+}

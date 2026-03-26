@@ -8,6 +8,7 @@ import org.testng.annotations.DataProvider;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
 import com.rebelfoods.eatsure.pojo.testdata.customer.GenerateOtpTestDataWrapper;
+import com.rebelfoods.eatsure.pojo.testdata.customer.VerifyOtpTestDataWrapper;
 
 import lombok.extern.slf4j.Slf4j;
 
@@ -45,6 +46,40 @@ public class CustomerDataProvider {
 
     private static Object[][] filterByTestType(String testType) {
         GenerateOtpTestDataWrapper wrapper = loadGenerateOtpTestData();
+        return wrapper.getTestData().stream()
+                .filter(data -> testType.equals(data.getTestType()))
+                .map(data -> new Object[] { data })
+                .toArray(Object[][]::new);
+    }
+
+    // ── Verify OTP ──
+
+    private static VerifyOtpTestDataWrapper loadVerifyOtpTestData() {
+        String environment = ConfigFactory.getConfig().environment();
+        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/"
+                + environment + "/verifyOtpTestData.json";
+
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(new File(filePath), VerifyOtpTestDataWrapper.class);
+        } catch (IOException e) {
+            log.error("Failed to load verify OTP test data from: {}", filePath, e);
+            throw new RuntimeException("Failed to load verify OTP test data", e);
+        }
+    }
+
+    @DataProvider(name = "mustHaveVerifyOtpData")
+    public static Object[][] getMustHaveVerifyOtpData() {
+        return filterVerifyOtpByTestType("mustHave");
+    }
+
+    @DataProvider(name = "negativeVerifyOtpData")
+    public static Object[][] getNegativeVerifyOtpData() {
+        return filterVerifyOtpByTestType("negative");
+    }
+
+    private static Object[][] filterVerifyOtpByTestType(String testType) {
+        VerifyOtpTestDataWrapper wrapper = loadVerifyOtpTestData();
         return wrapper.getTestData().stream()
                 .filter(data -> testType.equals(data.getTestType()))
                 .map(data -> new Object[] { data })

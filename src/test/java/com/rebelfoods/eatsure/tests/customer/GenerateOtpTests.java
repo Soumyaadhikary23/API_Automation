@@ -5,7 +5,7 @@ import org.testng.annotations.Test;
 import com.rebelfoods.eatsure.api.customer.GenerateOtpAPI;
 import com.rebelfoods.eatsure.asserts.customer.VerifyGenerateOtpResponse;
 import com.rebelfoods.eatsure.dataproviders.CustomerDataProvider;
-import com.rebelfoods.eatsure.pojo.request.customer.GenerateOtpRequest;
+import com.rebelfoods.eatsure.builders.customer.GenerateOtpRequestBuilder;
 import com.rebelfoods.eatsure.pojo.testdata.customer.GenerateOtpTestData;
 
 import io.qameta.allure.Feature;
@@ -26,7 +26,7 @@ public class GenerateOtpTests {
     public void testWithValidData(GenerateOtpTestData testData) {
         log.info("=== Must-Have: {} ===", testData.getTestName());
 
-        GenerateOtpRequest request = buildRequest(testData);
+        var request = GenerateOtpRequestBuilder.buildRequest(testData);
         Response response = GenerateOtpAPI.generateOtp(testData.getAppVersion(), testData.getDeviceId(),
                 testData.getClientOs(), request);
 
@@ -53,7 +53,7 @@ public class GenerateOtpTests {
     public void testGoodToHaveValidations(GenerateOtpTestData testData) {
         log.info("=== Good-to-Have: {} ===", testData.getTestName());
 
-        GenerateOtpRequest request = buildRequest(testData);
+        var request = GenerateOtpRequestBuilder.buildRequest(testData);
         Response response = GenerateOtpAPI.generateOtp(testData.getAppVersion(), testData.getDeviceId(),
                 testData.getClientOs(), request);
 
@@ -84,7 +84,7 @@ public class GenerateOtpTests {
     public void testNegativeScenarios(GenerateOtpTestData testData) {
         log.info("=== Negative: {} ===", testData.getTestName());
 
-        GenerateOtpRequest request = buildRequest(testData);
+        var request = GenerateOtpRequestBuilder.buildRequest(testData);
         Response response = GenerateOtpAPI.generateOtp(testData.getAppVersion(), testData.getDeviceId(),
                 testData.getClientOs(), request);
 
@@ -120,14 +120,5 @@ public class GenerateOtpTests {
         log.info("Negative test '{}' completed successfully", testData.getTestName());
     }
 
-    private GenerateOtpRequest buildRequest(GenerateOtpTestData testData) {
-        GenerateOtpRequest request = new GenerateOtpRequest();
-        request.setPhoneNumber(testData.getPhoneNumber());
-        request.setCountryCode(testData.getCountryCode());
-        request.setDialingCode(testData.getDialingCode());
-        request.setIsNewCustomer(testData.getIsNewCustomer());
-        request.setCommunicationChannel(testData.getCommunicationChannel());
-        return request;
-    }
 
 }

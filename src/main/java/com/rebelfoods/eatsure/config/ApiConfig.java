@@ -49,4 +49,7 @@ public interface ApiConfig extends Config {
     @Key("GENERATE_OTP")
     String generateOtp();
 
+    @Key("VERIFY_OTP")
+    String verifyOtp();
+
 }
