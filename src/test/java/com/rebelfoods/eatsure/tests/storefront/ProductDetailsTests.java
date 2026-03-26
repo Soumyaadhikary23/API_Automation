@@ -2,7 +2,7 @@ package com.rebelfoods.eatsure.tests.storefront;
 
 import org.testng.annotations.Test;
 
-import com.rebelfoods.eatsure.api.mami.ProductDetailsAPI;
+import com.rebelfoods.eatsure.api.storefront.ProductDetailsAPI;
 import com.rebelfoods.eatsure.asserts.mami.VerifyProductDetailsResponse;
 import com.rebelfoods.eatsure.dataproviders.ProductDetailsDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.mami.ProductDetailsTestData;
@@ -13,7 +13,7 @@ import io.qameta.allure.SeverityLevel;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
-@Feature("Get Product Details")
+@Feature("Get Product Details - API tests")
 @Slf4j
 @Test(groups = {"storeFrontRegression", "getProductDetails"})
 public class ProductDetailsTests {

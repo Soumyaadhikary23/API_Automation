@@ -40,4 +40,7 @@ public interface ApiConfig extends Config {
     @Key("GET_PRODUCT_DETAILS")
     String getProductDetails();
 
+    @Key("GET_PRODUCT_CUSTOMIZATION")
+    String getProductCustomization();
+
 }

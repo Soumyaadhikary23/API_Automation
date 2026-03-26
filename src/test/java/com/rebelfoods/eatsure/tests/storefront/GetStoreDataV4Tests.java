@@ -7,10 +7,12 @@ import com.rebelfoods.eatsure.asserts.storefront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.dataproviders.StoreDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
+import io.qameta.allure.Feature;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
+@Feature("Get Store data V4 - API tests")
 @Test(groups = {"storeFrontRegression"})
 public class GetStoreDataV4Tests {
 
