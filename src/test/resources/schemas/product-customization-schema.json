@@ -1,0 +1,458 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "customisations_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "product_category_id": {
+            "type": "integer"
+          },
+          "group_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "min_selection": {
+            "type": "integer"
+          },
+          "max_selection": {
+            "type": "integer"
+          },
+          "customisations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customisation_id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "offer_price": {
+                  "type": "number"
+                },
+                "small_description": {
+                  "type": "string"
+                },
+                "is_veg": {
+                  "type": "integer"
+                },
+                "is_default": {
+                  "type": "integer"
+                },
+                "spice_level": {
+                  "type": ["null", "integer"]
+                },
+                "is_back_calculate_tax": {
+                  "type": "integer"
+                },
+                "tax_category": {
+                  "type": "integer"
+                },
+                "is_switched_off": {
+                  "type": "integer"
+                },
+                "switch_off_msg": {
+                  "type": "string"
+                },
+                "product_code": {
+                  "type": "string"
+                },
+                "menu_specific_code": {
+                  "type": "string"
+                },
+                "customization_limit": {
+                  "type": ["null", "integer"]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "preparation_time": {
+                  "type": "integer"
+                },
+                "sequence": {
+                  "type": "integer"
+                },
+                "default": {
+                  "type": "integer"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "isDefault": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "customisation_id",
+                "name",
+                "price",
+                "offer_price",
+                "small_description",
+                "is_veg",
+                "is_default",
+                "spice_level",
+                "is_back_calculate_tax",
+                "tax_category",
+                "is_switched_off",
+                "switch_off_msg",
+                "product_code",
+                "menu_specific_code",
+                "customization_limit",
+                "id",
+                "preparation_time",
+                "sequence",
+                "default",
+                "classification",
+                "isDefault",
+                "type"
+              ]
+            }
+          },
+          "sequence": {
+            "type": "integer"
+          },
+          "is_switched_off": {
+            "type": "integer"
+          },
+          "switch_off_msg": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "product_category_id",
+          "group_id",
+          "name",
+          "min_selection",
+          "max_selection",
+          "customisations",
+          "sequence",
+          "is_switched_off",
+          "switch_off_msg",
+          "type"
+        ]
+      }
+    },
+    "personalized_customization": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "product_category_id": {
+            "type": "integer"
+          },
+          "group_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "min_selection": {
+            "type": "integer"
+          },
+          "max_selection": {
+            "type": "integer"
+          },
+          "customisations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customisation_id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "offer_price": {
+                  "type": "number"
+                },
+                "small_description": {
+                  "type": "string"
+                },
+                "is_veg": {
+                  "type": "integer"
+                },
+                "is_default": {
+                  "type": "integer"
+                },
+                "spice_level": {
+                  "type": ["null", "integer"]
+                },
+                "is_back_calculate_tax": {
+                  "type": "integer"
+                },
+                "tax_category": {
+                  "type": "integer"
+                },
+                "is_switched_off": {
+                  "type": "integer"
+                },
+                "switch_off_msg": {
+                  "type": "string"
+                },
+                "product_code": {
+                  "type": "string"
+                },
+                "menu_specific_code": {
+                  "type": "string"
+                },
+                "customization_limit": {
+                  "type": ["null", "integer"]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "preparation_time": {
+                  "type": "integer"
+                },
+                "sequence": {
+                  "type": "integer"
+                },
+                "default": {
+                  "type": "integer"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "isDefault": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "customisation_id",
+                "name",
+                "price",
+                "offer_price",
+                "small_description",
+                "is_veg",
+                "is_default",
+                "spice_level",
+                "is_back_calculate_tax",
+                "tax_category",
+                "is_switched_off",
+                "switch_off_msg",
+                "product_code",
+                "menu_specific_code",
+                "customization_limit",
+                "id",
+                "preparation_time",
+                "sequence",
+                "default",
+                "classification",
+                "isDefault",
+                "type"
+              ]
+            }
+          },
+          "sequence": {
+            "type": "integer"
+          },
+          "is_switched_off": {
+            "type": "integer"
+          },
+          "switch_off_msg": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "product_category_id",
+          "group_id",
+          "name",
+          "min_selection",
+          "max_selection",
+          "customisations",
+          "sequence",
+          "is_switched_off",
+          "switch_off_msg",
+          "type"
+        ]
+      }
+    },
+    "child_customization_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "product_category_id": {
+            "type": "integer"
+          },
+          "group_id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "min_selection": {
+            "type": "integer"
+          },
+          "max_selection": {
+            "type": "integer"
+          },
+          "customisations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "customisation_id": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "offer_price": {
+                  "type": "number"
+                },
+                "small_description": {
+                  "type": "string"
+                },
+                "is_veg": {
+                  "type": "integer"
+                },
+                "is_default": {
+                  "type": "integer"
+                },
+                "spice_level": {
+                  "type": ["null", "integer"]
+                },
+                "is_back_calculate_tax": {
+                  "type": "integer"
+                },
+                "tax_category": {
+                  "type": "integer"
+                },
+                "is_switched_off": {
+                  "type": "integer"
+                },
+                "switch_off_msg": {
+                  "type": "string"
+                },
+                "product_code": {
+                  "type": "string"
+                },
+                "menu_specific_code": {
+                  "type": "string"
+                },
+                "customization_limit": {
+                  "type": ["null", "integer"]
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "preparation_time": {
+                  "type": "integer"
+                },
+                "sequence": {
+                  "type": "integer"
+                },
+                "default": {
+                  "type": "integer"
+                },
+                "classification": {
+                  "type": "string"
+                },
+                "isDefault": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "customisation_id",
+                "name",
+                "price",
+                "offer_price",
+                "small_description",
+                "is_veg",
+                "is_default",
+                "spice_level",
+                "is_back_calculate_tax",
+                "tax_category",
+                "is_switched_off",
+                "switch_off_msg",
+                "product_code",
+                "menu_specific_code",
+                "customization_limit",
+                "id",
+                "preparation_time",
+                "sequence",
+                "default",
+                "classification",
+                "isDefault",
+                "type"
+              ]
+            }
+          },
+          "sequence": {
+            "type": "integer"
+          },
+          "is_switched_off": {
+            "type": "integer"
+          },
+          "switch_off_msg": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "product_category_id",
+          "group_id",
+          "name",
+          "min_selection",
+          "max_selection",
+          "customisations",
+          "sequence",
+          "is_switched_off",
+          "switch_off_msg",
+          "type"
+        ]
+      }
+    }
+  },
+  "required": [
+    "customisations_groups",
+    "personalized_customization",
+    "child_customization_groups"
+  ]
+}
