@@ -20,14 +20,6 @@ public class VerifyGetProductsResponse extends VerifyResponse<VerifyGetProductsR
         return new VerifyGetProductsResponse(response);
     }
 
-    @Step("Validate response time is less than {expectedTime} ms")
-    public VerifyGetProductsResponse responseTimeIsLessThan(long expectedTime) {
-        softAssertions.assertThat(response.getTime())
-                .describedAs("response_time")
-                .isLessThan(expectedTime);
-        return this;
-    }
-
     @Step("Validate collections array is not null and not empty")
     public VerifyGetProductsResponse collectionsArrayIsNotEmpty() {
         List<Object> collections = response.jsonPath().getList("collections");

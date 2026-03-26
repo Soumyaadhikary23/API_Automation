@@ -6,6 +6,9 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 
+import com.rebelfoods.eatsure.asserts.mami.VerifyGetProductsResponse;
+
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
 public abstract class VerifyResponse<SELF_TYPE extends VerifyResponse<?>> {
@@ -45,6 +48,14 @@ public abstract class VerifyResponse<SELF_TYPE extends VerifyResponse<?>> {
         int actualCode = response.path("code");
         softAssertions.assertThat(actualCode)
                 .isEqualTo(expectedCode);
+        return selfType;
+    }
+
+    @Step("Validate response time is less than {expectedTime} ms")
+    public SELF_TYPE responseTimeIsLessThan(long expectedTime) {
+        softAssertions.assertThat(response.getTime())
+                .describedAs("response_time")
+                .isLessThan(expectedTime);
         return selfType;
     }
 

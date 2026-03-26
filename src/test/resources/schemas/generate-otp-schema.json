@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["message", "status_code", "mobile_number"],
+  "properties": {
+    "message": {
+      "type": "string"
+    },
+    "status_code": {
+      "type": "integer"
+    },
+    "mobile_number": {
+      "type": "string"
+    },
+    "channel_limits": {
+      "type": ["object", "null"],
+      "required": ["sms", "whatsapp"],
+      "properties": {
+        "sms": {
+          "type": "integer"
+        },
+        "whatsapp": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

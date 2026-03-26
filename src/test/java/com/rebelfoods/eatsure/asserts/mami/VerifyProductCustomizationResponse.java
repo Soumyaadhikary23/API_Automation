@@ -20,14 +20,6 @@ public class VerifyProductCustomizationResponse extends VerifyResponse<VerifyPro
         return new VerifyProductCustomizationResponse(response);
     }
 
-    @Step("Validate response time is less than {expectedTime} ms")
-    public VerifyProductCustomizationResponse responseTimeIsLessThan(long expectedTime) {
-        softAssertions.assertThat(response.getTime())
-                .describedAs("response_time")
-                .isLessThan(expectedTime);
-        return this;
-    }
-
     @Step("Validate customisations_groups array is present")
     public VerifyProductCustomizationResponse hasCustomisationsGroupsArray() {
         List<Object> customisationsGroups = response.jsonPath().getList("customisations_groups");

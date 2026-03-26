@@ -43,4 +43,13 @@ public interface ApiConfig extends Config {
     @Key("GET_PRODUCT_CUSTOMIZATION")
     String getProductCustomization();
 
+    @Key("customer")
+    String customer();
+
+    @Key("GENERATE_OTP")
+    String generateOtp();
+
+    @Key("VERIFY_OTP")
+    String verifyOtp();
+
 }

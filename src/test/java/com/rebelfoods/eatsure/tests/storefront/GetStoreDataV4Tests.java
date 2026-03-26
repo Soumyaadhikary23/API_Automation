@@ -12,8 +12,8 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Feature("Get Store data V4 - API tests")
-@Test(groups = {"storeFrontRegression"})
+@Feature("Get Store data V4 - API tests[/v4/store/get_store_data.json]")
+@Test(groups = {"RegressionTest", "storeFrontRegression"})
 public class GetStoreDataV4Tests {
 
         @Test(description = "Verify store data with complete validations across all platforms", dataProvider = "validStoreDataAllPlatforms", dataProviderClass = StoreDataProvider.class, groups = {

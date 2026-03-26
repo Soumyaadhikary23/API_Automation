@@ -20,14 +20,6 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
         return new VerifyProductDetailsResponse(response);
     }
 
-    @Step("Validate response time is less than {expectedTime} ms")
-    public VerifyProductDetailsResponse responseTimeIsLessThan(long expectedTime) {
-        softAssertions.assertThat(response.getTime())
-                .describedAs("response_time")
-                .isLessThan(expectedTime);
-        return this;
-    }
-
     @Step("Validate product has required fields")
     public VerifyProductDetailsResponse hasRequiredFields() {
         softAssertions.assertThat((Object) response.jsonPath().get("product_id"))
