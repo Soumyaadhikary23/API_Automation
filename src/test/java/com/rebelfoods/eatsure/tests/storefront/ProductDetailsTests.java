@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.tests.mami;
+package com.rebelfoods.eatsure.tests.storefront;
 
 import org.testng.annotations.Test;
 
