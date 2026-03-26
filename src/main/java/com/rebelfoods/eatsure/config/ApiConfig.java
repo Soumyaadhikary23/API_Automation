@@ -34,4 +34,10 @@ public interface ApiConfig extends Config {
     @Key("GET_PRODUCTS")
     String getProducts();
 
+    @Key("products")
+    String products();
+
+    @Key("GET_PRODUCT_DETAILS")
+    String getProductDetails();
+
 }
