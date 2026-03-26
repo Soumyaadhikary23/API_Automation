@@ -1,0 +1,310 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "product_id",
+    "product_name",
+    "is_veg",
+    "is_available",
+    "is_active",
+    "price",
+    "store_id",
+    "brand_id",
+    "details",
+    "brand_details"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "integer"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "hsn_code": {
+      "type": "string"
+    },
+    "product_imageUrl": {
+      "type": ["string", "null"]
+    },
+    "benefits": {
+      "type": ["string", "null"]
+    },
+    "sure_points": {
+      "type": "integer"
+    },
+    "product_category_id": {
+      "type": ["integer", "null"]
+    },
+    "small_description": {
+      "type": "string"
+    },
+    "big_description": {
+      "type": ["string", "null"]
+    },
+    "is_veg": {
+      "type": "integer"
+    },
+    "is_default": {
+      "type": ["integer", "null"]
+    },
+    "is_customizable": {
+      "type": "integer"
+    },
+    "is_customizable_group": {
+      "type": "integer"
+    },
+    "customization_limit": {
+      "type": ["integer", "null"]
+    },
+    "spice_level": {
+      "type": ["integer", "null"]
+    },
+    "bought_count": {
+      "type": ["integer", "null"]
+    },
+    "rating": {
+      "type": ["number", "null"]
+    },
+    "count_of_rating": {
+      "type": ["integer", "null"]
+    },
+    "is_available": {
+      "type": "integer"
+    },
+    "is_active": {
+      "type": "integer"
+    },
+    "is_back_calculate_tax": {
+      "type": "integer"
+    },
+    "tax_category": {
+      "type": "integer"
+    },
+    "price": {
+      "type": "integer"
+    },
+    "eatsure_exclusive_savings": {
+      "type": "integer"
+    },
+    "store_id": {
+      "type": "integer"
+    },
+    "brand_id": {
+      "type": "integer"
+    },
+    "client_source_id": {
+      "type": ["integer", "null"]
+    },
+    "offer_price": {
+      "type": "integer"
+    },
+    "details": {
+      "type": "object",
+      "required": [
+        "nutritional",
+        "tags",
+        "nutritional_information",
+        "ingredients"
+      ],
+      "properties": {
+        "big_description": {
+          "type": ["string", "null"]
+        },
+        "nutritional": {
+          "type": "array"
+        },
+        "tags": {
+          "type": "array"
+        },
+        "nutritional_information": {
+          "type": "array"
+        },
+        "ingredients": {
+          "type": "array"
+        },
+        "preparation_steps": {
+          "type": "array"
+        },
+        "facts": {
+          "type": ["string", "null"]
+        },
+        "nutritional_information_header": {
+          "type": "string"
+        },
+        "nutritional_information_message": {
+          "type": "string"
+        }
+      }
+    },
+    "feature_tags": {
+      "type": "array"
+    },
+    "preparation_time": {
+      "type": "integer"
+    },
+    "promo_tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tag_name": {
+            "type": "string"
+          },
+          "tag_id": {
+            "type": "integer"
+          },
+          "tag_color": {
+            "type": "string"
+          },
+          "tag_priority": {
+            "type": "integer"
+          },
+          "tag_for_must_try": {
+            "type": "boolean"
+          },
+          "tag_type": {
+            "type": "string"
+          },
+          "tag_logo_url": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    },
+    "ml_tags": {
+      "type": "array"
+    },
+    "offer_tags": {
+      "type": "array"
+    },
+    "is_featured": {
+      "type": "integer"
+    },
+    "sequence": {
+      "type": ["integer", "null"]
+    },
+    "display_price": {
+      "type": "integer"
+    },
+    "share": {
+      "type": ["object", "null"]
+    },
+    "product_feedback": {
+      "type": ["object", "null"]
+    },
+    "product_code": {
+      "type": ["string", "null"]
+    },
+    "menu_specific_code": {
+      "type": ["string", "null"]
+    },
+    "is_switched_off": {
+      "type": "integer"
+    },
+    "switch_off_msg": {
+      "type": "string"
+    },
+    "is_variation": {
+      "type": "integer"
+    },
+    "is_advance_order": {
+      "type": "boolean"
+    },
+    "is_crosslisted": {
+      "type": "boolean"
+    },
+    "price_without_tax": {
+      "type": ["integer", "null"]
+    },
+    "tax_amount": {
+      "type": ["integer", "null"]
+    },
+    "brand_details": {
+      "type": "object",
+      "required": [
+        "brand_id",
+        "brand_name"
+      ],
+      "properties": {
+        "brand_id": {
+          "type": "integer"
+        },
+        "brand_code": {
+          "type": "string"
+        },
+        "legacy_brand_id": {
+          "type": "integer"
+        },
+        "client_source_id": {
+          "type": "integer"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "brand_name": {
+          "type": "string"
+        },
+        "inclusive_mrp": {
+          "type": "integer"
+        },
+        "is_opened": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "background_url": {
+          "type": ["string", "null"]
+        },
+        "logo": {
+          "type": ["string", "null"]
+        },
+        "rectangle_logo": {
+          "type": ["string", "null"]
+        },
+        "banner_image_es": {
+          "type": ["string", "null"]
+        },
+        "background_url_large": {
+          "type": ["string", "null"]
+        },
+        "main_offering": {
+          "type": ["string", "null"]
+        },
+        "delivery_fees": {
+          "type": ["number", "null"]
+        },
+        "start_time": {
+          "type": "string"
+        },
+        "end_time": {
+          "type": "string"
+        },
+        "is_exclusive": {
+          "type": "integer"
+        },
+        "max_delivery_time": {
+          "type": "integer"
+        },
+        "min_delivery_time": {
+          "type": "integer"
+        },
+        "parent_store_id": {
+          "type": ["integer", "null"]
+        },
+        "slug": {
+          "type": "string"
+        },
+        "store_slug": {
+          "type": "string"
+        },
+        "city_slug": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
