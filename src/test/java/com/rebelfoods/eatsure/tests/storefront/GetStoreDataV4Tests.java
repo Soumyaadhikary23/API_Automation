@@ -12,7 +12,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-@Feature("Get Store data V4 - API tests")
+@Feature("Get Store data V4 - API tests[/v4/store/get_store_data.json]")
 @Test(groups = {"storeFrontRegression"})
 public class GetStoreDataV4Tests {
 

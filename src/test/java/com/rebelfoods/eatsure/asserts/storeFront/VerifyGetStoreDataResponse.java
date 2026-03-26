@@ -408,14 +408,6 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 
-    @Step("Validate response time is less than {milliseconds}ms")
-    public VerifyGetStoreDataResponse responseTimeIsLessThan(long milliseconds) {
-        softAssertions.assertThat(response.getTime())
-                .describedAs("response time")
-                .isLessThan(milliseconds);
-        return this;
-    }
-
     @Step("Validate store_status.is_opened is {expectedIsOpened} and status is '{expectedStatus}'")
     public VerifyGetStoreDataResponse hasStoreStatusOpenedAndStatus(Integer expectedIsOpened, String expectedStatus) {
         softAssertions.assertThat(currentStore)

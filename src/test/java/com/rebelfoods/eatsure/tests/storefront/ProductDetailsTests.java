@@ -13,7 +13,7 @@ import io.qameta.allure.SeverityLevel;
 import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
-@Feature("Get Product Details - API tests")
+@Feature("Get Product Details - API tests[/v3/products/get_details.json]")
 @Slf4j
 @Test(groups = {"storeFrontRegression", "getProductDetails"})
 public class ProductDetailsTests {
