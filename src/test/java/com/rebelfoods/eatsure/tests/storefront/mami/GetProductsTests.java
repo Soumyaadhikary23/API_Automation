@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Feature("Mami - Get Products - API tests[/v3/mami/get_products.json]")
 @Slf4j
-@Test(groups = {"storeFrontRegression", "mamiRegression"})
+@Test(groups = {"RegressionTest", "storeFrontRegression", "mamiRegression"})
 public class GetProductsTests {
 
     @Test(description = "Verify get products returns collections, products with correct store/brand across platforms",

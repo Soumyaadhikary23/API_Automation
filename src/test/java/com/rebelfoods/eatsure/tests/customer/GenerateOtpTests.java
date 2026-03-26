@@ -16,7 +16,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Feature("Customer - Generate OTP - API tests[/v3/customer/generate_otp.json]")
 @Slf4j
-@Test(groups = {"customerRegression", "generateOtpRegression"})
+@Test(groups = {"RegressionTest", "customerRegression", "generateOtpRegression"})
 public class GenerateOtpTests {
 
     @Test(description = "Verify generate OTP returns success response with correct data across platforms",

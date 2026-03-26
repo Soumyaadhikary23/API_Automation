@@ -15,7 +15,7 @@ import lombok.extern.slf4j.Slf4j;
 
 @Feature("Get Product Customization - API tests[/v3/products/product_customization_api.json]")
 @Slf4j
-@Test(groups = {"storeFrontRegression", "mamiRegression", "productCustomizationTests"})
+@Test(groups = {"RegressionTest", "storeFrontRegression", "mamiRegression", "productCustomizationTests"})
 public class ProductCustomizationTests {
 
     @Test(description = "Verify product customization returns correct customization groups across platforms",
