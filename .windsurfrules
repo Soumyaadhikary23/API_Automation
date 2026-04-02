@@ -1,0 +1,192 @@
+# Eatsure API QA Automation - Windsurf Rules
+
+## Project Overview
+This is an enterprise-grade REST API Test Automation Framework for the Eatsure Platform at Rebel Foods.
+- **Language**: Java 17
+- **Build Tool**: Maven 3.6+
+- **API Testing**: RestAssured 5.5.0
+- **Test Framework**: TestNG 7.10.2
+- **Reporting**: Allure 2.29.1
+- **Boilerplate Reduction**: Lombok 1.18.36
+- **Configuration**: Owner 1.0.12
+- **Assertions**: AssertJ 3.26.3
+- **Test Data Generation**: Podam 8.0.0
+- **JSON Processing**: Jackson 2.18.2
+
+## Project Structure
+```
+src/main/java/com/rebelfoods/eatsure/
+├── api/{module}/              # API classes (one per module, final class)
+├── auth/                      # Authentication utilities (UserType enum, token factory)
+├── baseSpec/                  # RestAssured request specs (SpecFactory)
+├── builders/                  # Request builders (final utility classes)
+├── config/                    # Configuration interfaces (Owner library)
+│   └── factory/               # Config factory classes
+├── entities/{module}/         # Request/Response POJOs (Lombok + Jackson)
+├── exceptions/                # Custom exceptions
+└── utils/                     # Utility classes
+
+src/test/java/com/rebelfoods/eatsure/
+├── asserts/{module}/          # Custom assertion classes (extend VerifyResponse)
+├── tests/{module}/            # Test classes
+├── listeners/                 # TestNG listeners
+└── utils/                     # Test utilities (JsonDataReader)
+
+src/test/resources/
+├── config.properties          # Common configuration (environment, enableAPILogs)
+├── api.properties             # API endpoint paths
+└── test-data/{environment}/   # JSON test data files organized by environment
+```
+
+## Design Patterns (MUST follow)
+1. **API Object Model**: One `final` class per API module
+2. **Builder Pattern**: `API.useAs(UserType)` for authenticated endpoints; static methods for non-authenticated
+3. **Fluent Assertions**: Custom assertion classes extending `VerifyResponse<T>` with chainable methods
+4. **Factory Pattern**: Configuration via `ConfigFactory`, `ApiConfigFactory`, `StagingConfigFactory`
+5. **Data-Driven Testing**: JSON files + TestNG `@DataProvider` + wrapper POJOs
+
+## Adding New API Tests — Sequential Steps
+When given a cURL command or asked to add tests for a new API, follow these steps **in order**:
+
+### STEP 1: Add Endpoint to `api.properties`
+- **File**: `src/test/resources/api.properties`
+- Use lowercase with underscores for property names
+- Value is endpoint path only (no base URL), e.g., `get_store_data=/get_store_data`
+- Use `{paramName}` for path parameters
+
+### STEP 2: Update `ApiConfig.java`
+- **File**: `src/main/java/com/rebelfoods/eatsure/config/ApiConfig.java`
+- Add `@Key("property_name")` annotated method returning `String`
+- Method name is camelCase version of property name
+
+### STEP 3: Create Request/Response Entity POJOs
+- **Directory**: `src/main/java/com/rebelfoods/eatsure/entities/{module}/`
+- **Required annotations**: `@Data`, `@AllArgsConstructor`, `@NoArgsConstructor`, `@Builder(setterPrefix = "set")`, `@JsonInclude(JsonInclude.Include.NON_NULL)`
+- Use `@JsonProperty("json_field_name")` for JSON mapping
+- Use `@PodamStringValue(strValue = "default")` for test data defaults
+- Use wrapper types (`Integer`, `Double`, `Boolean`) not primitives
+- Create nested classes for complex JSON structures
+
+### STEP 4: Create Request Builder
+- **Directory**: `src/main/java/com/rebelfoods/eatsure/builders/`
+- Class must be `final` with private constructor (utility class)
+- Use `PodamFactoryImpl().manufacturePojo()` for default data
+- Provide methods: `getDefault()`, `getWithCustomData(...)`, `getWithInvalidData()`, `getWithMissingFields()`
+
+### STEP 5: Create API Class
+- **Directory**: `src/main/java/com/rebelfoods/eatsure/api/{module}/`
+- Class must be `final`
+- Builder pattern: private constructor + `public static useAs(UserType)` factory method
+- **Static methods** for non-authenticated endpoints (use `SpecFactory.get()`)
+- **Instance methods** for authenticated endpoints (use `SpecFactory.getSpecFor(this.userType)`)
+- Always use `ApiConfigFactory.getConfig()` for endpoint paths
+- Always use `.log().ifValidationFails()` on request and `.log().ifError()` on response
+- Always `.extract().response()` to return `Response`
+
+### STEP 6: Create Custom Assertion Class
+- **Directory**: `src/test/java/com/rebelfoods/eatsure/asserts/{module}/`
+- Extend `VerifyResponse<YourClassName>`
+- Private constructor accepting `Response`
+- Static factory method `assertThat(Response response)`
+- Every assertion method: returns `this`, uses `@Step` annotation, uses `softAssertions.assertThat()`, uses `.describedAs()`
+- Include 3-5 assertion methods + `errorMessageContains()` for negative tests
+
+### STEP 7: Create Test Data JSON (optional, for data-driven tests)
+- **Directory**: `src/test/resources/test-data/{environment}/`
+- Wrap data array under key `"{module}Data"`
+- Each entry must have `scenario` and `expectedStatus` fields
+- Create corresponding wrapper and data POJOs in entities
+
+### STEP 8: Create Test Class
+- **Directory**: `src/test/java/com/rebelfoods/eatsure/tests/{module}/`
+- Class annotations: `@Feature("Module Name")`, `@Slf4j`
+- Test method annotations: `@Test(groups = {...}, description = "...")`, `@Severity(SeverityLevel.X)`
+- Test method naming: `test{Action}{Scenario}` (e.g., `testGetStoreDataWithValidCoordinates`)
+- Follow Arrange-Act-Assert pattern
+- **Always call `.assertAll()` at the end of assertion chains**
+- Include at minimum: 1 positive test, 1 negative test
+- Add `log.info()` at start and end of each test
+
+## Naming Conventions
+| Element              | Convention                       | Example                            |
+|----------------------|----------------------------------|------------------------------------|
+| Module Name          | lowercase singular               | `order`, `grn`, `storeFront`       |
+| Property Key         | lowercase_underscore             | `create_order`, `get_store_data`   |
+| Config Method        | camelCase                        | `createOrder()`, `getStoreData()`  |
+| Request Class        | PascalCase + `Request`           | `CreateOrderRequest`               |
+| Builder Class        | PascalCase + `RequestBuilder`    | `OrderRequestBuilder`              |
+| API Class            | PascalCase + `API`               | `OrderAPI`, `GetStoreDataAPI`      |
+| Assertion Class      | `Verify` + PascalCase + `Response` | `VerifyCreateOrderResponse`      |
+| Test Class           | PascalCase + `Tests`             | `OrderTests`, `GetStoreDataTests`  |
+| Test Method          | `test` + Action + Scenario       | `testCreateOrderWithValidData`     |
+| JSON Field           | lowercase_underscore             | `customer_id`, `order_items`       |
+| Java Field           | camelCase                        | `customerId`, `orderItems`         |
+
+## Test Groups
+- `Smoke` — Quick sanity tests
+- `Regression` — Full regression suite
+- `E2E` — End-to-end workflows
+- `NegativeTests` — Error handling tests
+- `DataDriven` — Data provider tests
+- `{Module}Regression` — Module-specific tests (e.g., `storeFrontRegression`, `MenuRegression`)
+
+## Severity Levels
+- `BLOCKER` — Critical functionality, blocks entire system
+- `CRITICAL` — Main functionality
+- `NORMAL` — Normal features
+- `MINOR` — Minor features
+- `TRIVIAL` — UI/cosmetic issues
+
+## Authentication Logic
+- If cURL has `token` or `uid` headers → use **instance method** with `SpecFactory.getSpecFor(this.userType)`
+- If no auth headers → use **static method** with `SpecFactory.get()`
+
+## Configuration
+- Framework config: `ConfigFactory.getConfig().environment()`, `ConfigFactory.getConfig().enableAPILogs()`
+- API config: `ApiConfigFactory.getConfig().{endpointMethod}()`
+- Runtime overrides: `-Denvironment=staging`, `-DenableAPILogs=true`
+
+## Special Cases
+- **Path Parameters**: Use `.pathParam("id", value)` with `{id}` in api.properties
+- **Query Parameters**: Use `.queryParam("key", value)`
+- **File Upload**: Use `.contentType("multipart/form-data")` with `.multiPart("file", file, "mime/type")`
+- **Custom Headers**: Use `.header("header_name", value)`
+- **HTTP Methods**: `.get()`, `.post()`, `.put()`, `.delete()`, `.patch()`
+
+## Critical Rules — DO
+- Use builder pattern for all API classes
+- Create dedicated request builders with Podam
+- Use fluent assertions with `.assertAll()` at the end
+- Add meaningful test descriptions and groups
+- Log important test steps with SLF4J (`@Slf4j`)
+- Store test data in JSON files under `test-data/{environment}/`
+- Use appropriate Allure severity levels
+- Make utility/builder classes `final` with private constructors
+- Use `@Step` annotations on all assertion methods for Allure reporting
+- Check existing `api.properties` and `ApiConfig.java` before adding duplicates
+
+## Critical Rules — DON'T
+- Hardcode URLs, credentials, or base paths
+- Skip `.assertAll()` in assertion chains
+- Use magic numbers or strings
+- Create tests without groups or descriptions
+- Leave tests without logging
+- Duplicate endpoints or test data
+- Use primitive types in POJOs (use wrapper types)
+- Leave placeholder TODOs — generate complete, runnable code
+- Skip Lombok annotations on POJOs
+
+## Running Tests
+```bash
+mvn clean test                                            # All tests
+mvn clean test -Dtest=GetStoreDataTests                   # Specific class
+mvn clean test -Dtest=GetStoreDataTests#testMethodName    # Specific method
+mvn clean test -Dgroups=Smoke                             # By group
+mvn clean test -Denvironment=staging -DenableAPILogs=true # With overrides
+mvn clean test && mvn allure:serve                        # With Allure report
+```
+
+## Workflow Reference
+For the complete step-by-step process of converting a cURL command into tests, refer to:
+- **Developer Guide**: `docs/README_DEVELOPER_GUIDE.md`
+- **Agentic IDE Guide**: `docs/README_AGENTIC_IDE_GUIDE.md`
