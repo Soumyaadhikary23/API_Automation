@@ -40,7 +40,7 @@ public class StoreDataProvider {
     public static Object[][] getBhandupStoreData() {
         GetStoreTestDataWrapper wrapper = loadTestData();
         return wrapper.getTestData().stream()
-                .filter(data -> "PST685671569".equals(data.getExpectedStoreCode()))
+                .filter(data -> "PST039055509".equals(data.getExpectedStoreCode()))
                 .map(data -> new Object[] { data })
                 .toArray(Object[][]::new);
     }
