@@ -18,6 +18,12 @@ pipeline {
             }
         }
 
+         stage('Build Docker Image') {
+            steps {
+                sh "docker build -t eatsure-api-qa-automation:${BUILD_NUMBER} ."
+            }
+        }
+
         stage('Run Tests') {
             steps {
                 script {
