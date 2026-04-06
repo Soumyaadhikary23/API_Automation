@@ -7,6 +7,12 @@ LABEL maintainer="Siddhant Bhawnani <siddhant.bhawnani@rebelfoods.com>"
 # Set working directory
 WORKDIR /app
 
+# Create Maven local repo folder
+RUN mkdir -p /app/.m2/repository
+
+# Give permissions
+RUN chmod -R 777 /app/.m2
+
 # Copy project files
 COPY . .
 
@@ -14,4 +20,7 @@ COPY . .
 RUN mvn -B dependency:resolve
 
 # Default command
-CMD mvn test -Dgroups=${GROUP} -Denvironment=${ENVIRONMENT}
+CMD mvn clean test \
+  -Dmaven.repo.local=/app/.m2/repository \
+  -Dgroups=${GROUP} \
+  -Denvironment=${ENVIRONMENT}
