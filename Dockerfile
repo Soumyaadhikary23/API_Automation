@@ -14,4 +14,4 @@ COPY . .
 RUN mvn -B dependency:resolve
 
 # Default command
-CMD mvn clean test -Dgroups=${GROUP} -Denvironment=${ENVIRONMENT}
+CMD mvn test -Dgroups=${GROUP} -Denvironment=${ENVIRONMENT}
