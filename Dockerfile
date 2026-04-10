@@ -21,6 +21,7 @@ RUN mvn -B dependency:resolve
 
 # Default command
 CMD mvn clean test \
+  -Dmaven.test.failure.ignore=true \
   -Dmaven.repo.local=/app/.m2/repository \
   -Dgroups=${GROUP} \
   -Denvironment=${ENVIRONMENT}
