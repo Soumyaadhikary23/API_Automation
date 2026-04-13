@@ -25,7 +25,7 @@ public class GetCancellationPolicyTests {
           VerifyCancellationPolicyResponse.assertThat(response)
           .statusCodeIs(200)
           .responseTimeIsLessThan(5000L)
-          .matchesSchema("schemas/cancellation-policy-schema.json")
+          .matchesSchema("schemas/get-cancellation-policy-schema.json")
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
