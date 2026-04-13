@@ -17,6 +17,8 @@ public class GetCancellationPolicyDataProvider {
 
         String environment = ConfigFactory.getConfig().environment();
         String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment + "/getCancellationPolicyTestData.json";
+
+        System.out.println("File path: " + filePath);
         
         ObjectMapper mapper = new ObjectMapper();
         try {
