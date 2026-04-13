@@ -1,0 +1,42 @@
+package com.rebelfoods.eatsure.tests.cart;
+
+import org.testng.annotations.Test;
+
+import com.rebelfoods.eatsure.api.cart.GetCancellationPolicyAPI;
+import com.rebelfoods.eatsure.asserts.cart.VerifyCancellationPolicyResponse;
+import com.rebelfoods.eatsure.dataproviders.GetCancellationPolicyDataProvider;
+import com.rebelfoods.eatsure.pojo.testdata.cart.GetCancellationPolicyTestData;
+
+import lombok.extern.slf4j.Slf4j;
+import io.qameta.allure.Feature;
+import io.restassured.response.Response;
+
+@Feature("Get Cancellation Policy - API tests[/v1/cart/get_cancellation_policy.json]")
+@Slf4j
+@Test(groups = {"RegressionTest", "cartRegression"})
+public class GetCancellationPolicyTests {
+
+     @Test(description = "Verify Get Cancellation Policy API returns success response with correct data across platforms", dataProvider = "mustHaveCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
+
+     public void testCancellationPolicyWithCompleteValidationsAcrossPlatforms(GetCancellationPolicyTestData testData) {
+
+          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCustomerId(), testData.getCountryCode(), testData.getDarthvader(), testData.getDeviceId(), testData.getClientOs());
+
+          VerifyCancellationPolicyResponse.assertThat(response)
+          .statusCodeIs(200)
+          .responseTimeIsLessThan(5000L)
+          .matchesSchema("schemas/cancellation-policy-schema.json")
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+     }
+
+
+
+
+
+
+
+     
+
+}
