@@ -1,0 +1,58 @@
+{
+  "testData": [
+    {
+      "testName": "Get Cancellation Policy - Valid Request - Android",
+      "testType": "mustHave",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "storeId": "10629",
+      "storeCode": "PST001781127",
+      "countryCode": "IND",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "SUCCESS",
+      "expectedIsActive": 1,
+      "expectedHeading": "Cancellation policy",
+      "expectedSubHeading": "100% refund, if the order is cancelled within 1 minute",
+      "expectedFooterText": "Cancel = Waste. Think twice. Choose better.",
+      "expectedLinkUrl": "https://web.dev.eatsure.com/terms?app#cancellation"
+    },
+    {
+      "testName": "Get Cancellation Policy - Valid Request - IOS",
+      "testType": "mustHave",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_ios",
+      "storeId": "10629",
+      "storeCode": "PST001781127",
+      "countryCode": "IND",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "SUCCESS",
+      "expectedIsActive": 1,
+      "expectedHeading": "Cancellation policy",
+      "expectedSubHeading": "100% refund, if the order is cancelled within 1 minute",
+      "expectedFooterText": "Cancel = Waste. Think twice. Choose better.",
+      "expectedLinkUrl": "https://web.dev.eatsure.com/terms?app#cancellation"
+    },
+    {
+      "testName": "Get Cancellation Policy - Valid Request - Web",
+      "testType": "mustHave",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_web",
+      "storeId": "10629",
+      "storeCode": "PST001781127",
+      "countryCode": "IND",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "SUCCESS",
+      "expectedIsActive": 1,
+      "expectedHeading": "Cancellation policy",
+      "expectedSubHeading": "100% refund, if the order is cancelled within 1 minute",
+      "expectedFooterText": "Cancel = Waste. Think twice. Choose better.",
+      "expectedLinkUrl": "https://web.dev.eatsure.com/terms?app#cancellation"
+    }
+  ]
+}
