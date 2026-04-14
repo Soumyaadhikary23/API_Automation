@@ -10,7 +10,6 @@
       "storeCode": "PST001781127",
       "customerId": "10026895",
       "countryCode": "IND",
-      "darthvader": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjdXN0b21lcl9pZCI6MTAwMjY4OTUsInVzZXJfaWQiOm51bGwsImNsaWVudF9vcyI6ImVhdHN1cmVfYW5kcm9pZCIsImRldmljZV9jb2RlIjoiOWQ0NWYyNjUwMzA2ZWRiMCIsImRldmljZV9wdXNoX2lkIjpudWxsLCJpYXQiOjE3NzYwNjc3OTMsImV4cCI6MTc4MTI1MTc5MywiaXNzIjoiRkBAJG8kISJ9.dNzqZ-zjtaUJgKGyYtE-ujT2L8Xba_SCuyVhjb-Rd9Y",
       "expectedStatusCode": 200,
       "expectedCode": 0,
       "expectedMessage": "SUCCESS",

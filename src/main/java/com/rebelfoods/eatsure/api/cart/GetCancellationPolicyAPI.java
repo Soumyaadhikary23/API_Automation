@@ -4,6 +4,7 @@ import static io.restassured.RestAssured.given;
 
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
+import com.rebelfoods.eatsure.auth.GetDarthVaderToken;
 
 import io.restassured.response.Response;
 
@@ -12,7 +13,7 @@ public final class GetCancellationPolicyAPI {
     private GetCancellationPolicyAPI() {
     }
 
-    public static Response get(String storeId, String storeCode, String customerId, String countryCode, String darthVader, String deviceId, String clientOs) {
+    public static Response get(String storeId, String storeCode, String customerId, String countryCode, String deviceId, String clientOs) {
 
         return given()
         .spec(SpecFactory.getForThanos().build())
@@ -21,7 +22,7 @@ public final class GetCancellationPolicyAPI {
         .queryParam("customer_id", customerId)
         .queryParam("store_code", storeCode)
         .queryParam("country_code", countryCode)
-        .queryParam("darthvader", darthVader)
+        .queryParam("darthvader", GetDarthVaderToken.getToken(clientOs))
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
         .log()
