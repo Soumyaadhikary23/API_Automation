@@ -3,8 +3,8 @@
     {
       "testName": "Get Cancellation Policy - Valid Request - Android",
       "testType": "mustHave",
-      "appVersion": "10395",
-      "deviceId": "9d45f2650306edb0",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
       "clientOs": "eatsure_android",
       "storeId": "10629",
       "storeCode": "PST001781127",
