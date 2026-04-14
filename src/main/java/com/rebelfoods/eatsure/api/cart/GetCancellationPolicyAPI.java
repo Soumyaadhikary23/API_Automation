@@ -35,4 +35,26 @@ public final class GetCancellationPolicyAPI {
         .extract()
         .response();
     }
+
+    public static Response getWithoutAuthToken(String storeId, String storeCode, String countryCode, String deviceId, String clientOs) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v1())
+        .queryParam("store_id", storeId)
+        .queryParam("store_code", storeCode)
+        .queryParam("country_code", countryCode)
+        .queryParam("device_id",deviceId)
+        .queryParam("client_os",clientOs)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().getCancellationPolicy())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
 }

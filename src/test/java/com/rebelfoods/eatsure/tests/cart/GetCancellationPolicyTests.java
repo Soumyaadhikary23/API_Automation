@@ -42,7 +42,7 @@ public class GetCancellationPolicyTests {
 
      public void testCancellationPolicyWithoutAuthToken(GetCancellationPolicyTestData testData) {
 
-          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
+          Response response = GetCancellationPolicyAPI.getWithoutAuthToken(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
 
           VerifyCancellationPolicyResponse.assertThat(response)
           .statusCodeIs(401)
