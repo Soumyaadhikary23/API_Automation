@@ -34,7 +34,12 @@ public class GetCancellationPolicyDataProvider {
         return filterByTestType("mustHave");
     }
 
-     private static Object[][] filterByTestType(String testType) {
+    @DataProvider(name = "negativeCancellationPolicyData")
+    public static Object[][] getNegativeData() {
+        return filterByTestType("negative");
+    }
+
+    private static Object[][] filterByTestType(String testType) {
         GetCancellationPolicyTestDataWrapper wrapper = loadCancellationPolicyTestData();
         return wrapper.getTestData().stream()
                 .filter(data -> testType.equals(data.getTestType()))

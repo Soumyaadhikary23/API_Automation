@@ -38,12 +38,18 @@ public class GetCancellationPolicyTests {
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
      }
 
+@Test(description = "Verify Get Cancellation Policy API returns error response if auth token is not provided", dataProvider = "negativeCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
 
+     public void testCancellationPolicyWithoutAuthToken(GetCancellationPolicyTestData testData) {
 
+          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
 
+          VerifyCancellationPolicyResponse.assertThat(response)
+          .statusCodeIs(401)
+          .validateMessage(testData.getExpectedMessage())
+          .validateErrorCode(testData.getExpectedErrorCode())
+          .assertAll();
 
-
-
-     
+     }
 
 }

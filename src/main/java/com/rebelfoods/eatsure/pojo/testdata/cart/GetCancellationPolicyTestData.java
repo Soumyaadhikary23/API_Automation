@@ -48,6 +48,9 @@ public class GetCancellationPolicyTestData {
     @JsonProperty("expectedMessage")
     private String expectedMessage;
 
+    @JsonProperty("expectedErrorCode")
+    private Integer expectedErrorCode;
+
     @JsonProperty("expectedIsActive")
     private Integer expectedIsActive;
 
