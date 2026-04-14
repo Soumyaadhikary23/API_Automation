@@ -37,17 +37,18 @@
       "expectedLinkUrl": "https://web.dev.eatsure.com/terms?app#cancellation"
     },
     {
-      "testName": "Get Cancellation Policy - Valid Request - Android",
+      "testName": "Get Cancellation Policy - Store id null",
       "testType": "negative",
       "appVersion": "10392",
       "deviceId": "8b141cce36f62e8e",
       "clientOs": "eatsure_android",
-      "storeId": "10629",
+      "storeId": null,
       "storeCode": "PST001781127",
       "countryCode": "IND",
-      "expectedStatusCode": 401,
-      "expectedMessage": "Invalid/Missing auth token/client os",
-      "expectedErrorCode": 401
+      "expectedStatusCode": 400,
+      "expectedStatus": "failed",
+      "expectedErrorCode": 400,
+      "expectedMessage": "required request missing parameters missing."
     }
   ]
 }

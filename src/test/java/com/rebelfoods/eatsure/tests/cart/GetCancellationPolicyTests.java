@@ -36,20 +36,22 @@ public class GetCancellationPolicyTests {
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
-     }
+     }       
 
-@Test(description = "Verify Get Cancellation Policy API returns error response if auth token is not provided", dataProvider = "negativeCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
+      @Test(description = "Verify Get Cancellation Policy API returns proper error response for incorrect/missing parameters", dataProvider = "negativeCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
 
-     public void testCancellationPolicyWithoutAuthToken(GetCancellationPolicyTestData testData) {
+     public void testCancellationPolicyWithNegativeData(GetCancellationPolicyTestData testData) {
 
-          Response response = GetCancellationPolicyAPI.getWithoutAuthToken(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
+          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
 
           VerifyCancellationPolicyResponse.assertThat(response)
-          .statusCodeIs(401)
-          .validateMessage(testData.getExpectedMessage())
+          .statusCodeIs(400)
+          .validateStatus(testData.getExpectedStatus())
+          .containsValue(testData.getExpectedMessage())
           .validateErrorCode(testData.getExpectedErrorCode())
           .assertAll();
 
-     }
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+     }    
 
 }

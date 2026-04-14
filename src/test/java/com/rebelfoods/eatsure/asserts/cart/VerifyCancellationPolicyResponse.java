@@ -94,4 +94,24 @@ public class VerifyCancellationPolicyResponse extends VerifyResponse<VerifyCance
 
         return this;
     }   
+
+    @Step("Validate status is: {expectedStatus}")
+    public VerifyCancellationPolicyResponse validateStatus(String expectedStatus) {
+        String actualStatus = response.jsonPath().getString("status");
+        softAssertions.assertThat(actualStatus)
+        .describedAs("status")
+        .isEqualTo(expectedStatus);
+
+        return this;
+    }
+
+    @Step("Validate message contains: {expectedMessage}")
+    public VerifyCancellationPolicyResponse containsValue(String expectedMessage) {
+        String actualMessage = response.jsonPath().getString("message");
+        softAssertions.assertThat(actualMessage)
+        .describedAs("message")
+        .contains(expectedMessage);
+
+        return this;
+    }
 }
