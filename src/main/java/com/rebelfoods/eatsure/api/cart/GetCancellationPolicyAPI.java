@@ -19,7 +19,6 @@ public final class GetCancellationPolicyAPI {
         .spec(SpecFactory.getForThanos().build())
         .basePath(ApiConfigFactory.getConfig().v1())
         .queryParam("store_id", storeId)
-        .queryParam("customer_id", customerId)
         .queryParam("store_code", storeCode)
         .queryParam("country_code", countryCode)
         .queryParam("darthvader", GetDarthVaderToken.getToken(clientOs))
