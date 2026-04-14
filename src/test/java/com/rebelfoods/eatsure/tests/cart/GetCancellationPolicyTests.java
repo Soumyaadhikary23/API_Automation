@@ -26,6 +26,13 @@ public class GetCancellationPolicyTests {
           .statusCodeIs(200)
           .responseTimeIsLessThan(5000L)
           .matchesSchema("schemas/get-cancellation-policy-schema.json")
+          .validateCode(testData.getExpectedCode())
+          .validateMessage(testData.getExpectedMessage())
+          .validateIsActive(testData.getExpectedIsActive())
+          .validateHeading(testData.getExpectedHeading())
+          .validateSubHeading(testData.getExpectedSubHeading())
+          .validateFooterText(testData.getExpectedFooterText())
+          .validateLinkUrl(testData.getExpectedLinkUrl())
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
