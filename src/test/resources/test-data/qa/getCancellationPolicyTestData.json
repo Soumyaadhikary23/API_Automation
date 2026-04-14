@@ -42,6 +42,7 @@
       "appVersion": "10392",
       "deviceId": "8b141cce36f62e8e",
       "clientOs": "eatsure_android",
+      "storeId": "",
       "storeCode": "PST001781127",
       "countryCode": "IND",
       "expectedStatusCode": 400,
