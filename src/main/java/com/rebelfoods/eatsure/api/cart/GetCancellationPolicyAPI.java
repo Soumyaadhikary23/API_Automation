@@ -13,7 +13,7 @@ public final class GetCancellationPolicyAPI {
     private GetCancellationPolicyAPI() {
     }
 
-    public static Response get(String storeId, String storeCode, String customerId, String countryCode, String deviceId, String clientOs) {
+    public static Response get(String storeId, String storeCode, String countryCode, String deviceId, String clientOs) {
 
         return given()
         .spec(SpecFactory.getForThanos().build())

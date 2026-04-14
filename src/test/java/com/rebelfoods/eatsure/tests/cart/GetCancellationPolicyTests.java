@@ -20,7 +20,7 @@ public class GetCancellationPolicyTests {
 
      public void testCancellationPolicyWithCompleteValidationsAcrossPlatforms(GetCancellationPolicyTestData testData) {
 
-          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCustomerId(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
+          Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
 
           VerifyCancellationPolicyResponse.assertThat(response)
           .statusCodeIs(200)
