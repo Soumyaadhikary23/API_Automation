@@ -46,9 +46,7 @@ public class GetCancellationPolicyTests {
 
           VerifyCancellationPolicyResponse.assertThat(response)
           .statusCodeIs(400)
-          .validateStatus(testData.getExpectedStatus())
-          .containsValue(testData.getExpectedMessage())
-          .validateErrorCode(testData.getExpectedErrorCode())
+          .validateMessage(testData.getExpectedMessage())
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  

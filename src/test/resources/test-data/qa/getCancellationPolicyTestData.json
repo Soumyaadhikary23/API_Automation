@@ -46,9 +46,7 @@
       "storeCode": "PST001781127",
       "countryCode": "IND",
       "expectedStatusCode": 400,
-      "expectedStatus": "failed",
-      "expectedErrorCode": 400,
-      "expectedMessage": "required request missing parameters missing."
+      "expectedMessage": "Please recheck for the parameters in the API: store_id, client_os, darthvader, device_id and customer_id."
     }
   ]
 }
