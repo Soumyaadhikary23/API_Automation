@@ -87,9 +87,9 @@ public class VerifyCancellationPolicyResponse extends VerifyResponse<VerifyCance
 
     @Step("Validate error code is: {expectedErrorCode}")
     public VerifyCancellationPolicyResponse validateErrorCode(Integer expectedErrorCode) {
-        Integer actualErrorCode = response.jsonPath().getInt("errorCode");
+        Integer actualErrorCode = response.jsonPath().getInt("error_code");
         softAssertions.assertThat(actualErrorCode)
-        .describedAs("errorCode")
+        .describedAs("error_code")
         .isEqualTo(expectedErrorCode);
 
         return this;
