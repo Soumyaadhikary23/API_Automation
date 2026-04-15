@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "message": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "is_active": {
+          "type": "integer"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "sub_heading": {
+          "type": "string"
+        },
+        "footer_text": {
+          "type": "string"
+        },
+        "link_url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "is_active",
+        "heading",
+        "sub_heading",
+        "footer_text",
+        "link_url"
+      ]
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "data"
+  ]
+}
