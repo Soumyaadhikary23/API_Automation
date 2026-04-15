@@ -72,7 +72,7 @@
       "expectedStatusCode": 400,
       "expectedStatus": "failed",
       "expectedMessage": "required request missing parameters missing.",
-      "expectedError_Code": 400
+      "expectedErrorCode": 400
     },
     {
       "testName": "Get Cancellation Policy - No Auth Token",

@@ -58,7 +58,20 @@ public class GetCancellationPolicyTests {
             assertThat.validateErrorCode(testData.getExpectedErrorCode());
           }
 
-          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+          assertThat.assertAll();
      }    
+
+      @Test(description = "Verify Get Cancellation Policy API returns proper error response if auth token is not provided", dataProvider = "authTokenCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
+
+     public void testCancellationPolicyWithoutAuthToken(GetCancellationPolicyTestData testData) {
+
+          Response response = GetCancellationPolicyAPI.getWithoutAuthToken(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
+
+           VerifyCancellationPolicyResponse.assertThat(response)
+          .statusCodeIs(401)
+          .validateMessage(testData.getExpectedMessage())
+          .validateErrorCode(testData.getExpectedErrorCode())
+          .assertAll();
+     } 
 
 }
