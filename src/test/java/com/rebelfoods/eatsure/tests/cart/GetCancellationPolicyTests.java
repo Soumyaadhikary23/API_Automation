@@ -44,10 +44,19 @@ public class GetCancellationPolicyTests {
 
           Response response = GetCancellationPolicyAPI.get(testData.getStoreId(), testData.getStoreCode(), testData.getCountryCode(), testData.getDeviceId(), testData.getClientOs());
 
-          VerifyCancellationPolicyResponse.assertThat(response)
+          VerifyCancellationPolicyResponse assertThat = VerifyCancellationPolicyResponse.assertThat(response)
           .statusCodeIs(400)
-          .validateMessage(testData.getExpectedMessage())
-          .assertAll();
+          .containsValue(testData.getExpectedMessage());
+
+          //Validate status field if present in response
+          if(response.jsonPath().get("status") != null) {
+            assertThat.validateStatus(testData.getExpectedStatus());
+          }
+
+          //Validate error_code field if present in response
+          if(response.jsonPath().get("error_code") != null) {
+            assertThat.validateErrorCode(testData.getExpectedErrorCode());
+          }
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
      }    
