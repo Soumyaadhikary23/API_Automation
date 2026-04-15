@@ -3,7 +3,7 @@ package com.rebelfoods.eatsure.pojo.testdata;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
+import com.rebelfoods.eatsure.pojo.testdata.storeFront.StoreTestData;
 
 import lombok.Data;
 

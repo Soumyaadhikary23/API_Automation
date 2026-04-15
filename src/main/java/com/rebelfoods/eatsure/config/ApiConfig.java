@@ -52,4 +52,7 @@ public interface ApiConfig extends Config {
     @Key("VERIFY_OTP")
     String verifyOtp();
 
+    @Key("GET_CUSTOMER_ALL_DETAILS")
+    String getCustomerAllDetails();
+
 }

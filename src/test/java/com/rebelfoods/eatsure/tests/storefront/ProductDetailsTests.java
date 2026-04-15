@@ -2,7 +2,7 @@ package com.rebelfoods.eatsure.tests.storefront;
 
 import org.testng.annotations.Test;
 
-import com.rebelfoods.eatsure.api.storefront.ProductDetailsAPI;
+import com.rebelfoods.eatsure.api.storeFront.ProductDetailsAPI;
 import com.rebelfoods.eatsure.asserts.mami.VerifyProductDetailsResponse;
 import com.rebelfoods.eatsure.dataproviders.ProductDetailsDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.mami.ProductDetailsTestData;
