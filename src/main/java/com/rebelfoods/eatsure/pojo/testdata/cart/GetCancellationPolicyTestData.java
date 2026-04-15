@@ -2,6 +2,7 @@ package com.rebelfoods.eatsure.pojo.testdata.cart;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonAlias;
 
 import lombok.Data;
 
@@ -52,6 +53,7 @@ public class GetCancellationPolicyTestData {
     private String expectedStatus;
 
     @JsonProperty("expectedErrorCode")
+    @JsonAlias("expectedError_Code")
     private Integer expectedErrorCode;
 
     @JsonProperty("expectedIsActive")

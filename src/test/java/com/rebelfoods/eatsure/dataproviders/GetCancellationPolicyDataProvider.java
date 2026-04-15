@@ -39,6 +39,11 @@ public class GetCancellationPolicyDataProvider {
         return filterByTestType("negative");
     }
 
+    @DataProvider(name = "authTokenCancellationPolicyData")
+    public static Object[][] getAuthTokenData() {
+        return filterByTestType("authToken");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         GetCancellationPolicyTestDataWrapper wrapper = loadCancellationPolicyTestData();
         return wrapper.getTestData().stream()

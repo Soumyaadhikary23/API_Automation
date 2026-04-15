@@ -36,7 +36,7 @@ public final class GetCancellationPolicyAPI {
         .response();
     }
 
-    public static Response getWithoutAuthToken(String storeId, String storeCode, String countryCode, String deviceId, String clientOs) {
+     public static Response getWithoutAuthToken(String storeId, String storeCode, String countryCode, String deviceId, String clientOs) {
 
         return given()
         .spec(SpecFactory.getForThanos().build())
