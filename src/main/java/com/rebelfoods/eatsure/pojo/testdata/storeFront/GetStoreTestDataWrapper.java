@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.pojo.testdata.storeFront;
+package com.rebelfoods.eatsure.pojo.testdata.storefront;
 
 import java.util.List;
 
