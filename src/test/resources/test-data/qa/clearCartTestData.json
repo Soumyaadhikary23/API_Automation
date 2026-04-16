@@ -1,0 +1,26 @@
+{
+  "testData": [
+    {
+      "testName": "Clear Cart - Valid Request - Android",
+      "testType": "mustHave",
+      "customerId": "10026895",
+      "appVersion": "10395",
+      "deviceId": "9d45f2650306edb0",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCustomerId": "10026895",
+      "expectedAuthenticatedCustomerId": "10026895"
+    },
+    {
+      "testName": "Clear Cart - Valid Request - iOS",
+      "testType": "mustHave",
+      "customerId": "10026895",
+      "appVersion": "10395",
+      "deviceId": "9d45f2650306edb0",
+      "clientOs": "eatsure_ios",
+      "expectedStatusCode": 200,
+      "expectedCustomerId": "10026895",
+      "expectedAuthenticatedCustomerId": "10026895"
+    }
+  ]
+}

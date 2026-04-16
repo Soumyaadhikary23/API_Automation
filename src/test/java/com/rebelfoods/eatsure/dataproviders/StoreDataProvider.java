@@ -7,7 +7,7 @@ import org.testng.annotations.DataProvider;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
-import com.rebelfoods.eatsure.pojo.testdata.GetStoreTestDataWrapper;
+import com.rebelfoods.eatsure.pojo.testdata.storeFront.GetStoreTestDataWrapper;
 
 import lombok.extern.slf4j.Slf4j;
 

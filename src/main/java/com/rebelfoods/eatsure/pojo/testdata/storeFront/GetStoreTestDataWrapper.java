@@ -1,9 +1,8 @@
-package com.rebelfoods.eatsure.pojo.testdata;
+package com.rebelfoods.eatsure.pojo.testdata.storeFront;
 
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
 import lombok.Data;
 
