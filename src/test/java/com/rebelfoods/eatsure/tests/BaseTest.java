@@ -18,73 +18,69 @@ public class BaseTest {
     public static String iosToken;
 
     @BeforeClass
-    public static void setupTokens() {
+    public void setupTokens() {
        
+        //Android Token
         // Step 1 - Generate OTP
 
-        GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
-        generateOtpRequest.setPhoneNumber("7220022001");
-        generateOtpRequest.setCountryCode("IND");
-        generateOtpRequest.setDialingCode("91");
-        generateOtpRequest.setIsNewCustomer(false);
-        generateOtpRequest.setCommunicationChannel("sms");
+        GenerateOtpRequest generateOtpRequestAndroid = new GenerateOtpRequest();
+        generateOtpRequestAndroid.setPhoneNumber("7220022001");
+        generateOtpRequestAndroid.setCountryCode("IND");
+        generateOtpRequestAndroid.setDialingCode("91");
+        generateOtpRequestAndroid.setIsNewCustomer(false);
+        generateOtpRequestAndroid.setCommunicationChannel("sms");
 
-        GenerateOtpAPI.generateOtp("10392", "8b141cce36f62e8e", "eatsure_android", generateOtpRequest);
+        GenerateOtpAPI.generateOtp("10392", "8b141cce36f62e8e", "eatsure_android", generateOtpRequestAndroid);
 
          // Step 2 - Verify OTP
 
-        VerifyOtpRequest verifyOtpRequest = new VerifyOtpRequest();
-        verifyOtpRequest.setDeviceId("8b141cce36f62e8e");
-        verifyOtpRequest.setPhoneNumber("7220022001");
-        verifyOtpRequest.setOtp("1907");
-        verifyOtpRequest.setDialingCode("91");
-        verifyOtpRequest.setWhatsappOptIn(1);
-        verifyOtpRequest.setBrandId(134);
-        verifyOtpRequest.setClientSource(13);
-        verifyOtpRequest.setConsentSource("App");
-        verifyOtpRequest.setSendPlotlineEvents("1");
+        VerifyOtpRequest verifyOtpRequestAndroid = new VerifyOtpRequest();
+        verifyOtpRequestAndroid.setDeviceId("8b141cce36f62e8e");
+        verifyOtpRequestAndroid.setPhoneNumber("7220022001");
+        verifyOtpRequestAndroid.setOtp("1907");
+        verifyOtpRequestAndroid.setDialingCode("91");
+        verifyOtpRequestAndroid.setWhatsappOptIn(1);
+        verifyOtpRequestAndroid.setBrandId(134);
+        verifyOtpRequestAndroid.setClientSource(13);
+        verifyOtpRequestAndroid.setConsentSource("App");
+        verifyOtpRequestAndroid.setSendPlotlineEvents("1");
 
-        Response verifyOtpResponse = VerifyOtpAPI.verifyOtp("10392", "8b141cce36f62e8e",
-                "eatsure_android", "13", verifyOtpRequest);
+        Response verifyOtpResponseAndroid = VerifyOtpAPI.verifyOtp("10392", "8b141cce36f62e8e",
+                "eatsure_android", "13", verifyOtpRequestAndroid);
 
-        androidToken = verifyOtpResponse.jsonPath().getString("data.customer.access_token");
-    }
+        androidToken = verifyOtpResponseAndroid.jsonPath().getString("data.customer.access_token");
 
-    @BeforeClass
-     public static void getDarthVaderTokenIos() {
-       
-        // Step 1 - Generate OTP
+        //IOS Token
 
-        GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
-        generateOtpRequest.setPhoneNumber("7220022001");
-        generateOtpRequest.setCountryCode("IND");
-        generateOtpRequest.setDialingCode("91");
-        generateOtpRequest.setIsNewCustomer(false);
-        generateOtpRequest.setCommunicationChannel("sms");
+         // Step 1 - Generate OTP
 
-        GenerateOtpAPI.generateOtp("10392", "8b141cce36f62e8e", "eatsure_ios", generateOtpRequest);
+        GenerateOtpRequest generateOtpRequestIos = new GenerateOtpRequest();
+        generateOtpRequestIos.setPhoneNumber("7220022001");
+        generateOtpRequestIos.setCountryCode("IND");
+        generateOtpRequestIos.setDialingCode("91");
+        generateOtpRequestIos.setIsNewCustomer(false);
+        generateOtpRequestIos.setCommunicationChannel("sms");
+
+        GenerateOtpAPI.generateOtp("10392", "8b141cce36f62e8e", "eatsure_ios", generateOtpRequestIos);
 
          // Step 2 - Verify OTP
 
-        VerifyOtpRequest verifyOtpRequest = new VerifyOtpRequest();
-        verifyOtpRequest.setDeviceId("8b141cce36f62e8e");
-        verifyOtpRequest.setPhoneNumber("7220022001");
-        verifyOtpRequest.setOtp("1907");
-        verifyOtpRequest.setDialingCode("91");
-        verifyOtpRequest.setWhatsappOptIn(1);
-        verifyOtpRequest.setBrandId(134);
-        verifyOtpRequest.setClientSource(13);
-        verifyOtpRequest.setConsentSource("App");
-        verifyOtpRequest.setSendPlotlineEvents("1");
+        VerifyOtpRequest verifyOtpRequestIos = new VerifyOtpRequest();
+        verifyOtpRequestIos.setDeviceId("8b141cce36f62e8e");
+        verifyOtpRequestIos.setPhoneNumber("7220022001");
+        verifyOtpRequestIos.setOtp("1907");
+        verifyOtpRequestIos.setDialingCode("91");
+        verifyOtpRequestIos.setWhatsappOptIn(1);
+        verifyOtpRequestIos.setBrandId(134);
+        verifyOtpRequestIos.setClientSource(13);
+        verifyOtpRequestIos.setConsentSource("App");
+        verifyOtpRequestIos.setSendPlotlineEvents("1");
 
-        Response verifyOtpResponse = VerifyOtpAPI.verifyOtp("10392", "8b141cce36f62e8e",
-                "eatsure_ios", "13", verifyOtpRequest);
+        Response verifyOtpResponseIos = VerifyOtpAPI.verifyOtp("10392", "8b141cce36f62e8e",
+                "eatsure_ios", "13", verifyOtpRequestIos);
 
-        iosToken = verifyOtpResponse.jsonPath().getString("data.customer.access_token");
-
-        // Step 3
+        iosToken = verifyOtpResponseIos.jsonPath().getString("data.customer.access_token");
 
         TokenManager.setAndroidToken(androidToken);
-        TokenManager.setIosToken(androidToken);
+        TokenManager.setIosToken(iosToken);
     }
-}
