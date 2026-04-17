@@ -31,4 +31,30 @@ public class ClearCartTests {
 
         log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
     }
+
+     @Test(description = "Verify Clear Cart API returns correct error response if client os is not provided", dataProvider = "negativeClearCartData", dataProviderClass = ClearCartDataProvider.class, groups = {"clearCartTests"}) 
+     
+     public void testClearCartWithoutClientOs(ClearCartTestData testData) {
+         
+         Response response = ClearCartAPI.getWithoutClientOs(testData.getCustomerId(), testData.getAppVersion(), testData.getDeviceId(), testData.getClientOs());
+
+         VerifyClearCartResponse.assertThat(response)
+         .statusCodeIs(401)
+         .validateMessage(testData.getExpectedMessage())             
+         .validateErrorCode(testData.getExpectedErrorCode())
+         .assertAll();
+     }
+
+      @Test(description = "Verify Clear Cart API returns correct error response if auth token is not provided", dataProvider = "authTokenClearCartData", dataProviderClass = ClearCartDataProvider.class, groups = {"clearCartTests"}) 
+     
+     public void testClearCartWithoutAuthToken(ClearCartTestData testData) {
+         
+         Response response = ClearCartAPI.getWithoutAuthToken(testData.getCustomerId(), testData.getAppVersion(), testData.getDeviceId(), testData.getClientOs());
+
+         VerifyClearCartResponse.assertThat(response)
+         .statusCodeIs(401)
+         .validateMessage(testData.getExpectedMessage())             
+         .validateErrorCode(testData.getExpectedErrorCode())
+         .assertAll();
+     }
 }

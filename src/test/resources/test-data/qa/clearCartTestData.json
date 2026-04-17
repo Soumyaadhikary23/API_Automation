@@ -21,6 +21,27 @@
       "expectedStatusCode": 200,
       "expectedCustomerId": "10024328",
       "expectedAuthenticatedCustomerId": "10024328"
+    },
+    {
+      "testName": "Clear Cart - Without Client OS",
+      "testType": "negative",
+      "customerId": "10024328",
+      "appVersion": "10395",
+      "deviceId": "9d45f2650306edb0",
+      "expectedStatusCode": 401,
+      "expectedMessage": "Invalid/Missing auth token/client os",
+      "expectedErrorCode": "401"
+    },
+    {
+      "testName": "Clear Cart - Without Auth Token",
+      "testType": "authToken",
+      "customerId": "10024328",
+      "appVersion": "10395",
+      "deviceId": "9d45f2650306edb0",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 401,
+      "expectedMessage": "Invalid/Missing auth token/client os",
+      "expectedErrorCode": "401"
     }
   ]
 }

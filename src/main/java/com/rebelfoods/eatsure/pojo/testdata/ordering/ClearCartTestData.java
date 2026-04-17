@@ -35,4 +35,10 @@ public class ClearCartTestData {
     @JsonProperty("expectedAuthenticatedCustomerId")
     private Long expectedAuthenticatedCustomerId;
 
+    @JsonProperty("expectedMessage")
+    private String expectedMessage;
+
+    @JsonProperty("expectedErrorCode")
+    private Integer expectedErrorCode;
+
 }

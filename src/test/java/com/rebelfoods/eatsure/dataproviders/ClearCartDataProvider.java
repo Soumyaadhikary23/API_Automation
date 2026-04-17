@@ -33,6 +33,16 @@ public class ClearCartDataProvider {
         return filterByTestType("mustHave");
     }
 
+    @DataProvider(name = "negativeClearCartData")
+    public static Object[][] getNegativeData() {
+        return filterByTestType("negative");
+    }
+
+    @DataProvider(name = "authTokenClearCartData")
+    public static Object[][] getAuthTokenData() {
+        return filterByTestType("authToken");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         ClearCartTestDataWrapper wrapper = loadClearCartTestData();
         return wrapper.getTestData().stream()

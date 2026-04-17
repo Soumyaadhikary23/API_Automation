@@ -36,4 +36,26 @@ public class VerifyClearCartResponse extends VerifyResponse<VerifyClearCartRespo
         
         return this;
     }
+
+    @Step("Validate message is: {expectedMessage}")
+    public VerifyClearCartResponse validateMessage(String expectedMessage) {
+
+        String actualMessage = response.jsonPath().getString("message");
+        softAssertions.assertThat(actualMessage)
+        .describedAs("message")
+        .isEqualTo(expectedMessage);
+        
+        return this;
+    }
+
+     @Step("Validate errorCode is: {expectedErrorCode}")
+    public VerifyClearCartResponse validateErrorCode(Integer expectedErrorCode) {
+
+        Integer actualErrorCode = response.jsonPath().getInt("errorCode");
+        softAssertions.assertThat(actualErrorCode)
+        .describedAs("errorCode")
+        .isEqualTo(expectedErrorCode);
+        
+        return this;
+    }
 }
