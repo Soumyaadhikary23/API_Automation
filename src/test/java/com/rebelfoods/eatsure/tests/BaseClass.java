@@ -17,7 +17,7 @@ public class BaseClass {
     public static String androidToken;
     public static String iosToken;
 
-    @BeforeTest
+    @BeforeClass
     public static void setupTokens() {
        
         // Step 1 - Generate OTP
