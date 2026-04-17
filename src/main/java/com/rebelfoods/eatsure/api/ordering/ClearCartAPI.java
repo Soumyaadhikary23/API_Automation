@@ -34,13 +34,13 @@ public final class ClearCartAPI {
         .response();
     }
 
-     public static Response getWithoutClientOs(String customerId, String appVersion, String deviceId, String clientOs) {
+     public static Response getWithoutClientOs(String customerId, String appVersion, String deviceId) {
 
         return given()
         .spec(SpecFactory.getForThanos().build())
         .basePath(ApiConfigFactory.getConfig().v3())
         .queryParam("customer_id", customerId)
-        .queryParam("darthvader", TokenManager.getToken(clientOs))
+        .queryParam("darthvader", TokenManager.getToken("eatsure_android"))
         .queryParam("app_version", appVersion)
         .queryParam("device_id", deviceId)
         .log()

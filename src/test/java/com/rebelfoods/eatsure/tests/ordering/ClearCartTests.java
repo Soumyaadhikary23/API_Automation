@@ -36,7 +36,7 @@ public class ClearCartTests {
      
      public void testClearCartWithoutClientOs(ClearCartTestData testData) {
          
-         Response response = ClearCartAPI.getWithoutClientOs(testData.getCustomerId(), testData.getAppVersion(), testData.getDeviceId(), testData.getClientOs());
+         Response response = ClearCartAPI.getWithoutClientOs(testData.getCustomerId(), testData.getAppVersion(), testData.getDeviceId());
 
          VerifyClearCartResponse.assertThat(response)
          .statusCodeIs(401)
