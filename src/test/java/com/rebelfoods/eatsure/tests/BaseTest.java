@@ -84,3 +84,4 @@ public class BaseTest {
         TokenManager.setAndroidToken(androidToken);
         TokenManager.setIosToken(iosToken);
     }
+}
