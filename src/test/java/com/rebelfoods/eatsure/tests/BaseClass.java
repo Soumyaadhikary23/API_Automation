@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.tests;
 
-import org.testng.annotations.BeforeTest;
+import org.testng.annotations.BeforeClass;
 
 import com.rebelfoods.eatsure.api.customer.GenerateOtpAPI;
 import com.rebelfoods.eatsure.api.customer.VerifyOtpAPI;
@@ -12,7 +12,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class BaseTest {
+public class BaseClass {
 
     public static String androidToken;
     public static String iosToken;
@@ -50,7 +50,7 @@ public class BaseTest {
         androidToken = verifyOtpResponse.jsonPath().getString("data.customer.access_token");
     }
 
-    @BeforeTest
+    @BeforeClass
      public static void getDarthVaderTokenIos() {
        
         // Step 1 - Generate OTP
