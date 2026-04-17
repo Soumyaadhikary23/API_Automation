@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.api.ordering;
 
-import com.rebelfoods.eatsure.auth.GetDarthVaderToken;
+import com.rebelfoods.eatsure.auth.TokenManager;
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 
@@ -18,7 +18,7 @@ public final class ClearCartAPI {
         .spec(SpecFactory.getForThanos().build())
         .basePath(ApiConfigFactory.getConfig().v3())
         .queryParam("customer_id", customerId)
-        .queryParam("darthvader", GetDarthVaderToken.getToken(clientOs))
+        .queryParam("darthvader", TokenManager.getToken(clientOs))
         .queryParam("app_version", appVersion)
         .queryParam("device_id", deviceId)
         .queryParam("client_os", clientOs)
