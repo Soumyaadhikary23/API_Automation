@@ -13,6 +13,7 @@ import org.aeonbits.owner.Config;
         "system:env",
         "file:${user.dir}/src/test/resources/config.properties",
         "file:${user.dir}/src/test/resources/qa-config.properties",
+        "file:${user.dir}/src/test/resources/staging-config.properties",
         "file:${user.dir}/src/test/resources/dev-config.properties"
 })
 public interface StagingConfig extends Config {

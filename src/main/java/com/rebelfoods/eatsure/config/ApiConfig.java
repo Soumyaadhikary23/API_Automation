@@ -15,9 +15,11 @@ import org.aeonbits.owner.Config;
 })
 public interface ApiConfig extends Config {
 
-
     @Key("v4")
     String v4();
+
+    @Key("v1")
+    String v1();
 
     @Key("GET_STORE_DATA")
     String getStoreData();
@@ -31,6 +33,9 @@ public interface ApiConfig extends Config {
     @Key("mami")
     String mami();
 
+    @Key("cart")
+    String cart();
+
     @Key("GET_PRODUCTS")
     String getProducts();
 
@@ -42,6 +47,9 @@ public interface ApiConfig extends Config {
 
     @Key("GET_PRODUCT_CUSTOMIZATION")
     String getProductCustomization();
+
+    @Key("GET_CANCELLATION_POLICY")
+    String getCancellationPolicy();
 
     @Key("customer")
     String customer();

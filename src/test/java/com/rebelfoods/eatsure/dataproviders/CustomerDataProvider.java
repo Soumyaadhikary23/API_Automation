@@ -15,6 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class CustomerDataProvider {
 
+    // ── Generate OTP ──
+
     private static GenerateOtpTestDataWrapper loadGenerateOtpTestData() {
         String environment = ConfigFactory.getConfig().environment();
         String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/"
