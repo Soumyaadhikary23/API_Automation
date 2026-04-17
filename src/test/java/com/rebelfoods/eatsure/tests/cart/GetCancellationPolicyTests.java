@@ -6,6 +6,7 @@ import com.rebelfoods.eatsure.api.cart.GetCancellationPolicyAPI;
 import com.rebelfoods.eatsure.asserts.cart.VerifyCancellationPolicyResponse;
 import com.rebelfoods.eatsure.dataproviders.GetCancellationPolicyDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.cart.GetCancellationPolicyTestData;
+import com.rebelfoods.eatsure.tests.BaseTest;
 
 import lombok.extern.slf4j.Slf4j;
 import io.qameta.allure.Feature;
@@ -14,7 +15,7 @@ import io.restassured.response.Response;
 @Feature("Get Cancellation Policy - API tests[/v1/cart/get_cancellation_policy.json]")
 @Slf4j
 @Test(groups = {"RegressionTest", "cartRegression"})
-public class GetCancellationPolicyTests {
+public class GetCancellationPolicyTests extends BaseTest {
 
      @Test(description = "Verify Get Cancellation Policy API returns success response with correct data across platforms", dataProvider = "mustHaveCancellationPolicyData", dataProviderClass = GetCancellationPolicyDataProvider.class, groups = {"cancellationPolicyTests"})  
 
