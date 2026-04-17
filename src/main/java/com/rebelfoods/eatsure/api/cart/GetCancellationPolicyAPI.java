@@ -15,15 +15,13 @@ public final class GetCancellationPolicyAPI {
 
     public static Response get(String storeId, String storeCode, String countryCode, String deviceId, String clientOs) {
 
-        String token = TokenManager.getToken(clientOs);
-
         return given()
         .spec(SpecFactory.getForThanos().build())
         .basePath(ApiConfigFactory.getConfig().v1())
         .queryParam("store_id", storeId)
         .queryParam("store_code", storeCode)
         .queryParam("country_code", countryCode)
-        .queryParam("darthvader", token)
+        .queryParam("darthvader", TokenManager.getToken(clientOs))
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
         .log()

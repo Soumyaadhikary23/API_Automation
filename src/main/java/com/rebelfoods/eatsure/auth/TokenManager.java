@@ -15,15 +15,24 @@ public class TokenManager {
     public static String getToken(String clientOs) {
 
         if (clientOs.equals("eatsure_android")) {
+            
             if (darthVaderTokenAndroid == null) {
-                darthVaderTokenAndroid = generateToken(clientOs);
+                synchronized (TokenManager.class) {
+                    if (darthVaderTokenAndroid == null) {
+                        darthVaderTokenAndroid = generateToken(clientOs);
+                    }
+                }
             }
             return darthVaderTokenAndroid;
         }
 
         if (clientOs.equals("eatsure_ios")) {
             if (darthVaderTokenIos == null) {
-                darthVaderTokenIos = generateToken(clientOs);
+                synchronized (TokenManager.class) {
+                    if (darthVaderTokenIos == null) {
+                        darthVaderTokenIos = generateToken(clientOs);
+                    }
+                }
             }
             return darthVaderTokenIos;
         }
