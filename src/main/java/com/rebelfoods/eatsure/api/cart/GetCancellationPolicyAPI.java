@@ -2,9 +2,9 @@ package com.rebelfoods.eatsure.api.cart;
 
 import static io.restassured.RestAssured.given;
 
+import com.rebelfoods.eatsure.auth.TokenManager;
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
-import com.rebelfoods.eatsure.auth.GetDarthVaderToken;
 
 import io.restassured.response.Response;
 
@@ -21,7 +21,7 @@ public final class GetCancellationPolicyAPI {
         .queryParam("store_id", storeId)
         .queryParam("store_code", storeCode)
         .queryParam("country_code", countryCode)
-        .queryParam("darthvader", GetDarthVaderToken.getToken(clientOs))
+        .queryParam("darthvader", TokenManager.getToken(clientOs))
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
         .log()
