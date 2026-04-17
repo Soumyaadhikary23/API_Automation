@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.tests;
 
-import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeSuite;
 
 import com.rebelfoods.eatsure.api.customer.GenerateOtpAPI;
 import com.rebelfoods.eatsure.api.customer.VerifyOtpAPI;
@@ -17,8 +17,10 @@ public class BaseTest {
     public static String androidToken;
     public static String iosToken;
 
-    @BeforeClass
+    @BeforeSuite
     public void setupTokens() {
+
+         System.out.println("BEFORE CLASS EXECUTED");
        
         //Android Token
         // Step 1 - Generate OTP
