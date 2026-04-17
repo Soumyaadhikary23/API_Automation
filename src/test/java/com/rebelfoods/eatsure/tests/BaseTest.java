@@ -12,7 +12,7 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
-public class BaseClass {
+public class BaseTest {
 
     public static String androidToken;
     public static String iosToken;
