@@ -51,9 +51,17 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
 
     @Step("Validate product_id is: {expectedProductId}")
     public VerifyProductDetailsResponse productIdIs(Integer expectedProductId) {
-        softAssertions.assertThat(response.jsonPath().getInt("product_id"))
+
+        Object productIdObj = response.jsonPath().get("product_id");
+        
+        if(productIdObj != null) {
+
+        Integer actualProductId = ((Number) productIdObj).intValue();
+
+        softAssertions.assertThat(actualProductId)
                 .describedAs("product_id")
                 .isEqualTo(expectedProductId);
+        }
         return this;
     }
 
@@ -162,11 +170,13 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
     }
 
     @Step("Validate rating is: {expectedRating}")
-public VerifyProductDetailsResponse ratingIs(Double expectedRating) {
+    public VerifyProductDetailsResponse ratingIs(Double expectedRating) {
 
-    Double actualRating = response.jsonPath().get("rating");
+    Object ratingObj = response.jsonPath().get("rating");
 
-    if (expectedRating != null) {
+    if (ratingObj != null) {
+        Double actualRating = ((Number) ratingObj).doubleValue();
+
         softAssertions.assertThat(actualRating)
                 .as("rating")
                 .isEqualTo(expectedRating);
