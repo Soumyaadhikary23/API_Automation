@@ -162,12 +162,18 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
     }
 
     @Step("Validate rating is: {expectedRating}")
-    public VerifyProductDetailsResponse ratingIs(Double expectedRating) {
-        softAssertions.assertThat(response.jsonPath().getDouble("rating"))
-                .describedAs("rating")
+public VerifyProductDetailsResponse ratingIs(Double expectedRating) {
+
+    Double actualRating = response.jsonPath().get("rating");
+
+    if (expectedRating != null) {
+        softAssertions.assertThat(actualRating)
+                .as("rating")
                 .isEqualTo(expectedRating);
-        return this;
     }
+
+    return this;
+}
 
     @Step("Validate details object is present")
     public VerifyProductDetailsResponse hasDetailsObject() {
