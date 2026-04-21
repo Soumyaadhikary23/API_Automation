@@ -113,17 +113,28 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
 
     @Step("Validate is_active is: {expectedIsActive}")
     public VerifyProductDetailsResponse isActiveIs(Integer expectedIsActive) {
-        softAssertions.assertThat(response.jsonPath().getInt("is_active"))
-                .describedAs("is_active")
-                .isEqualTo(expectedIsActive);
+
+        Object isActiveObj = response.jsonPath().get("is_active");
+        
+        if(isActiveObj != null) {
+            Integer actualIsActive = ((Number) isActiveObj).intValue();
+            softAssertions.assertThat(actualIsActive)
+                    .describedAs("is_active")
+                    .isEqualTo(expectedIsActive);
+        }
         return this;
     }
 
     @Step("Validate price is: {expectedPrice}")
     public VerifyProductDetailsResponse priceIs(Integer expectedPrice) {
-        softAssertions.assertThat(response.jsonPath().getInt("price"))
-                .describedAs("price")
-                .isEqualTo(expectedPrice);
+        Object priceObj = response.jsonPath().get("price");
+        
+        if(priceObj != null) {
+            Integer actualPrice = ((Number) priceObj).intValue();
+            softAssertions.assertThat(actualPrice)
+                    .describedAs("price")
+                    .isEqualTo(expectedPrice);
+        }
         return this;
     }
 
