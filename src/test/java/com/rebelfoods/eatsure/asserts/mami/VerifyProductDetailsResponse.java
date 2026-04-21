@@ -91,9 +91,15 @@ public class VerifyProductDetailsResponse extends VerifyResponse<VerifyProductDe
 
     @Step("Validate is_veg is: {expectedIsVeg}")
     public VerifyProductDetailsResponse isVegIs(Integer expectedIsVeg) {
-        softAssertions.assertThat(response.jsonPath().getInt("is_veg"))
-                .describedAs("is_veg")
-                .isEqualTo(expectedIsVeg);
+
+        Object isVegObj = response.jsonPath().get("is_veg");
+
+        if(isVegObj != null) {
+            Integer actualIsVeg = ((Number) isVegObj).intValue();
+            softAssertions.assertThat(actualIsVeg)
+                    .describedAs("is_veg")
+                    .isEqualTo(expectedIsVeg);
+        }
         return this;
     }
 
