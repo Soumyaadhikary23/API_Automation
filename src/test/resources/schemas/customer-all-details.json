@@ -1,0 +1,165 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "phone_number", "name", "status"],
+  "properties": {
+    "id": { "type": "integer" },
+    "customer_id": { "type": "integer" },
+    "phone_number": { "type": "string" },
+    "customer_code": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "company_name": { "type": ["string", "null"] },
+    "mailing_address": { "type": ["string", "null"] },
+    "postal_code": { "type": ["string", "null"] },
+
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "activation_date": { "type": ["string", "null"], "format": "date-time" },
+
+    "device_code": { "type": "string" },
+    "status": { "type": "string" },
+
+    "date_of_birth": {
+      "type": ["string", "null"],
+      "description": "Can be ISO date or 'Invalid date'"
+    },
+
+    "gender": { "type": ["string", "null"] },
+    "photo": { "type": ["string", "null"], "format": "uri" },
+    "profession": { "type": ["string", "null"] },
+    "auth_id": { "type": ["string", "null"] },
+
+    "is_migrated": { "type": "integer" },
+    "is_elite": { "type": "integer" },
+    "elite_date": { "type": ["string", "null"] },
+    "non_elite_date": { "type": ["string", "null"] },
+
+    "is_email_verified": { "type": "integer" },
+    "is_profile_completed": { "type": "integer" },
+    "is_verified": { "type": "integer" },
+
+    "suspension_comment": { "type": ["string", "null"] },
+    "customer_comments": { "type": ["string", "null"] },
+
+    "rfm_segment_code": { "type": ["string", "null"] },
+
+    "active_dialing_code": { "type": "string" },
+    "original_country_code": { "type": "string" },
+
+    "encrypted_phone_number": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "data": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+
+    "encrypted_name": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "data": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+
+    "encrypted_mailing_address": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string" },
+        "data": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+
+    "location": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "city_name"],
+        "properties": {
+          "id": { "type": "integer" },
+          "type": { "type": "string" },
+          "society_name": { "type": "string" },
+          "street": { "type": "string" },
+          "flat_number": { "type": "string" },
+          "source": { "type": "string" },
+          "landmark": { "type": ["string", "null"] },
+          "delivery_instruction": { "type": ["string", "null"] },
+          "nick_name": { "type": "string" },
+
+          "latitude": { "type": "string" },
+          "longitude": { "type": "string" },
+
+          "delivery_locality_id": { "type": "integer" },
+          "store_id": { "type": "integer" },
+
+          "locality_name": { "type": "string" },
+          "city_id": { "type": "integer" },
+          "city_name": { "type": "string" },
+
+          "country_code": { "type": "string" },
+          "phone_number": { "type": "string" },
+          "state_name": { "type": "string" },
+          "dialing_code": { "type": "string" },
+
+          "flag_icon_url": { "type": "string", "format": "uri" },
+
+          "valid_mobile_number_lengths": {
+            "type": "array",
+            "items": { "type": "integer" }
+          }
+        }
+      }
+    },
+
+    "order_count": { "type": "integer" },
+    "total_order_amount_new": { "type": "integer" },
+
+    "referral_code": { "type": ["string", "null"] },
+
+    "profile_completion_credit": { "type": "integer" },
+
+    "last_order_date": { "type": ["string", "null"] },
+    "last_payment_mode": { "type": ["string", "null"] },
+
+    "show_plp_bogo_animation": { "type": "boolean" },
+
+    "access_token": { "type": "string" },
+
+    "dataValues": {
+      "type": "object",
+      "properties": {
+        "client_os": { "type": "string" },
+        "device_code": { "type": "string" },
+        "rfm_segment_code": { "type": ["string", "null"] }
+      }
+    },
+
+    "customer_cohorts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "customer_id": { "type": "integer" },
+          "cohort": { "type": "string" },
+          "cohort_type": { "type": "string" }
+        }
+      }
+    },
+
+    "wallet": {
+      "type": "object",
+      "properties": {
+        "balance": { "type": "integer" }
+      }
+    }
+  }
+}

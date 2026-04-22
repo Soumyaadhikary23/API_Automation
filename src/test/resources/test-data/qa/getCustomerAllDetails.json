@@ -1,0 +1,17 @@
+{
+  "testData": [
+    {
+      "testName": "Get Customer All Details - Valid Request - Android",
+      "testType": "mustHave",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "SUCCESS"
+      
+   
+      
+    }
+  ]
+}
