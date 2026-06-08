@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.pojo.testdata.mami;
+package com.rebelfoods.eatsure.pojo.testdata.customer;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -8,6 +8,9 @@ import lombok.Data;
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GetCustomerAllDetails {
+
+
+
 
 @JsonProperty("testName")
     private String testName;
@@ -25,3 +28,6 @@ public class GetCustomerAllDetails {
     private String clientOs;
 
 }
+
+
+

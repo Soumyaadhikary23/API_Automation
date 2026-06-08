@@ -10,7 +10,8 @@ import io.restassured.response.Response;
 
 import com.rebelfoods.eatsure.api.storeFront.GetCustomerAllDetailsApi;
 import com.rebelfoods.eatsure.dataproviders.GetCustomerAllDetailsDataProvider;
-import com.rebelfoods.eatsure.pojo.testdata.mami.GetCustomerAllDetails;
+import com.rebelfoods.eatsure.pojo.testdata.cart.GetCancellationPolicyTestData;
+
 
 
 @Slf4j
@@ -20,7 +21,7 @@ public class GetCustomerAllDetailsTests {
     @Test(groups = { "RegressionTest", "storefrontRegression", "getCustomerAllDetailsRegression" }, 
     dataProvider = "mustHaveGetCustomerAllDetailsData", dataProviderClass = GetCustomerAllDetailsDataProvider.class)
     @Severity(SeverityLevel.CRITICAL)
-    public void testGetCustomerAllDetails(GetCustomerAllDetails testData) {
+    public void testGetCustomerAllDetails(GetCancellationPolicyTestData testData) {
        log.info("=== Must-Have: {} ===", testData.getTestName()); 
 
        Response response = GetCustomerAllDetailsApi.getCustomerAllDetails(
