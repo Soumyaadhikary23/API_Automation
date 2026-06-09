@@ -1,5 +1,6 @@
 package com.rebelfoods.eatsure.tests.storefront;
 
+import com.rebelfoods.eatsure.pojo.testdata.customer.GetCustomerAllDetails;
 import lombok.extern.slf4j.Slf4j;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
@@ -21,7 +22,7 @@ public class GetCustomerAllDetailsTests {
     @Test(groups = { "RegressionTest", "storefrontRegression", "getCustomerAllDetailsRegression" }, 
     dataProvider = "mustHaveGetCustomerAllDetailsData", dataProviderClass = GetCustomerAllDetailsDataProvider.class)
     @Severity(SeverityLevel.CRITICAL)
-    public void testGetCustomerAllDetails(GetCancellationPolicyTestData testData) {
+    public void testGetCustomerAllDetails(GetCustomerAllDetails testData) {
        log.info("=== Must-Have: {} ===", testData.getTestName()); 
 
        Response response = GetCustomerAllDetailsApi.getCustomerAllDetails(
