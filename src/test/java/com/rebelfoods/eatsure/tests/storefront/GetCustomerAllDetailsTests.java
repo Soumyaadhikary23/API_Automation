@@ -1,6 +1,7 @@
 package com.rebelfoods.eatsure.tests.storefront;
 
 import com.rebelfoods.eatsure.asserts.customer.VerifyGetCustomerAllDetails;
+import com.rebelfoods.eatsure.dataproviders.GetCancellationPolicyDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.customer.GetCustomerAllDetails;
 import lombok.extern.slf4j.Slf4j;
 import io.qameta.allure.Feature;
@@ -14,16 +15,18 @@ import com.rebelfoods.eatsure.api.storeFront.GetCustomerAllDetailsApi;
 import com.rebelfoods.eatsure.dataproviders.GetCustomerAllDetailsDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.cart.GetCancellationPolicyTestData;
 
-
+@Feature("StoreFront - Get Customer All Details - API tests[/v3/customer/get_customer_all_details.json]")
+@Test(groups = {"RegressionTest", "cartRegression"})
+@Severity(SeverityLevel.CRITICAL)
 
 @Slf4j
 public class GetCustomerAllDetailsTests {
 
-    @Feature("StoreFront - Get Customer All Details - API tests[/v3/customer/get_customer_all_details.json]")
-    @Test(groups = {"RegressionTest", "storefrontRegression", "getCustomerAllDetailsRegression"},
-            dataProvider = "mustHaveGetCustomerAllDetailsData",
-            dataProviderClass = GetCustomerAllDetailsDataProvider.class)
-    @Severity(SeverityLevel.CRITICAL)
+    @Test(description = "Verify Get all customer details api prositive",
+            dataProvider = "mustHaveGetCustomerAllDetails",
+            dataProviderClass = GetCustomerAllDetails.class,
+            groups = {"GetCustomerAllDetails"})
+
     public void testGetCustomerAllDetails(GetCustomerAllDetails testData) {
 
         log.info("=== Must-Have: {} ===", testData.getTestName());
