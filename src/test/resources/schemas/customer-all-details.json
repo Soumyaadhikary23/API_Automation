@@ -25,7 +25,8 @@
     },
 
     "gender": { "type": ["string", "null"] },
-    "photo": { "type": ["string", "null"], "format": "uri" },
+    "photo": { "type": ["string", "null"],
+      "format": "uri" },
     "profession": { "type": ["string", "null"] },
     "auth_id": { "type": ["string", "null"] },
 
@@ -132,7 +133,7 @@
 
     "show_plp_bogo_animation": { "type": "boolean" },
 
-    "access_token": { "type": "string" },
+    "access_token": { "type": ["string", "null"]},
 
     "dataValues": {
       "type": "object",
