@@ -35,4 +35,28 @@ public final class GetCustomerAllDetailsApi {
                 .response();
     }
 
+    public static Response getCustomerAllDetailsWithCustomToken(
+            String appVersion,
+            String deviceId,
+            String clientOs,
+            String token) {
+
+        return given(SpecFactory.getForThanos().build())
+                .basePath(ApiConfigFactory.getConfig().v3()
+                        + ApiConfigFactory.getConfig().customer())
+                .queryParam("app_version", appVersion)
+                .queryParam("device_id", deviceId)
+                .queryParam("client_os", clientOs)
+                .queryParam("brand_id", "134")
+                .queryParam("platform", clientOs)
+                .queryParam("darthvader", token)
+                .log().all()
+                .when()
+                .get(ApiConfigFactory.getConfig().getCustomerAllDetails())
+                .then()
+                .log().all()
+                .extract()
+                .response();
+    }
+
 }

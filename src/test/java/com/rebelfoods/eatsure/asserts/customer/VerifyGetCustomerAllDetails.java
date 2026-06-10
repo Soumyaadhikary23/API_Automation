@@ -150,5 +150,18 @@ public class VerifyGetCustomerAllDetails extends VerifyResponse<VerifyGetCustome
         return selfType;
     }
 
+    @Step("Validate Error Message")
+    public VerifyGetCustomerAllDetails validateErrorMessage(String expectedMessage) {
+
+        String actualMessage =
+                response.jsonPath().getString("message");
+
+        softAssertions.assertThat(actualMessage)
+                .describedAs("Error Message")
+                .isEqualTo(expectedMessage);
+
+        return selfType;
+    }
+
 
 }
