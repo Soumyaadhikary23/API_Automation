@@ -27,6 +27,9 @@ public class GetCustomerAllDetails {
      @JsonProperty("clientOs")
     private String clientOs;
 
+    @JsonProperty("expectedStatusCode")
+    private Integer expectedStatusCode2;
+
 }
 
 

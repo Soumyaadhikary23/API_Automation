@@ -1,4 +1,4 @@
-# Eatsure API Test Automation - Agentic IDE Guide
+git # Eatsure API Test Automation - Agentic IDE Guide
 
 ## Purpose
 This guide enables AI-powered IDEs (like Windsurf, Cursor, GitHub Copilot) to automatically generate complete API test implementations from cURL commands for the Eatsure Platform. Follow this guide sequentially to ensure framework consistency.

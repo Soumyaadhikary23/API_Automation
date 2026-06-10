@@ -8,10 +8,9 @@
       "clientOs": "eatsure_android",
       "expectedStatusCode": 200,
       "expectedCode": 0,
-      "expectedMessage": "SUCCESS"
-      
-   
-      
+      "expectedMessage": "SUCCESS",
+      "phone_number": "7220022001",
+      "name": "AUTOMATION"
     }
   ]
 }

@@ -20,7 +20,7 @@ public final class GetCustomerAllDetailsApi {
                 .queryParam("app_version", appVersion)
                 .queryParam("device_id", deviceId)
                 .queryParam("client_os", clientOs)
-                .queryParam("brand_id", "l34")
+                .queryParam("brand_id", "134")
                 .queryParam("platform", clientOs)
                 .queryParam("darthvader", TokenManager.getToken(clientOs))
                 .log()
