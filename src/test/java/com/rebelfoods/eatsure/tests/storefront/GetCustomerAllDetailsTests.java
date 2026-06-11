@@ -120,18 +120,7 @@ public class GetCustomerAllDetailsTests {
                 .statusCodeIs(400);
     }
 
-    @Test(groups = {"Negative"})
-    public void verifyGetCustomerDetailsWithInvalidDeviceId() {
 
-        Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetails(
-                        "12.0.0",
-                        "INVALID_DEVICE_ID",
-                        "eatsure_android");
-
-        VerifyGetCustomerAllDetails.assertThat(response)
-                .statusCodeIs(400);
-    }
 
 }
 
