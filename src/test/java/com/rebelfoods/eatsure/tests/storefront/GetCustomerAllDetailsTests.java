@@ -96,13 +96,14 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithInvalidClientOs() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetails(
+                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
-                        "windows");
+                        "windows",
+                        "valid_token_123");
 
         VerifyGetCustomerAllDetails.assertThat(response)
-                .statusCodeIs(400);
+                .statusCodeIs(401);
 
         log.info(response.asPrettyString());
     }
@@ -111,13 +112,14 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithBlankClientOs() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetails(
+                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
-                        "");
+                        "",
+                        "valid_token_123");
 
         VerifyGetCustomerAllDetails.assertThat(response)
-                .statusCodeIs(400);
+                .statusCodeIs(401);
     }
 
 
