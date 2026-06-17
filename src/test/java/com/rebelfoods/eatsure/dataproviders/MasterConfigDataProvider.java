@@ -29,22 +29,22 @@ public class MasterConfigDataProvider {
         }
 
     }
-    @DataProvider(name = "mustHaveMasterConfigData")
+    @DataProvider(name = "mustHaveGetMasterConfigData")
     public static Object[][] getMustHaveData() {
         return filterByTestType("mustHave");
     }
 
-    @DataProvider(name = "goodToHaveMasterConfigData")
+    @DataProvider(name = "goodToHaveGetMasterConfigData")
     public static Object[][] getGoodToHaveData() {
         return filterByTestType("goodToHave");
     }
 
-    @DataProvider(name = "negativeMasterConfigData")
+    @DataProvider(name = "negativeGetMasterConfigData")
     public static Object[][] getNegativeData() {
         return filterByTestType("negative");
     }
 
-    @DataProvider(name = "schemaMasterConfigData")
+    @DataProvider(name = "schemaGetMasterConfigData")
     public static Object[][] getSchemaData() {
         return filterByTestType("schema");
     }
