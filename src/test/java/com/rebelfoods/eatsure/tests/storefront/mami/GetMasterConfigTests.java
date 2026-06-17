@@ -58,7 +58,8 @@ public class GetMasterConfigTests {
                 "invalid_store_id",
                 "eab8102088f011e894012940773d1c99");
                 VerifyMasterConfigResponse.assertThat(respons)
-                        .statusCodeIs(200);
+                        .statusCodeIs(400)
+                        .validateErrorMessage("Please send valid store_id and/or client_os");
 
     }
 
