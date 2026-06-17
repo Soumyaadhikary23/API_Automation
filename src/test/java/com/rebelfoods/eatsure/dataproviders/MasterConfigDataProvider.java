@@ -17,7 +17,7 @@ public class MasterConfigDataProvider {
     private static GetMasterConfigTestWrapper.GetMasterConfigTestDataWrapper loadMasterConfigTestdata() {
         String environment = ConfigFactory.getConfig().environment();
         String filePath=System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment
-                + "/get_master_config.json";
+                + "/getMasterConfig.json";
 
         ObjectMapper mapper = new ObjectMapper();
         try {
