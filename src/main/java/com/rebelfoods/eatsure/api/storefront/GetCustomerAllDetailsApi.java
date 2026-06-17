@@ -1,8 +1,7 @@
-package com.rebelfoods.eatsure.api.storeFront;
+package com.rebelfoods.eatsure.api.storefront;
 
 import static io.restassured.RestAssured.given;
 
-import com.rebelfoods.eatsure.auth.GetDarthVaderToken;
 import com.rebelfoods.eatsure.auth.TokenManager;
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
@@ -50,7 +49,8 @@ public final class GetCustomerAllDetailsApi {
                 .queryParam("brand_id", "134")
                 .queryParam("platform", clientOs)
                 .queryParam("darthvader", token)
-                .log().all()
+                .log()
+                .ifValidationFails()
                 .when()
                 .get(ApiConfigFactory.getConfig().getCustomerAllDetails())
                 .then()

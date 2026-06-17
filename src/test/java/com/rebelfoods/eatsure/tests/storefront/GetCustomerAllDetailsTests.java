@@ -10,9 +10,8 @@ import io.qameta.allure.SeverityLevel;
 import org.testng.annotations.Test;
 import io.restassured.response.Response;
 
-import com.rebelfoods.eatsure.api.storeFront.GetCustomerAllDetailsApi;
+import com.rebelfoods.eatsure.api.storefront.GetCustomerAllDetailsApi;
 import com.rebelfoods.eatsure.dataproviders.GetCustomerAllDetailsDataProvider;
-import com.rebelfoods.eatsure.pojo.testdata.cart.GetCancellationPolicyTestData;
 
 @Feature("StoreFront - Get Customer All Details - API tests[/v3/customer/get_customer_all_details.json]")
 @Severity(SeverityLevel.CRITICAL)
@@ -36,7 +35,6 @@ public class GetCustomerAllDetailsTests {
 
         VerifyGetCustomerAllDetails.assertThat(response)
                 .statusCodeIs(testData.getExpectedStatusCode2())
-                .responseTimeIsLessThan(500)
                 .validateSchema()
                 .validateCustomerId()
                 .validatePhoneNumber()

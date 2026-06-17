@@ -220,7 +220,7 @@
                     <properties>
                         <property>
                             <name>listener</name>
-                            <value>com.rebelfoods.eatsure.listeners.TestMethodListener,com.rebelfoods.eatsure.listeners.AuthBootstrapListener</value>
+                            <value>com.rebelfoods.eatsure.listeners.TestMethodListener</value>
                         </property>
                     </properties>
                     <systemProperties>

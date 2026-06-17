@@ -43,7 +43,8 @@ public final class GetMasterConfigAPI {
                 .when()
                 .get(ApiConfigFactory.getConfig().getMasterConfig())
                 .then()
-                .log().all()
+                .log()
+                .ifValidationFails()
                 .extract()
                 .response();
     }

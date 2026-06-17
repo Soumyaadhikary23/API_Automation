@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.asserts.storeFront;
+package com.rebelfoods.eatsure.asserts.storefront;
 
 import java.util.List;
 import java.util.Map;

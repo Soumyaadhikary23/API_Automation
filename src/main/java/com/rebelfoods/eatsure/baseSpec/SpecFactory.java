@@ -1,6 +1,5 @@
 package com.rebelfoods.eatsure.baseSpec;
 
-import com.rebelfoods.eatsure.auth.AccessTokenContext;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
 import com.rebelfoods.eatsure.config.factory.StagingConfigFactory;
 
@@ -40,15 +39,6 @@ public class SpecFactory {
                 .setBaseUri(StagingConfigFactory.getConfig().thanosBaseUrl());
     }
 
-    public static RequestSpecBuilder getForThanosWithAuth() {
-        String token = AccessTokenContext.getAccessToken();
-        if (token == null || token.isBlank()) {
-            throw new IllegalStateException("Access token not initialized. Verify OTP bootstrap should run before authenticated APIs.");
-        }
 
-        return getForThanos()
-                .addHeader("darthvader", token)
-                .addQueryParam("darthvader", token);
-    }
 
 }

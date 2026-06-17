@@ -1,4 +1,4 @@
-package com.rebelfoods.eatsure.api.storeFront;
+package com.rebelfoods.eatsure.api.storefront;
 
 import static io.restassured.RestAssured.given;
 

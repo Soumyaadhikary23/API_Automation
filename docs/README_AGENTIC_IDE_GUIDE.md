@@ -367,8 +367,9 @@ public Response {methodName}({params}) {
 ```
 
 **Complete Example**:
+
 ```java
-package com.rebelfoods.eatsure.api.storeFront;
+package com.rebelfoods.eatsure.api.storefront;
 
 import static io.restassured.RestAssured.given;
 
@@ -496,8 +497,9 @@ public class Verify{Action}Response extends VerifyResponse<Verify{Action}Respons
 6. `{fieldName}IsNotNull()` - For existence checks
 
 **Example**:
+
 ```java
-package com.rebelfoods.eatsure.asserts.storeFront;
+package com.rebelfoods.eatsure.asserts.storefront;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
 import io.qameta.allure.Step;
@@ -763,13 +765,14 @@ public void test{Action}WithDataProvider({Module}Data data) {
 ```
 
 **Complete Example**:
+
 ```java
 package com.rebelfoods.eatsure.tests.storeFront;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import com.rebelfoods.eatsure.api.storeFront.GetStoreDataAPI;
-import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
+import com.rebelfoods.eatsure.api.storefront.GetStoreDataAPI;
+import com.rebelfoods.eatsure.asserts.storefront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.builders.StoreRequestBuilder;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
@@ -787,58 +790,58 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class GetStoreDataTests {
 
-    @Test(groups = {"storeFrontRegression", "Smoke"}, 
-          description = "Verify get store data with valid coordinates")
+    @Test(groups = {"storeFrontRegression", "Smoke"},
+            description = "Verify get store data with valid coordinates")
     @Severity(SeverityLevel.CRITICAL)
     public void testGetStoreDataWithValidCoordinates() {
         log.info("=== Test: Get Store Data with Valid Coordinates ===");
-        
+
         String latitude = "12.9716";
         String longitude = "77.5946";
         Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, latitude, longitude);
-        
+
         VerifyGetStoreDataResponse.assertThat(response)
                 .statusCodeIs(200)
                 .storesArrayIsNotNull()
                 .messageIs("ok")
                 .assertAll();
-        
+
         log.info("Store data retrieved successfully");
     }
 
-    @Test(groups = {"storeFrontRegression", "NegativeTests"}, 
-          description = "Verify get store data fails with invalid coordinates")
+    @Test(groups = {"storeFrontRegression", "NegativeTests"},
+            description = "Verify get store data fails with invalid coordinates")
     @Severity(SeverityLevel.NORMAL)
     public void testGetStoreDataWithInvalidCoordinates() {
         log.info("=== Test: Get Store Data with Invalid Coordinates (Negative) ===");
-        
+
         String latitude = "invalid";
         String longitude = "invalid";
         Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, latitude, longitude);
-        
+
         VerifyGetStoreDataResponse.assertThat(response)
                 .statusCodeIs(400)
                 .errorMessageContains("Invalid coordinates")
                 .assertAll();
-        
+
         log.info("Store data retrieval failed as expected");
     }
 
-    @Test(groups = {"storeFrontRegression", "NegativeTests"}, 
-          description = "Verify get store data fails with missing coordinates")
+    @Test(groups = {"storeFrontRegression", "NegativeTests"},
+            description = "Verify get store data fails with missing coordinates")
     @Severity(SeverityLevel.NORMAL)
     public void testGetStoreDataWithMissingCoordinates() {
         log.info("=== Test: Get Store Data with Missing Coordinates (Negative) ===");
-        
+
         String latitude = "";
         String longitude = "";
         Response response = GetStoreDataAPI.get(CLIENT_OS.eatsure_android, latitude, longitude);
-        
+
         VerifyGetStoreDataResponse.assertThat(response)
                 .statusCodeIs(400)
                 .errorMessageContains("required")
                 .assertAll();
-        
+
         log.info("Validation failed as expected");
     }
 
@@ -852,23 +855,23 @@ public class GetStoreDataTests {
                 .toArray(Object[][]::new);
     }
 
-    @Test(dataProvider = "storeDataProvider", 
-          groups = {"storeFrontRegression", "DataDriven"},
-          description = "Verify get store data with multiple scenarios")
+    @Test(dataProvider = "storeDataProvider",
+            groups = {"storeFrontRegression", "DataDriven"},
+            description = "Verify get store data with multiple scenarios")
     @Severity(SeverityLevel.CRITICAL)
     public void testGetStoreDataWithDataProvider(StoreData data) {
         log.info("=== Test: {} ===", data.getScenario());
-        
+
         Response response = GetStoreDataAPI.get(
                 CLIENT_OS.valueOf(data.getClientOS()),
                 data.getLatitude(),
                 data.getLongitude()
         );
-        
+
         VerifyGetStoreDataResponse.assertThat(response)
                 .statusCodeIs(data.getExpectedStatus())
                 .assertAll();
-        
+
         log.info("Scenario '{}' completed", data.getScenario());
     }
 }

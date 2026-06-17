@@ -2,8 +2,8 @@ package com.rebelfoods.eatsure.tests.storefront;
 
 import org.testng.annotations.Test;
 
-import com.rebelfoods.eatsure.api.storeFront.GetStoreDataAPI;
-import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
+import com.rebelfoods.eatsure.api.storefront.GetStoreDataAPI;
+import com.rebelfoods.eatsure.asserts.storefront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.dataproviders.StoreDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.storefront.StoreTestData;
 
