@@ -100,6 +100,45 @@ public class GetMasterConfigTests {
 
     }
 
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigMissingClientOs() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigWithMissingParam(
+                "eatsure_android",
+                "134",
+                "eab8102088f011e894012940773d1c99",
+                "client_os");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(400)
+                        .validateErrorMessage("Please send valid store_id and/or client_os");
+
+    }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigMissingStoreId() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigWithMissingParam(
+                "eatsure_android",
+                "134",
+                "eab8102088f011e894012940773d1c99",
+                "store_id");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(400)
+                        .validateErrorMessage("Please send valid store_id and/or client_os");
+
+    }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigMissingAnakin() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigWithMissingParam(
+                "eatsure_android",
+                "134",
+                "eab8102088f011e894012940773d1c99",
+                "anakin");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(401)
+                        .validateErrorMessage("Invalid/Missing token");
+
+    }
+
 
 
 
