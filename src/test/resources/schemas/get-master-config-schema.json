@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Schema",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "missions": {
+      "type": "array"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "be_sure_url": { "type": "string" },
+        "sure_points_url": { "type": "string" },
+        "sure_points_loyalty_url": { "type": "string" },
+        "click_to_be_sure_url": { "type": "string" },
+        "faq_url": { "type": "string" },
+        "party_url": { "type": "string" },
+        "terms_url": { "type": "string" },
+        "about_us_url": { "type": "string" },
+        "loyalty_web_url": { "type": "string" },
+        "customer_wallet_transactions_url": { "type": "string" },
+        "privacy_url": { "type": "string" },
+        "elite_display_test": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "message": { "type": "string" },
+              "icon": { "type": "string" }
+            },
+            "required": ["message", "icon"]
+          }
+        }
+      }
+    },
+    "show_past_order_config": {
+      "type": "object",
+      "properties": {
+        "show_orders": { "type": "boolean" },
+        "max_orders_per_screen": { "type": "integer" }
+      },
+      "required": [
+        "show_orders",
+        "max_orders_per_screen"
+      ]
+    },
+    "uv_sure": {
+      "type": "object",
+      "properties": {
+        "is_applicable": {
+          "type": "integer"
+        }
+      }
+    },
+    "sure_points": {
+      "type": "object",
+      "properties": {
+        "minimum_sure_points_value": { "type": "integer" },
+        "is_applicable": { "type": "boolean" },
+        "signup_sure_points": { "type": "integer" }
+      }
+    },
+    "coupons": {
+      "type": "object",
+      "properties": {
+        "is_applicable_on_irctc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "share_app": {
+      "type": "object",
+      "properties": {
+        "share_app_visible": { "type": "integer" },
+        "share_app_desc": { "type": "string" },
+        "link": { "type": "string" },
+        "show_new_icon": { "type": "boolean" }
+      }
+    },
+    "geo_config_data": {
+      "type": "object",
+      "properties": {
+        "mmi_api_keys": {
+          "type": "object",
+          "properties": {
+            "map_sdk_key": { "type": "string" },
+            "rest_api_key": { "type": "string" },
+            "atlas_client_id": { "type": "string" },
+            "client_secret": { "type": "string" },
+            "grant_type": { "type": "string" }
+          }
+        },
+        "google_api_keys": {
+          "type": "object",
+          "properties": {
+            "google_ios_map_api_key": {
+              "type": "string"
+            }
+          }
+        },
+        "use_mmi_key": {
+          "type": "integer"
+        },
+        "map_interface": {
+          "type": "string"
+        }
+      }
+    },
+    "ab_test_details": {
+      "type": "array"
+    },
+    "privacy_url": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "profile_deeplinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_name": {
+            "type": "string"
+          },
+          "deeplink": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pdt_refresh_threshold": {
+      "type": "integer"
+    },
+    "cc_phone_number": {
+      "type": "string"
+    },
+    "is_user_experier": {
+      "type": "integer"
+    },
+    "refresh_menu_after": {
+      "type": "integer"
+    },
+    "account_deletion_config": {
+      "type": "object",
+      "properties": {
+        "account_deletion_days": {
+          "type": "integer"
+        }
+      }
+    },
+    "is_collection_name_visible": {
+      "type": "integer"
+    },
+    "pnr_web_url": {
+      "type": "string"
+    },
+    "deliver_now_ui_text": {
+      "type": "string"
+    },
+    "group_ordering_deliver_now_ui_text": {
+      "type": "string"
+    },
+    "multiKitchenContent": {
+      "type": "object",
+      "properties": {
+        "delivery_info": {
+          "type": "object",
+          "properties": {
+            "nudge_image_url": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "sub_title": {
+              "type": "string"
+            },
+            "ui_meta_data": {
+              "type": "object",
+              "properties": {
+                "image_url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quickCommerceContent": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "update_app_theme": {
+      "type": "boolean"
+    },
+    "my_profile_page_sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "section_name": {
+            "type": "string"
+          },
+          "deeplink": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "auth_req": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "twid_bill_amount": {
+      "type": "integer"
+    },
+    "is_truecaller_enabled": {
+      "type": "boolean"
+    },
+    "sdk_init_configs": {
+      "type": "object",
+      "properties": {
+        "paytm_sdk_init": {
+          "type": "boolean"
+        },
+        "juspay_sdk_init": {
+          "type": "boolean"
+        },
+        "amazonpay_sdk_init": {
+          "type": "boolean"
+        },
+        "true_caller_init": {
+          "type": "boolean"
+        },
+        "plotline_init": {
+          "type": "boolean"
+        },
+        "dev_rev_init": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

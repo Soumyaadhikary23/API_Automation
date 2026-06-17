@@ -63,4 +63,7 @@ public interface ApiConfig extends Config {
     @Key("GET_CUSTOMER_ALL_DETAILS")
     String getCustomerAllDetails();
 
+    @Key("Get_master_config")
+    String getMasterConfig();
+
 }

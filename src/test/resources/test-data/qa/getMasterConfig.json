@@ -1,0 +1,14 @@
+{
+  "testData": [
+    {
+      "testName": "Get master config details - Valid Request - Android",
+      "testType": "mustHave",
+      "anakin" : "eab8102088f011e894012940773d1c99",
+      "clientOs": "eatsure_android",
+      "storeId": "10629",
+      "expectedStatusCode": 200,
+      "expectedMessage": "SUCCESS"
+
+    }
+  ]
+}
