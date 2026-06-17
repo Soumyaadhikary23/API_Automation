@@ -31,4 +31,21 @@ public final class GetMasterConfigAPI {
 
     }
 
+    public static Response getMasterConfigDifferentData(
+            String ClientOS,
+            String StoreId,
+            String anakin ) {
+
+        return given(SpecFactory.getForThanos().build())
+                .basePath(ApiConfigFactory.getConfig().v3()
+                        + ApiConfigFactory.getConfig().getMasterConfig())
+                .log().all()
+                .when()
+                .get(ApiConfigFactory.getConfig().getMasterConfig())
+                .then()
+                .log().all()
+                .extract()
+                .response();
+    }
+
 }

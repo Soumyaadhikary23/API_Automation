@@ -32,11 +32,75 @@ public class GetMasterConfigTests {
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(500)
                 .validateSchema()
-                .validateStatus();
+                .validateStatus()
+        ;
         log.info("GetCustomerAllDetails status code: {}", respons.getStatusCode());
 
 
     }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigBlankStoreId() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigs(
+                "eatsure_android",
+                "",
+                "eab8102088f011e894012940773d1c99");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(400)
+                        .validateErrorMessage("Please send valid store_id and/or client_os");
+
+    }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigWrongStoreId() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigs(
+                "eatsure_android",
+                "invalid_store_id",
+                "eab8102088f011e894012940773d1c99");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(200);
+
+    }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigBlankClientOs() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigs(
+                "",
+                "134",
+                "eab8102088f011e894012940773d1c99");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(400)
+                        .validateErrorMessage("Please send valid store_id and/or client_os");
+
+    }
+
+
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigBlankAnakin() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigs(
+                "eatsure_android",
+                "134",
+                "");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(401)
+                        .validateErrorMessage("Invalid/Missing token");
+
+    }
+
+    @Test(groups = {"Negative"})
+    public void verifyMasterConfigWrongAnakin() throws  Exception {
+        Response respons=GetMasterConfigAPI.getMasterConfigs(
+                "eatsure_android",
+                "134",
+                "invalid_token");
+                VerifyMasterConfigResponse.assertThat(respons)
+                        .statusCodeIs(401)
+                        .validateErrorMessage("Invalid/Missing token");
+
+    }
+
+
 
 
 }

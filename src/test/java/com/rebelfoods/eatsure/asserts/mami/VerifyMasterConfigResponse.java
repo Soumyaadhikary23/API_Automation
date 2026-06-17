@@ -47,4 +47,19 @@ public class VerifyMasterConfigResponse extends VerifyResponse<VerifyMasterConfi
 
         return selfType;
     }
+
+    @Step("Validate error message")
+    public VerifyMasterConfigResponse validateErrorMessage(String expectedMessage) {
+
+        String actualMessage = response.jsonPath().getString("Message");
+        if (actualMessage == null) {
+            actualMessage = response.jsonPath().getString("message");
+        }
+
+        softAssertions.assertThat(actualMessage)
+                .describedAs("Error Message")
+                .isEqualTo(expectedMessage);
+
+        return selfType;
+    }
 }
