@@ -12,7 +12,7 @@ public final class GetMasterConfigAPI {
     public GetMasterConfigAPI(){
 
     }
-    public static Response getMasterConfigs(String clientOs,String storeId,String anakin) {
+    public static Response get(String clientOs,String storeId,String anakin) {
         return given(SpecFactory.getForThanos().build())
                 .basePath(ApiConfigFactory.getConfig().v3()+ApiConfigFactory.getConfig().mami())
                 .queryParam("client_os", clientOs)
@@ -37,14 +37,17 @@ public final class GetMasterConfigAPI {
             String anakin ) {
 
         return given(SpecFactory.getForThanos().build())
-                .basePath(ApiConfigFactory.getConfig().v3()
-                        + ApiConfigFactory.getConfig().getMasterConfig())
+                .basePath(ApiConfigFactory.getConfig().v3()+ApiConfigFactory.getConfig().mami())
+                .queryParam("client_os", ClientOS)
+                .queryParam("store_id", StoreId)
+                .queryParam("anakin", anakin)
                 .log().all()
                 .when()
                 .get(ApiConfigFactory.getConfig().getMasterConfig())
                 .then()
                 .log()
-                .ifValidationFails()
+                .ifError()
+                .spec(SpecFactory.getResponseSpec().build())
                 .extract()
                 .response();
     }

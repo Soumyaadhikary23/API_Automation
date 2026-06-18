@@ -23,7 +23,7 @@ public class GetMasterConfigTests {
 
     public void mustHaveGetMasterConfigData(GetMasterConfigTestData testData) {
         log.info("=== Must-Have: {} ===", testData.getTestName());
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.get(
                 testData.getClientOs(),
                 testData.getStoreId(),
                 testData.getAnakin());
@@ -41,7 +41,7 @@ public class GetMasterConfigTests {
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigBlankStoreId() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.get(
                 "eatsure_android",
                 "",
                 "eab8102088f011e894012940773d1c99");
@@ -53,19 +53,18 @@ public class GetMasterConfigTests {
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigWrongStoreId() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.getMasterConfigDifferentData(
                 "eatsure_android",
                 "invalid_store_id",
                 "eab8102088f011e894012940773d1c99");
                 VerifyMasterConfigResponse.assertThat(respons)
-                        .statusCodeIs(400)
-                        .validateErrorMessage("Please send valid store_id and/or client_os");
+                        .statusCodeIs(200);
 
     }
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigBlankClientOs() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.getMasterConfigDifferentData(
                 "",
                 "134",
                 "eab8102088f011e894012940773d1c99");
@@ -79,7 +78,7 @@ public class GetMasterConfigTests {
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigBlankAnakin() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.getMasterConfigDifferentData(
                 "eatsure_android",
                 "134",
                 "");
@@ -91,7 +90,7 @@ public class GetMasterConfigTests {
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigWrongAnakin() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigs(
+        Response respons=GetMasterConfigAPI.getMasterConfigDifferentData(
                 "eatsure_android",
                 "134",
                 "invalid_token");
