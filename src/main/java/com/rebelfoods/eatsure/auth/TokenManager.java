@@ -111,4 +111,21 @@ public class TokenManager {
     }
 }
 
+public static synchronized void updateToken(String clientOs, String token) {
+
+    switch (clientOs) {
+
+        case "eatsure_android":
+            darthVaderTokenAndroid = token;
+            break;
+
+        case "eatsure_ios":
+            darthVaderTokenIos = token;
+            break;
+
+        default:
+            throw new RuntimeException("Invalid client OS: " + clientOs);
+    }
+}
+
 }
