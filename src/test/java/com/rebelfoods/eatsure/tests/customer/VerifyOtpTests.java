@@ -73,7 +73,7 @@ public class VerifyOtpTests {
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
     }
 
-    @Test(description = "Verify schema validation for Verify OTP response", dependsOnMethods={"testWithValidData"}, dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Test(description = "Verify schema validation for Verify OTP response", dependsOnMethods={"testWithValidData"},  groups = {"customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
     public void schemaValidation() {
 
