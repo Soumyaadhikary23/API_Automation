@@ -115,4 +115,43 @@ public class VerifyOtpTests {
         log.info("Negative test '{}' completed successfully", testData.getTestName());
     }
 
+    @Test(description = "Verify OTP returns error response for blank phone number", dataProvider = "negativeVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void testWithBlankPhoneNumber(VerifyOtpTestData testData) {
+        log.info("=== Negative Test: {} ===", testData.getTestName());
+
+        // Step 1: Generate OTP first (required before verify)
+        if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
+            GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
+            generateOtpRequest.setPhoneNumber(testData.getPhoneNumber());
+            generateOtpRequest.setCountryCode("IND");
+            generateOtpRequest.setDialingCode("91");
+            generateOtpRequest.setIsNewCustomer(false);
+            generateOtpRequest.setCommunicationChannel("sms");
+
+            Response generateOtpResponse = GenerateOtpAPI.generateOtp(
+                    testData.getAppVersion(), testData.getDeviceId(),
+                    testData.getClientOs(), generateOtpRequest);
+            VerifyGenerateOtpResponse.assertThat(generateOtpResponse)
+                    .statusCodeIs(200)
+                    .hasStatusCode(1)
+                    .assertAll();
+            log.info("Generate OTP status: {}", generateOtpResponse.getStatusCode());
+        }
+
+        // Step 2: Verify OTP
+        var request = VerifyOtpRequestBuilder.buildRequest(testData);
+        Response response = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+                testData.getClientOs(), testData.getClientSource(), request);
+
+        VerifyVerifyOtpResponse.assertThat(response)
+                .statusCodeIs(testData.getExpectedStatusCode())
+                .responseTimeIsLessThan(5000L)
+                .hasMessage(testData.getExpectedMessage())
+                .hasStatus(testData.getExpectedStatus())
+                .assertAll();
+
+        log.info("Negative test '{}' completed successfully", testData.getTestName());
+    }
+
 }

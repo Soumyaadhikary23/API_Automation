@@ -88,4 +88,8 @@ public class VerifyOtpTestData {
 
     @JsonProperty("expectedData")
     private String expectedData;
+    
+    @JsonProperty("expectedStatus")
+    private String expectedStatus;
 }
+

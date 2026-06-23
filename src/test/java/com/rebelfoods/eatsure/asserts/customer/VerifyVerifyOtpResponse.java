@@ -49,6 +49,14 @@ public class VerifyVerifyOtpResponse extends VerifyResponse<VerifyVerifyOtpRespo
         return this;
     }
 
+    @Step("Validate status: {expectedStatus}")
+    public VerifyVerifyOtpResponse hasStatus(String expectedStatus) {
+        softAssertions.assertThat(response.jsonPath().getString("status"))
+                .describedAs("status")
+                .isEqualTo(expectedStatus);
+        return this;
+    }
+
     @Step("Validate data: {expectedData}")
     public VerifyVerifyOtpResponse hasData(String expectedData) {
         softAssertions.assertThat(response.jsonPath().getString("data"))
