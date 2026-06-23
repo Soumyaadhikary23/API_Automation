@@ -22,6 +22,8 @@ import lombok.extern.slf4j.Slf4j;
 @Test(groups = { "RegressionTest", "customerRegression", "verifyOtpRegression" })
 public class VerifyOtpTests {
 
+    Response verifyOtpResponse = null;
+
     @Test(description = "Verify OTP returns success response with access_token after generating OTP", dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {
             "customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
@@ -49,10 +51,10 @@ public class VerifyOtpTests {
 
         // Step 2: Verify OTP
         var request = VerifyOtpRequestBuilder.buildRequest(testData);
-        Response response = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+        verifyOtpResponse = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
                 testData.getClientOs(), testData.getClientSource(), request);
 
-        VerifyVerifyOtpResponse.assertThat(response)
+        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(5000L)
                 .hasValidResponseStructure()
@@ -71,5 +73,15 @@ public class VerifyOtpTests {
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
     }
 
+    @Test(description = "Verify schema validation for Verify OTP response", dependsOnMethods={"testWithValidData"}, dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void schemaValidation() {
+
+        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
+                .matchesSchema("schemas/verify-otp-schema.json")
+                .assertAll();
+
+        log.info("Must-Have test 'Schema Validation' completed successfully");
+    }
 
 }
