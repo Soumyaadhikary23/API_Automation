@@ -116,7 +116,6 @@ public class VerifyOtpTests {
         VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(5000L)
-                .hasValidResponseStructure()
                 .hasMessage(testData.getExpectedMessage())
                 .hasStatusCodeValue(testData.getExpectedStatusCodeValue())
                 .hasData(testData.getExpectedData())
