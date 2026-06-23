@@ -65,6 +65,26 @@
       "expectedMessage": "Please recheck for the paramenters in the API: phone_number, otp",
       "expectedStatus": "failed",
       "generateOtpFirst": false
+    },
+    {
+      "testName": "Verify OTP - Negative - Blank OTP",
+      "testType": "blankOtp",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "clientSource": "13",
+      "phoneNumber": "7220022001",
+      "otp": "",
+      "dialingCode": " 91",
+      "whatsappOptIn": 1,
+      "brandId": 134,
+      "clientSourceBody": 13,
+      "consentSource": "App",
+      "sendPlotlineEvents": "1",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Please recheck for the paramenters in the API: phone_number, otp",
+      "expectedStatus": "failed",
+      "generateOtpFirst": false
     }
   ]
 }

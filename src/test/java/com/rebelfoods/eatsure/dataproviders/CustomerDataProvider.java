@@ -85,6 +85,11 @@ public class CustomerDataProvider {
         return filterVerifyOtpByTestType("blankPhoneNumber");
     }
 
+    @DataProvider(name = "blankOtpVerifyOtpData")
+    public static Object[][] getBlankOtpVerifyOtpData() {
+        return filterVerifyOtpByTestType("blankOtp");
+    }
+
     private static Object[][] filterVerifyOtpByTestType(String testType) {
         VerifyOtpTestDataWrapper wrapper = loadVerifyOtpTestData();
         return wrapper.getTestData().stream()
