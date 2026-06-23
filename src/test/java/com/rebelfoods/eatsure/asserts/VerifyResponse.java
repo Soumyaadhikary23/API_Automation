@@ -6,8 +6,6 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 
-import com.rebelfoods.eatsure.asserts.mami.VerifyGetProductsResponse;
-
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
