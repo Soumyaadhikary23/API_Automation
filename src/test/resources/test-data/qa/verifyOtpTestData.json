@@ -26,7 +26,7 @@
     },
     {
       "testName": "Verify OTP - Negative - Invalid OTP",
-      "testType": "negative",
+      "testType": "invalidOtp",
       "appVersion": "10392",
       "deviceId": "8b141cce36f62e8e",
       "clientOs": "eatsure_android",
@@ -48,7 +48,7 @@
     },
     {
       "testName": "Verify OTP - Negative - Blank Phone Number",
-      "testType": "negative",
+      "testType": "blankPhoneNumber",
       "appVersion": "10392",
       "deviceId": "8b141cce36f62e8e",
       "clientOs": "eatsure_android",

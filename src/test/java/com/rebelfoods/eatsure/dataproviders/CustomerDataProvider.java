@@ -75,9 +75,14 @@ public class CustomerDataProvider {
         return filterVerifyOtpByTestType("mustHave");
     }
 
-    @DataProvider(name = "negativeVerifyOtpData")
-    public static Object[][] getNegativeVerifyOtpData() {
-        return filterVerifyOtpByTestType("negative");
+    @DataProvider(name = "invalidOtpVerifyOtpData")
+    public static Object[][] getInvalidOtpVerifyOtpData() {
+        return filterVerifyOtpByTestType("invalidOtp");
+    }
+
+    @DataProvider(name = "blankPhoneNumberVerifyOtpData")
+    public static Object[][] getBlankPhoneNumberVerifyOtpData() {
+        return filterVerifyOtpByTestType("blankPhoneNumber");
     }
 
     private static Object[][] filterVerifyOtpByTestType(String testType) {
