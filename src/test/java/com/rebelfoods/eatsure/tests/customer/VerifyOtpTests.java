@@ -110,10 +110,10 @@ public class VerifyOtpTests {
 
         // Step 2: Verify OTP
         var request = VerifyOtpRequestBuilder.buildRequest(testData);
-        verifyOtpResponse = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+        Response response = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
                 testData.getClientOs(), testData.getClientSource(), request);
 
-        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
+        VerifyVerifyOtpResponse.assertThat(response)
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(5000L)
                 .hasMessage(testData.getExpectedMessage())

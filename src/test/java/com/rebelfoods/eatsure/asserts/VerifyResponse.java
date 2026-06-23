@@ -34,6 +34,7 @@ public abstract class VerifyResponse<SELF_TYPE extends VerifyResponse<?>> {
         return selfType;
     }
 
+    @Step("Validate response schema")
     public SELF_TYPE matchesSchema(String fileClassPath) {
         softAssertions
                 .assertThat(response.then().body(matchesJsonSchemaInClasspath(fileClassPath)))
