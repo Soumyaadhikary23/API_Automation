@@ -41,6 +41,22 @@ public class VerifyVerifyOtpResponse extends VerifyResponse<VerifyVerifyOtpRespo
         return this;
     }
 
+    @Step("Validate business_error_code: {expectedBusinessErrorCode}")
+    public VerifyVerifyOtpResponse hasBusinessErrorCode(Integer expectedBusinessErrorCode) {
+        softAssertions.assertThat(response.jsonPath().getInt("business_error_code"))
+                .describedAs("business_error_code")
+                .isEqualTo(expectedBusinessErrorCode);
+        return this;
+    }
+
+    @Step("Validate data: {expectedData}")
+    public VerifyVerifyOtpResponse hasData(String expectedData) {
+        softAssertions.assertThat(response.jsonPath().getString("data"))
+                .describedAs("data")
+                .isEqualTo(expectedData);
+        return this;
+    }
+
     @Step("Validate data.customer.access_token is present and not empty")
     public VerifyVerifyOtpResponse hasAccessToken() {
         softAssertions.assertThat(response.jsonPath().getString("data.customer.access_token"))

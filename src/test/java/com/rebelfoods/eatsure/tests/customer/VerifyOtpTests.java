@@ -81,7 +81,49 @@ public class VerifyOtpTests {
                 .matchesSchema("schemas/verify-otp-schema.json")
                 .assertAll();
 
-        log.info("Must-Have test 'Schema Validation' completed successfully");
+        log.info("Schema test '{}' completed successfully");
+    }
+
+    @Test(description = "Verify OTP returns error response for invalid otp", dataProvider = "negativeVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void testWithInvalidOtp(VerifyOtpTestData testData) {
+        log.info("=== Negative Test: {} ===", testData.getTestName());
+
+        // Step 1: Generate OTP first (required before verify)
+        if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
+            GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
+            generateOtpRequest.setPhoneNumber(testData.getPhoneNumber());
+            generateOtpRequest.setCountryCode("IND");
+            generateOtpRequest.setDialingCode("91");
+            generateOtpRequest.setIsNewCustomer(false);
+            generateOtpRequest.setCommunicationChannel("sms");
+
+            Response generateOtpResponse = GenerateOtpAPI.generateOtp(
+                    testData.getAppVersion(), testData.getDeviceId(),
+                    testData.getClientOs(), generateOtpRequest);
+            VerifyGenerateOtpResponse.assertThat(generateOtpResponse)
+                    .statusCodeIs(200)
+                    .hasStatusCode(1)
+                    .assertAll();
+            log.info("Generate OTP status: {}", generateOtpResponse.getStatusCode());
+        }
+
+        // Step 2: Verify OTP
+        var request = VerifyOtpRequestBuilder.buildRequest(testData);
+        verifyOtpResponse = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+                testData.getClientOs(), testData.getClientSource(), request);
+
+        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
+                .statusCodeIs(testData.getExpectedStatusCode())
+                .responseTimeIsLessThan(5000L)
+                .hasValidResponseStructure()
+                .hasMessage(testData.getExpectedMessage())
+                .hasStatusCodeValue(testData.getExpectedStatusCodeValue())
+                .hasData(testData.getExpectedData())
+                .hasBusinessErrorCode(testData.getExpectedBusinessErrorCode())
+                .assertAll();
+
+        log.info("Negative test '{}' completed successfully", testData.getTestName());
     }
 
 }

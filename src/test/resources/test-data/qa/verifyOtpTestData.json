@@ -23,6 +23,28 @@
       "expectedCustomerName": "AUTOMATION",
       "expectedCustomerStatus": "approved",
       "generateOtpFirst": true
+    },
+    {
+      "testName": "Verify OTP - Negative - Invalid OTP",
+      "testType": "negative",
+      "appVersion": "10392",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "clientSource": "13",
+      "phoneNumber": "7220022001",
+      "otp": "1908",
+      "dialingCode": " 91",
+      "whatsappOptIn": 1,
+      "brandId": 134,
+      "clientSourceBody": 13,
+      "consentSource": "App",
+      "sendPlotlineEvents": "1",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Uh-oh! The OTP you've entered is invalid. Kindly re-enter the correct OTP.",
+      "expectedStatusCodeValue": 2,
+      "expectedData": "7220022001",
+      "expectedBusinessErrorCode": 1204,
+      "generateOtpFirst": true
     }
   ]
 }
