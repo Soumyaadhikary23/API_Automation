@@ -13,7 +13,7 @@ public final class GetProductsAPI {
     }
 
     public static Response get(String storeId, String brandId, String clientOs, String deviceId, boolean subCategories) {
-        Response response = given()
+        return given()
                 .spec(SpecFactory.getForThanos().build())
                 .basePath(ApiConfigFactory.getConfig().v3() + ApiConfigFactory.getConfig().mami())
                 .queryParam("store_id", storeId)
@@ -32,14 +32,6 @@ public final class GetProductsAPI {
                 .spec(SpecFactory.getResponseSpec().build())
                 .extract()
                 .response();
-
-        try {
-            Thread.sleep(3000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
-
-        return response;
     }
 
 }

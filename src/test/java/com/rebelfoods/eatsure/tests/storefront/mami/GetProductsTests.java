@@ -47,6 +47,12 @@ public class GetProductsTests {
                 .assertAll();
 
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Test(description = "Verify product details, share, safety section, promo/offer tags across platforms",
@@ -74,6 +80,12 @@ public class GetProductsTests {
                 .assertAll();
 
         log.info("Good-to-Have test '{}' completed successfully", testData.getTestName());
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Test(description = "Verify get products with invalid/edge-case parameters",
@@ -102,6 +114,12 @@ public class GetProductsTests {
         verifyResponse.assertAll();
 
         log.info("Negative test '{}' completed successfully", testData.getTestName());
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     @Test(description = "Verify get products response matches JSON schema across platforms",
@@ -120,6 +138,12 @@ public class GetProductsTests {
                 .assertAll();
 
         log.info("Schema test '{}' completed successfully", testData.getTestName());
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
 }
