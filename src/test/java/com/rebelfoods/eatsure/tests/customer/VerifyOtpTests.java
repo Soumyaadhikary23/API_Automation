@@ -58,6 +58,7 @@ public class VerifyOtpTests {
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(5000L)
                 .hasValidResponseStructure()
+                .matchesSchema("schemas/verify-otp-schema.json")
                 .hasMessage(testData.getExpectedMessage())
                 .hasStatusCodeValue(testData.getExpectedStatusCodeValue())
                 .hasDataMessage(testData.getExpectedOtpVerifiedMessage())
@@ -71,17 +72,6 @@ public class VerifyOtpTests {
                 .assertAll();
 
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
-    }
-
-    @Test(description = "Verify schema validation for Verify OTP response", dependsOnMethods={"testWithValidData"},  groups = {"customerRegression", "Smoke", "verifyOtpTests" })
-    @Severity(SeverityLevel.CRITICAL)
-    public void schemaValidation() {
-
-        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
-                .matchesSchema("schemas/verify-otp-schema.json")
-                .assertAll();
-
-        log.info("Schema test '{}' completed successfully");
     }
 
     @Test(description = "Verify OTP returns error response for invalid otp", dataProvider = "negativeVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
