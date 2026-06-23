@@ -74,7 +74,7 @@ public class VerifyOtpTests {
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
     }
 
-    @Test(description = "Verify OTP returns error response for invalid otp", dataProvider = "negativeVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Test(description = "Verify OTP API returns error response for invalid otp", dataProvider = "invalidOtpVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
     public void testWithInvalidOtp(VerifyOtpTestData testData) {
         log.info("=== Negative Test: {} ===", testData.getTestName());
@@ -115,7 +115,7 @@ public class VerifyOtpTests {
         log.info("Negative test '{}' completed successfully", testData.getTestName());
     }
 
-    @Test(description = "Verify OTP returns error response for blank phone number", dataProvider = "negativeVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Test(description = "Verify OTP API returns error response for blank phone number", dataProvider = "blankPhoneNumberVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
     public void testWithBlankPhoneNumber(VerifyOtpTestData testData) {
         log.info("=== Negative Test: {} ===", testData.getTestName());
