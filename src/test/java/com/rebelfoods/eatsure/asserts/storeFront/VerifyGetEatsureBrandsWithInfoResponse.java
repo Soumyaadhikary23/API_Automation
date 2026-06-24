@@ -35,4 +35,14 @@ public class VerifyGetEatsureBrandsWithInfoResponse extends VerifyResponse<Verif
 
         return this;
     }
+
+     @Step("Validate errorCode is: {expectedErrorCode}")
+    public VerifyGetEatsureBrandsWithInfoResponse validateErrorCode(String expectedErrorCode) {
+        String actualErrorCode = response.jsonPath().getString("errorCode");
+        softAssertions.assertThat(actualErrorCode)
+                .describedAs("errorCode")
+                .isEqualTo(expectedErrorCode);
+
+        return this;
+    }
 }

@@ -35,4 +35,7 @@ public class GetEatsureBrandsWithInfoTestData {
     @JsonProperty("expectedMessage")
     private String expectedMessage;
     
+    @JsonProperty("expectedErrorCode")
+    private Integer expectedErrorCode;
+    
 }

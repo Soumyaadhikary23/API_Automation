@@ -33,7 +33,7 @@ public class GetEatsureBrandsWithInfoTests extends BaseTest {
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
      }       
 
-     @Test(description = "Verify Get Eatsure Brands With Info API returns success response with correct data across platforms", dataProvider = "schemaGetEatsureBrandsWithInfoData", dataProviderClass = GetEatsureBrandsWithInfoDataProvider.class, groups = {"getEatsureBrandsWithInfoTests"})  
+     @Test(description = "Schema validation for Get Eatsure Brands With Info API", dataProvider = "schemaGetEatsureBrandsWithInfoData", dataProviderClass = GetEatsureBrandsWithInfoDataProvider.class, groups = {"getEatsureBrandsWithInfoTests"})  
 
      public void testGetEatsureBrandsWithInfoResponseSchema(GetEatsureBrandsWithInfoTestData testData) {
 
@@ -46,5 +46,21 @@ public class GetEatsureBrandsWithInfoTests extends BaseTest {
           .assertAll();
 
           log.info("Schema validation completed successfully for {} platform", testData.getClientOs());  
-     }       
+     } 
+     
+     @Test(description = "Verify authentication error for Get Eatsure Brands With Info API", dataProvider = "schemaGetEatsureBrandsWithInfoData", dataProviderClass = GetEatsureBrandsWithInfoDataProvider.class, groups = {"getEatsureBrandsWithInfoTests"})  
+
+     public void testGetEatsureBrandsWithInfoAuthTokenError(GetEatsureBrandsWithInfoTestData testData) {
+
+          Response response = GetEatsureBrandsWithInfoAPI.getWithoutAutoToken(testData.getStoreId(), testData.getDeviceId(), testData.getClientOs());
+
+          VerifyGetEatsureBrandsWithInfoResponse.assertThat(response)
+          .statusCodeIs(401)
+          .responseTimeIsLessThan(5000L)
+          .validateMessage("Invalid/Missing token")
+          .validateErrorCode("401")
+          .assertAll();
+
+          log.info("Authentication error validation completed successfully for {} platform", testData.getClientOs());  
+     } 
 }

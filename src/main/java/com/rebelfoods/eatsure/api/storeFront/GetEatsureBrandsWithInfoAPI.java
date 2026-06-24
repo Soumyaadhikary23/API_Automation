@@ -33,4 +33,24 @@ public class GetEatsureBrandsWithInfoAPI {
         .extract()
         .response();
     }
+
+     public static Response getWithoutAutoToken(String storeId, String deviceId, String clientOs) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v3())
+        .queryParam("store_id", storeId)
+        .queryParam("device_id", deviceId)
+        .queryParam("client_os", clientOs)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().getEatsureBrandsWithInfo())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
 }
