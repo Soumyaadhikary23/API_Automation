@@ -24,8 +24,7 @@ public class VerifyOtpTests {
 
     Response verifyOtpResponse = null;
 
-    @Test(description = "Verify OTP returns success response with access_token after generating OTP", dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {
-            "customerRegression", "Smoke", "verifyOtpTests" })
+    @Test(description = "Verify OTP API returns success response with access_token after generating OTP across different platforms", dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
     public void testWithValidData(VerifyOtpTestData testData) {
         log.info("=== Must-Have: {} ===", testData.getTestName());
