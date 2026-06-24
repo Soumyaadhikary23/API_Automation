@@ -14,7 +14,7 @@ import com.rebelfoods.eatsure.pojo.testdata.storefront.GetEatsureBrandsWithInfoT
 
 @Feature("Get Eatsure Brands With Info - API tests[/v3/store/get_eatsure_brands_with_info.json]")
 @Slf4j
-@Test(groups = {"RegressionTest", "storefrontRegression"})
+@Test(groups = {"RegressionTest", "storeFrontRegression"})
 public class GetEatsureBrandsWithInfoTests extends BaseTest {
 
      @Test(description = "Verify Get Eatsure Brands With Info API returns success response with correct data across platforms", dataProvider = "mustHaveGetEatsureBrandsWithInfoData", dataProviderClass = GetEatsureBrandsWithInfoDataProvider.class, groups = {"getEatsureBrandsWithInfoTests"})  
