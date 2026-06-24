@@ -63,4 +63,6 @@ public interface ApiConfig extends Config {
     @Key("VERIFY_OTP")
     String verifyOtp();
 
+    @Key("GET_EATSURE_BRANDS_WITH_INFO")
+    String getEatsureBrandsWithInfo();
 }

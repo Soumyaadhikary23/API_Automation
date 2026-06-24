@@ -1,0 +1,15 @@
+{
+  "testData": [
+    {
+      "testName": "Get Eatsure Brands With Info - Valid Request - Android",
+      "testType": "mustHave",
+      "appVersion": "10404",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "storeId": "10629",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    }
+  ]
+}
