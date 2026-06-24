@@ -26,11 +26,25 @@ public class GetEatsureBrandsWithInfoTests extends BaseTest {
           VerifyGetEatsureBrandsWithInfoResponse.assertThat(response)
           .statusCodeIs(200)
           .responseTimeIsLessThan(5000L)
-          .matchesSchema("schemas/get-eatsure-brands-with-info-schema.json")
           .validateCode(testData.getExpectedCode())
           .validateMessage(testData.getExpectedMessage())
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+     }       
+
+     @Test(description = "Verify Get Eatsure Brands With Info API returns success response with correct data across platforms", dataProvider = "schemaGetEatsureBrandsWithInfoData", dataProviderClass = GetEatsureBrandsWithInfoDataProvider.class, groups = {"getEatsureBrandsWithInfoTests"})  
+
+     public void testGetEatsureBrandsWithInfoResponseSchema(GetEatsureBrandsWithInfoTestData testData) {
+
+          Response response = GetEatsureBrandsWithInfoAPI.get(testData.getStoreId(), testData.getDeviceId(), testData.getClientOs());
+
+          VerifyGetEatsureBrandsWithInfoResponse.assertThat(response)
+          .statusCodeIs(200)
+          .responseTimeIsLessThan(5000L)
+          .matchesSchema("schemas/get-eatsure-brands-with-info-schema.json")
+          .assertAll();
+
+          log.info("Schema validation completed successfully for {} platform", testData.getClientOs());  
      }       
 }

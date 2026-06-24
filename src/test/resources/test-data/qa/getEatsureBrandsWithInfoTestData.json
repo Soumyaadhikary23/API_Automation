@@ -32,6 +32,14 @@
       "expectedStatusCode": 200,
       "expectedCode": 0,
       "expectedMessage": "OK"
+    },
+    {
+      "testName": "Get Eatsure Brands With Info - Schema Validation - Android",
+      "testType": "schema",
+      "appVersion": "10404",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_android",
+      "storeId": "10629"
     }
   ]
 }

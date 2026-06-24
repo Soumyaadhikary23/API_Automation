@@ -33,6 +33,11 @@ public class GetEatsureBrandsWithInfoDataProvider {
         return filterByTestType("mustHave");
     }
 
+    @DataProvider(name = "schemaGetEatsureBrandsWithInfoData")
+    public static Object[][] getSchemaData() {
+        return filterByTestType("schema");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         GetEatsureBrandsWithInfoTestDataWrapper wrapper = loadGetEatsureBrandsWithInfoTestData();
         return wrapper.getTestData().stream()
