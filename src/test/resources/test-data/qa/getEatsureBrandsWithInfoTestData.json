@@ -10,6 +10,28 @@
       "expectedStatusCode": 200,
       "expectedCode": 0,
       "expectedMessage": "OK"
+    },
+     {
+      "testName": "Get Eatsure Brands With Info - Valid Request - iOS",
+      "testType": "mustHave",
+      "appVersion": "10404",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_ios",
+      "storeId": "10629",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    },
+     {
+      "testName": "Get Eatsure Brands With Info - Valid Request - Web",
+      "testType": "mustHave",
+      "appVersion": "10404",
+      "deviceId": "8b141cce36f62e8e",
+      "clientOs": "eatsure_web",
+      "storeId": "10629",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
     }
   ]
 }
