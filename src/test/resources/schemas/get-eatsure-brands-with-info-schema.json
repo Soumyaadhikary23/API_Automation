@@ -43,7 +43,9 @@
         "discount_info",
         "sure_points_multiplier_data",
         "coupons_with_best_promotion",
-        "storefront_pre_pdt"
+        "store_front_brand_image_url",
+        "storefront_brand_rating",
+        "count_of_brand_rating"
       ],
       "properties": {
         "brand_id": { "type": "integer" },
@@ -68,27 +70,30 @@
         "min_delivery_time": { "type": "integer" },
         "inclusive_mrp": { "type": "integer" },
         "is_opened": { "type": "integer" },
+
         "discount_info": {
           "$ref": "#/definitions/discountInfo"
         },
+
         "sure_points_multiplier_data": {
           "$ref": "#/definitions/surePoints"
         },
+
         "coupons_with_best_promotion": {
           "type": "array",
           "items": {
             "$ref": "#/definitions/coupon"
           }
         },
-        "storefront_pre_pdt": {
-          "type": "string"
-        },
+
         "store_front_brand_image_url": {
           "type": "string"
         },
+
         "storefront_brand_rating": {
           "type": ["number", "null"]
         },
+
         "count_of_brand_rating": {
           "type": ["integer", "null"]
         }
@@ -99,6 +104,7 @@
       "type": "object",
       "required": [
         "coupon_id",
+        "logo",
         "coupon_code",
         "coupon_type_id",
         "discount_value",
@@ -113,30 +119,39 @@
         "logo": { "type": "string" },
         "coupon_code": { "type": "string" },
         "coupon_type_id": { "type": "integer" },
+
         "is_max_discount_limit": {
           "type": ["integer", "null"]
         },
+
         "discount_value": {
           "type": "integer"
         },
+
         "minimum_order_amount": {
           "type": "integer"
         },
+
         "max_discount_limit_value": {
           "type": ["integer", "null"]
         },
+
         "tnc": {
           "type": "string"
         },
+
         "brand_id": {
           "type": "integer"
         },
+
         "client_os": {
           "type": "string"
         },
+
         "coupon_description": {
           "type": "string"
         },
+
         "coupon_short_description": {
           "type": "string"
         }
