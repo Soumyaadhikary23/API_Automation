@@ -2,6 +2,7 @@ package com.rebelfoods.eatsure.api.customer;
 
 import static io.restassured.RestAssured.given;
 
+import com.rebelfoods.eatsure.auth.TokenManager;
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 import com.rebelfoods.eatsure.pojo.request.customer.VerifyOtpRequest;
@@ -16,7 +17,7 @@ public final class VerifyOtpAPI {
 
     public static Response verifyOtp(String appVersion, String deviceId, String clientOs,
                                      String clientSource, VerifyOtpRequest request) {
-        return given()
+        Response response = given()
                 .spec(SpecFactory.getForThanos().build())
                 .basePath(ApiConfigFactory.getConfig().v3() + ApiConfigFactory.getConfig().customer())
                 .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
@@ -40,6 +41,13 @@ public final class VerifyOtpAPI {
                 .spec(SpecFactory.getResponseSpec().build())
                 .extract()
                 .response();
-    }
 
+                String token = response.jsonPath().getString("data.customer.access_token");
+
+                if (token != null) {
+                    TokenManager.updateToken(clientOs, token);
+                }
+
+                return response;
+    }
 }

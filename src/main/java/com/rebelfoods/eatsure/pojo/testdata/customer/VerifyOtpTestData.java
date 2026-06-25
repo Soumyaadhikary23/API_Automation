@@ -82,4 +82,14 @@ public class VerifyOtpTestData {
 
     @JsonProperty("generateOtpFirst")
     private Boolean generateOtpFirst;
+
+    @JsonProperty("expectedBusinessErrorCode")
+    private Integer expectedBusinessErrorCode;
+
+    @JsonProperty("expectedData")
+    private String expectedData;
+    
+    @JsonProperty("expectedStatus")
+    private String expectedStatus;
 }
+

@@ -51,6 +51,9 @@ public interface ApiConfig extends Config {
     @Key("GET_CANCELLATION_POLICY")
     String getCancellationPolicy();
 
+    @Key("CLEAR_CART")
+    String getClearCart();
+
     @Key("customer")
     String customer();
 
@@ -65,5 +68,8 @@ public interface ApiConfig extends Config {
 
     @Key("GET_MASTER_CONFIG")
     String getMasterConfig();
+
+    @Key("GET_EATSURE_BRANDS_WITH_INFO")
+    String getEatsureBrandsWithInfo();
 
 }

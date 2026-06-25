@@ -86,6 +86,5 @@ public class VerifyOTP {
 
     public static class verifyOTPSerialization {
         VerifyOTP vo = new VerifyOTP();
-
     }
 }

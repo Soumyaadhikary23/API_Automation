@@ -47,6 +47,7 @@ public class GetProductsTests {
                 .assertAll();
 
         log.info("Must-Have test '{}' completed successfully", testData.getTestName());
+
     }
 
     @Test(description = "Verify product details, share, safety section, promo/offer tags across platforms",

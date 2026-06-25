@@ -1,0 +1,191 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["code", "message", "data"],
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "message": {
+      "type": "string"
+    },
+    "data": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/brand"
+      }
+    }
+  },
+  "definitions": {
+    "brand": {
+      "type": "object",
+      "required": [
+        "brand_id",
+        "store_id",
+        "client_source_id",
+        "brand_name",
+        "brand_start_time",
+        "brand_end_time",
+        "logo",
+        "rectangle_logo",
+        "background_url",
+        "background_url_large",
+        "main_offering",
+        "slug",
+        "is_exclusive",
+        "sequence",
+        "minimum_order_amount",
+        "brand_delivery_fees",
+        "max_delivery_time",
+        "min_delivery_time",
+        "inclusive_mrp",
+        "is_opened",
+        "discount_info",
+        "sure_points_multiplier_data",
+        "coupons_with_best_promotion",
+        "store_front_brand_image_url",
+        "storefront_brand_rating",
+        "count_of_brand_rating"
+      ],
+      "properties": {
+        "brand_id": { "type": "integer" },
+        "store_id": { "type": "integer" },
+        "client_source_id": { "type": "integer" },
+        "banner_image_es": { "type": "string" },
+        "brand_name": { "type": "string" },
+        "brand_start_time": { "type": "string" },
+        "brand_end_time": { "type": "string" },
+        "description": { "type": "string" },
+        "logo": { "type": "string" },
+        "rectangle_logo": { "type": "string" },
+        "background_url": { "type": "string" },
+        "background_url_large": { "type": "string" },
+        "main_offering": { "type": "string" },
+        "slug": { "type": "string" },
+        "is_exclusive": { "type": "integer" },
+        "sequence": { "type": "integer" },
+        "minimum_order_amount": { "type": "integer" },
+        "brand_delivery_fees": { "type": "integer" },
+        "max_delivery_time": { "type": "integer" },
+        "min_delivery_time": { "type": "integer" },
+        "inclusive_mrp": { "type": "integer" },
+        "is_opened": { "type": "integer" },
+
+        "discount_info": {
+          "$ref": "#/definitions/discountInfo"
+        },
+
+        "sure_points_multiplier_data": {
+          "$ref": "#/definitions/surePoints"
+        },
+
+        "coupons_with_best_promotion": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/coupon"
+          }
+        },
+
+        "store_front_brand_image_url": {
+          "type": "string"
+        },
+
+        "storefront_brand_rating": {
+          "type": ["number", "null"]
+        },
+
+        "count_of_brand_rating": {
+          "type": ["integer", "null"]
+        }
+      }
+    },
+
+    "discountInfo": {
+      "type": "object",
+      "required": [
+        "coupon_id",
+        "logo",
+        "coupon_code",
+        "coupon_type_id",
+        "discount_value",
+        "minimum_order_amount",
+        "brand_id",
+        "client_os",
+        "coupon_description",
+        "coupon_short_description"
+      ],
+      "properties": {
+        "coupon_id": { "type": "integer" },
+        "logo": { "type": "string" },
+        "coupon_code": { "type": "string" },
+        "coupon_type_id": { "type": "integer" },
+
+        "is_max_discount_limit": {
+          "type": ["integer", "null"]
+        },
+
+        "discount_value": {
+          "type": "integer"
+        },
+
+        "minimum_order_amount": {
+          "type": "integer"
+        },
+
+        "max_discount_limit_value": {
+          "type": ["integer", "null"]
+        },
+
+        "tnc": {
+          "type": "string"
+        },
+
+        "brand_id": {
+          "type": "integer"
+        },
+
+        "client_os": {
+          "type": "string"
+        },
+
+        "coupon_description": {
+          "type": "string"
+        },
+
+        "coupon_short_description": {
+          "type": "string"
+        }
+      }
+    },
+
+    "coupon": {
+      "$ref": "#/definitions/discountInfo"
+    },
+
+    "surePoints": {
+      "type": "object",
+      "required": [
+        "forward_mul_own",
+        "forward_mul_thirdparty",
+        "reverse_mul",
+        "minimum_sure_points_value",
+        "brand_id",
+        "name",
+        "logo_image",
+        "banner_image",
+        "slug"
+      ],
+      "properties": {
+        "forward_mul_own": { "type": "string" },
+        "forward_mul_thirdparty": { "type": "string" },
+        "reverse_mul": { "type": "string" },
+        "minimum_sure_points_value": { "type": "integer" },
+        "brand_id": { "type": "integer" },
+        "name": { "type": "string" },
+        "logo_image": { "type": "string" },
+        "banner_image": { "type": "string" },
+        "slug": { "type": "string" }
+      }
+    }
+  }
+}

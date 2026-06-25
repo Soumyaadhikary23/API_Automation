@@ -22,11 +22,61 @@ import lombok.extern.slf4j.Slf4j;
 @Test(groups = { "RegressionTest", "customerRegression", "verifyOtpRegression" })
 public class VerifyOtpTests {
 
-    @Test(description = "Verify OTP returns success response with access_token after generating OTP", dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {
-            "customerRegression", "Smoke", "verifyOtpTests" })
+    Response verifyOtpResponse = null;
+
+    @Test(description = "Verify OTP API returns success response with access_token after generating OTP across different platforms", dataProvider = "mustHaveVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
     @Severity(SeverityLevel.CRITICAL)
     public void testWithValidData(VerifyOtpTestData testData) {
         log.info("=== Must-Have: {} ===", testData.getTestName());
+
+        // Step 1: Generate OTP first (required before verify)
+        if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
+            GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
+            generateOtpRequest.setPhoneNumber(testData.getPhoneNumber());
+            generateOtpRequest.setCountryCode("IND");
+            generateOtpRequest.setDialingCode("91");
+            generateOtpRequest.setIsNewCustomer(false);
+            generateOtpRequest.setCommunicationChannel("sms");
+
+            Response generateOtpResponse = GenerateOtpAPI.generateOtp(
+                    testData.getAppVersion(), testData.getDeviceId(),
+                    testData.getClientOs(), generateOtpRequest);
+            VerifyGenerateOtpResponse.assertThat(generateOtpResponse)
+                    .statusCodeIs(200)
+                    .hasStatusCode(1)
+                    .assertAll();
+            log.info("Generate OTP status: {}", generateOtpResponse.getStatusCode());
+        }
+
+        // Step 2: Verify OTP
+        var request = VerifyOtpRequestBuilder.buildRequest(testData);
+        verifyOtpResponse = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+                testData.getClientOs(), testData.getClientSource(), request);
+
+        VerifyVerifyOtpResponse.assertThat(verifyOtpResponse)
+                .statusCodeIs(testData.getExpectedStatusCode())
+                .responseTimeIsLessThan(5000L)
+                .hasValidResponseStructure()
+                .matchesSchema("schemas/verify-otp-schema.json")
+                .hasMessage(testData.getExpectedMessage())
+                .hasStatusCodeValue(testData.getExpectedStatusCodeValue())
+                .hasDataMessage(testData.getExpectedOtpVerifiedMessage())
+                .hasAccessToken()
+                .hasPhoneNumber(testData.getExpectedPhoneNumber())
+                .hasCustomerName(testData.getExpectedCustomerName())
+                .hasCustomerStatus(testData.getExpectedCustomerStatus())
+                .hasCustomerId()
+                .hasExpiry()
+                .hasLocations()
+                .assertAll();
+
+        log.info("Must-Have test '{}' completed successfully", testData.getTestName());
+    }
+
+    @Test(description = "Verify OTP API returns error response for invalid otp", dataProvider = "invalidOtpVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void testWithInvalidOtp(VerifyOtpTestData testData) {
+        log.info("=== Negative Test: {} ===", testData.getTestName());
 
         // Step 1: Generate OTP first (required before verify)
         if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
@@ -55,21 +105,91 @@ public class VerifyOtpTests {
         VerifyVerifyOtpResponse.assertThat(response)
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(5000L)
-                .hasValidResponseStructure()
                 .hasMessage(testData.getExpectedMessage())
                 .hasStatusCodeValue(testData.getExpectedStatusCodeValue())
-                .hasDataMessage(testData.getExpectedOtpVerifiedMessage())
-                .hasAccessToken()
-                .hasPhoneNumber(testData.getExpectedPhoneNumber())
-                .hasCustomerName(testData.getExpectedCustomerName())
-                .hasCustomerStatus(testData.getExpectedCustomerStatus())
-                .hasCustomerId()
-                .hasExpiry()
-                .hasLocations()
+                .hasData(testData.getExpectedData())
+                .hasBusinessErrorCode(testData.getExpectedBusinessErrorCode())
                 .assertAll();
 
-        log.info("Must-Have test '{}' completed successfully", testData.getTestName());
+        log.info("Negative test '{}' completed successfully", testData.getTestName());
     }
 
+    @Test(description = "Verify OTP API returns error response for blank phone number", dataProvider = "blankPhoneNumberVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void testWithBlankPhoneNumber(VerifyOtpTestData testData) {
+        log.info("=== Negative Test: {} ===", testData.getTestName());
+
+        // Step 1: Generate OTP first (required before verify)
+        if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
+            GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
+            generateOtpRequest.setPhoneNumber(testData.getPhoneNumber());
+            generateOtpRequest.setCountryCode("IND");
+            generateOtpRequest.setDialingCode("91");
+            generateOtpRequest.setIsNewCustomer(false);
+            generateOtpRequest.setCommunicationChannel("sms");
+
+            Response generateOtpResponse = GenerateOtpAPI.generateOtp(
+                    testData.getAppVersion(), testData.getDeviceId(),
+                    testData.getClientOs(), generateOtpRequest);
+            VerifyGenerateOtpResponse.assertThat(generateOtpResponse)
+                    .statusCodeIs(200)
+                    .hasStatusCode(1)
+                    .assertAll();
+            log.info("Generate OTP status: {}", generateOtpResponse.getStatusCode());
+        }
+
+        // Step 2: Verify OTP
+        var request = VerifyOtpRequestBuilder.buildRequest(testData);
+        Response response = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+                testData.getClientOs(), testData.getClientSource(), request);
+
+        VerifyVerifyOtpResponse.assertThat(response)
+                .statusCodeIs(testData.getExpectedStatusCode())
+                .responseTimeIsLessThan(5000L)
+                .hasMessage(testData.getExpectedMessage())
+                .hasStatus(testData.getExpectedStatus())
+                .assertAll();
+
+        log.info("Negative test '{}' completed successfully", testData.getTestName());
+    }
+
+    @Test(description = "Verify OTP API returns error response for blank otp", dataProvider = "blankOtpVerifyOtpData", dataProviderClass = CustomerDataProvider.class, groups = {"customerRegression", "Smoke", "verifyOtpTests" })
+    @Severity(SeverityLevel.CRITICAL)
+    public void testWithBlankOtp(VerifyOtpTestData testData) {
+        log.info("=== Negative Test: {} ===", testData.getTestName());
+
+        // Step 1: Generate OTP first (required before verify)
+        if (testData.getGenerateOtpFirst() != null && testData.getGenerateOtpFirst()) {
+            GenerateOtpRequest generateOtpRequest = new GenerateOtpRequest();
+            generateOtpRequest.setPhoneNumber(testData.getPhoneNumber());
+            generateOtpRequest.setCountryCode("IND");
+            generateOtpRequest.setDialingCode("91");
+            generateOtpRequest.setIsNewCustomer(false);
+            generateOtpRequest.setCommunicationChannel("sms");
+
+            Response generateOtpResponse = GenerateOtpAPI.generateOtp(
+                    testData.getAppVersion(), testData.getDeviceId(),
+                    testData.getClientOs(), generateOtpRequest);
+            VerifyGenerateOtpResponse.assertThat(generateOtpResponse)
+                    .statusCodeIs(200)
+                    .hasStatusCode(1)
+                    .assertAll();
+            log.info("Generate OTP status: {}", generateOtpResponse.getStatusCode());
+        }
+
+        // Step 2: Verify OTP
+        var request = VerifyOtpRequestBuilder.buildRequest(testData);
+        Response response = VerifyOtpAPI.verifyOtp(testData.getAppVersion(), testData.getDeviceId(),
+                testData.getClientOs(), testData.getClientSource(), request);
+
+        VerifyVerifyOtpResponse.assertThat(response)
+                .statusCodeIs(testData.getExpectedStatusCode())
+                .responseTimeIsLessThan(5000L)
+                .hasMessage(testData.getExpectedMessage())
+                .hasStatus(testData.getExpectedStatus())
+                .assertAll();
+
+        log.info("Negative test '{}' completed successfully", testData.getTestName());
+    }
 
 }
