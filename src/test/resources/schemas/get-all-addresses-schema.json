@@ -27,10 +27,10 @@
             "type": "string"
           },
           "landmark": {
-            "type": "null"
+            "type": ["string", "null"]
           },
           "delivery_instruction": {
-            "type": "null"
+            "type": ["string", "null"]
           },
           "nick_name": {
             "type": "string"
