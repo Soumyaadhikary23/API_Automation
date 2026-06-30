@@ -34,7 +34,7 @@ public class GetAllAddressesTests extends BaseTest {
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
      }   
      
-      @Test(description = "Verify Get All Addresses API returns success response with correct data across platforms", dataProvider = "mustHaveGetAllAddressesData", dataProviderClass = GetAllAddressesDataProvider.class, groups = {"getAllAddressesTests"})  
+      @Test(description = "Verify Get All Addresses API returns correct error response for missing client os in api params", dataProvider = "missingClientOsGetAllAddressesData", dataProviderClass = GetAllAddressesDataProvider.class, groups = {"getAllAddressesTests"})  
 
     @Severity(SeverityLevel.CRITICAL)
      public void testGetAllAddressesWithoutClientOs(GetAllAddressesTestData testData) {
