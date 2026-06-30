@@ -17,6 +17,9 @@ public class GetAllAddressesTestData {
     
     @JsonProperty("appVersion")
     private String appVersion;
+
+    @JsonProperty("brandId")
+    private String brandId;
     
     @JsonProperty("clientOs")
     private String clientOs;

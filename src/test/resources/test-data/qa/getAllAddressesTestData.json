@@ -3,6 +3,7 @@
     {
       "testName": "Get All Addresses - Valid Request - Android",
       "testType": "mustHave",
+      "brandId": 134,
       "appVersion": "10408",
       "clientOs": "eatsure_android",
       "expectedStatusCode": 200
