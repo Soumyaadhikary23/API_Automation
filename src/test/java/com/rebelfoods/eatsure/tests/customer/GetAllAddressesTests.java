@@ -26,11 +26,28 @@ public class GetAllAddressesTests extends BaseTest {
           Response response = GetAllAddressesAPI.get(testData.getBrandId(), testData.getClientOs(), testData.getAppVersion());
 
           VerifyGetAllAddressesResponse.assertThat(response)
-          .statusCodeIs(200)
+          .statusCodeIs(testData.getExpectedStatusCode())
           .responseTimeIsLessThan(5000L)
           .matchesSchema("schemas/get-all-addresses-schema.json")
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
-     }       
+     }   
+     
+      @Test(description = "Verify Get All Addresses API returns success response with correct data across platforms", dataProvider = "mustHaveGetAllAddressesData", dataProviderClass = GetAllAddressesDataProvider.class, groups = {"getAllAddressesTests"})  
+
+    @Severity(SeverityLevel.CRITICAL)
+     public void testGetAllAddressesWithoutClientOs(GetAllAddressesTestData testData) {
+
+          Response response = GetAllAddressesAPI.getWithoutClientOs(testData.getBrandId(), testData.getClientOs(), testData.getAppVersion());
+
+          VerifyGetAllAddressesResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .validateMessage(testData.getExpectedMessage())
+          .validateErrorCode(testData.getExpectedErrorCode())
+          .assertAll();
+
+          log.info("Negative validation completed successfully");  
+     } 
 }

@@ -15,6 +15,16 @@
       "appVersion": "10408",
       "clientOs": "eatsure_ios",
       "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get All Addresses - Negative - Missing Client OS",
+      "testType": "missingClientOs",
+      "brandId": 134,
+      "appVersion": "10408",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 401,
+      "expectedMessage": "Invalid/Missing auth token/client os",
+      "expectedErrorCode": 401
     }
   ]
 }

@@ -33,6 +33,11 @@ public class GetAllAddressesDataProvider {
         return filterByTestType("mustHave");
     }
 
+    @DataProvider(name = "missingClientOsGetAllAddressesData")
+    public static Object[][] getMissingClientOsData() {
+        return filterByTestType("missingClientOs");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         GetAllAddressesTestDataWrapper wrapper = loadGetAllAddressesTestData();
         return wrapper.getTestData().stream()

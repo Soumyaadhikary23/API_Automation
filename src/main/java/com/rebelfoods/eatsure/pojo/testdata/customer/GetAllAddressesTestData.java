@@ -26,4 +26,10 @@ public class GetAllAddressesTestData {
     
     @JsonProperty("expectedStatusCode")
     private Integer expectedStatusCode;
+    
+    @JsonProperty("expectedMessage")
+    private String expectedMessage;
+    
+    @JsonProperty("expectedErrorCode")
+    private Integer expectedErrorCode;
 }
