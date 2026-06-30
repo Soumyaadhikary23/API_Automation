@@ -7,6 +7,14 @@
       "appVersion": "10408",
       "clientOs": "eatsure_android",
       "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get All Addresses - Valid Request - iOS",
+      "testType": "mustHave",
+      "brandId": 134,
+      "appVersion": "10408",
+      "clientOs": "eatsure_ios",
+      "expectedStatusCode": 200
     }
-]
+  ]
 }
