@@ -12,7 +12,7 @@ import com.rebelfoods.eatsure.pojo.testdata.customer.GetAllAddressesTestDataWrap
 @Slf4j
 public class GetAllAddressesDataProvider {
 
-     private static GetAllAddressesTestDataWrapper loadGetAllAddresseTestData() {
+     private static GetAllAddressesTestDataWrapper loadGetAllAddressesTestData() {
 
         String environment = ConfigFactory.getConfig().environment();
         String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment + "/getAllAddresseTestData.json";
@@ -34,7 +34,7 @@ public class GetAllAddressesDataProvider {
     }
 
     private static Object[][] filterByTestType(String testType) {
-        GetAllAddressesTestDataWrapper wrapper = loadGetAllAddresseTestData();
+        GetAllAddressesTestDataWrapper wrapper = loadGetAllAddressesTestData();
         return wrapper.getTestData().stream()
                 .filter(data -> testType.equals(data.getTestType()))
                 .map(data -> new Object[] { data })
