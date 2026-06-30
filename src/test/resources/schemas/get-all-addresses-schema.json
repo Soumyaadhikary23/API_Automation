@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated Schema",
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "society_name": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "flat_number": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "landmark": {
+            "type": "null"
+          },
+          "delivery_instruction": {
+            "type": "null"
+          },
+          "nick_name": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "string"
+          },
+          "longitude": {
+            "type": "string"
+          },
+          "delivery_locality_id": {
+            "type": "integer"
+          },
+          "store_id": {
+            "type": "integer"
+          },
+          "locality_name": {
+            "type": "string"
+          },
+          "city_id": {
+            "type": "integer"
+          },
+          "city_name": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "phone_number": {
+            "type": "string"
+          },
+          "state_name": {
+            "type": "string"
+          },
+          "is_deliverable": {
+            "type": "boolean"
+          },
+          "is_verified": {
+            "type": "boolean"
+          },
+          "dialing_code": {
+            "type": "string"
+          },
+          "flag_icon_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "valid_mobile_number_lengths": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "society_name",
+          "street",
+          "flat_number",
+          "source",
+          "nick_name",
+          "latitude",
+          "longitude",
+          "delivery_locality_id",
+          "store_id",
+          "locality_name",
+          "city_id",
+          "city_name",
+          "country_code",
+          "phone_number",
+          "state_name",
+          "is_deliverable",
+          "is_verified",
+          "dialing_code",
+          "flag_icon_url",
+          "valid_mobile_number_lengths"
+        ]
+      }
+    }
+  },
+  "required": [
+    "location"
+  ]
+}
