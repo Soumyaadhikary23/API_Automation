@@ -15,7 +15,7 @@ public class GetAllAddressesDataProvider {
      private static GetAllAddressesTestDataWrapper loadGetAllAddressesTestData() {
 
         String environment = ConfigFactory.getConfig().environment();
-        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment + "/getAllAddresseTestData.json";
+        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment + "/getAllAddressesTestData.json";
 
          System.out.println("File path: " + filePath);
 
