@@ -8,6 +8,33 @@
       "deviceId": "ac8690852763e9c5",
       "clientOs": "behrouz_android",
       "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Behrouz - iOS",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_ios",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Ovenstory - Android",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "ovenstory_android",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Ovenstory - iOS",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "ovenstory_ios",
+      "expectedStatusCode": 200
     }
   ]
 }
