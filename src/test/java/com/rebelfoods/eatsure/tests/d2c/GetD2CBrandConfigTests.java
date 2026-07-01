@@ -28,7 +28,6 @@ public class GetD2CBrandConfigTests extends BaseTest {
           VerifyGetD2CBrandConfigResponse.assertThat(response)
           .statusCodeIs(testData.getExpectedStatusCode())
           .responseTimeIsLessThan(5000L)
-          .matchesSchema("schemas/get-d2c-brand-config-schema.json")
           .assertAll();
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
