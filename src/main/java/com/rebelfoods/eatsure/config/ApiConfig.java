@@ -65,4 +65,7 @@ public interface ApiConfig extends Config {
 
     @Key("GET_EATSURE_BRANDS_WITH_INFO")
     String getEatsureBrandsWithInfo();
+    
+    @Key("GET_ALL_ADDRESSES")
+    String getAllAddresses();
 }
