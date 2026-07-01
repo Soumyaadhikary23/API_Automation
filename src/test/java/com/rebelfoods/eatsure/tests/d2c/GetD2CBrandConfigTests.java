@@ -1,5 +1,36 @@
 package com.rebelfoods.eatsure.tests.d2c;
 
-public class GetD2CBrandConfigTests {
+import com.rebelfoods.eatsure.api.d2c.GetD2CBrandConfigAPI;
+import com.rebelfoods.eatsure.asserts.d2c.VerifyGetD2CBrandConfigResponse;
+import com.rebelfoods.eatsure.dataproviders.GetD2CBrandConfigDataProvider;
+import com.rebelfoods.eatsure.tests.BaseTest;
+import com.rebelfoods.eatsure.pojo.testdata.d2c.GetD2CBrandConfigTestData;
 
+import io.qameta.allure.Feature;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
+import io.restassured.response.Response;
+import lombok.extern.slf4j.Slf4j;
+
+import org.testng.annotations.Test;
+
+@Feature("Get D2C Brand Config - API tests[/v3/get_d2c_brand_config.json]")
+@Slf4j
+@Test(groups = {"RegressionTest", "d2cRegression"})
+public class GetD2CBrandConfigTests extends BaseTest {
+
+    @Test(description = "Verify Get D2C Brand Config API returns success response with correct data", dataProvider = "mustHaveGetD2CBrandConfigData", dataProviderClass = GetD2CBrandConfigDataProvider.class, groups = {"d2cRegression"})  
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGetD2CBrandConfigWithValidData(GetD2CBrandConfigTestData testData) {
+        
+        Response response = GetD2CBrandConfigAPI.get(testData.getName(), testData.getClientOs(), testData.getAppVersion(), testData.getDeviceId());
+
+          VerifyGetD2CBrandConfigResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .matchesSchema("schemas/get-d2c-brand-config-schema.json")
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+    }
 }

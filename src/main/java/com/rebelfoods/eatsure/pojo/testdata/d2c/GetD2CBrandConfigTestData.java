@@ -14,6 +14,9 @@ public class GetD2CBrandConfigTestData {
     
     @JsonProperty("testType")
     private String testType;
+
+    @JsonProperty("name")
+    private String name;
     
     @JsonProperty("appVersion")
     private String appVersion;
