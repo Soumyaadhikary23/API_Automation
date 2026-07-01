@@ -1,0 +1,12 @@
+{
+  "testData": [
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Behrouz - Android",
+      "testType": "mustHave",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 200
+    }
+  ]
+}
