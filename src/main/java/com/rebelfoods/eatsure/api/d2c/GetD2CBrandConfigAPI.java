@@ -17,6 +17,7 @@ public class GetD2CBrandConfigAPI {
         return given()
                 .spec(SpecFactory.getForThanos().build())
                 .basePath(ApiConfigFactory.getConfig().v3())
+                .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
                 .queryParam("name", name)
                 .queryParam("client_os", clientOs)
                 .queryParam("app_version", appVersion)
