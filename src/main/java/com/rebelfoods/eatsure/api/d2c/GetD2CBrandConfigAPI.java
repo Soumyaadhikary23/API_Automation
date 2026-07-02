@@ -54,4 +54,24 @@ public class GetD2CBrandConfigAPI {
                 .response();
     }
 
+    public static Response getWithoutClientOs(String name, String appVersion, String deviceId) {
+        return given()
+                .spec(SpecFactory.getForThanos().build())
+                .basePath(ApiConfigFactory.getConfig().v3())
+                .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
+                .queryParam("name", name)
+                .queryParam("app_version", appVersion)
+                .queryParam("deviceId", deviceId)
+                .log()
+                .ifValidationFails()
+                .when()
+                .get(ApiConfigFactory.getConfig().getD2CBrandConfig())
+                .then()
+                .log()
+                .ifError()
+                .spec(SpecFactory.getResponseSpec().build())
+                .extract()
+                .response();
+    }
+
 }

@@ -37,11 +37,20 @@
       "expectedStatusCode": 200
     },
     {
-      "testName": "Get D2C Brand Config - Negative - missing name",
+      "testName": "Get D2C Brand Config - Negative - Missing Name in Headers",
       "testType": "missingName",
       "appVersion": "10408",
       "deviceId": "ac8690852763e9c5",
       "clientOs": "behrouz_android",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Something went wrong!!"
+    },
+    {
+      "testName": "Get D2C Brand Config - Negative - Missing Client OS in Headers",
+      "testType": "missingClientOs",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
       "expectedStatusCode": 400,
       "expectedMessage": "Something went wrong!!"
     }
