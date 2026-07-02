@@ -32,6 +32,11 @@ public class GetD2CBrandConfigDataProvider {
         return filterByTestType("mustHave");
     }
 
+    @DataProvider(name = "missingNameGetD2CBrandConfigData")
+    public static Object[][] getMissingNameData() {
+        return filterByTestType("missingName");
+    }
+
      private static Object[][] filterByTestType(String testType) {
         GetD2CBrandConfigTestDataWrapper wrapper = loadGetD2CBrandConfigTestData();
         return wrapper.getTestData().stream()

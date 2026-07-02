@@ -35,6 +35,15 @@
       "deviceId": "ac8690852763e9c5",
       "clientOs": "ovenstory_ios",
       "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Negative - missing name",
+      "testType": "missingName",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Something went wrong!!"
     }
   ]
 }

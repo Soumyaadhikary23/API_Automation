@@ -29,4 +29,8 @@ public class GetD2CBrandConfigTestData {
     
     @JsonProperty("expectedStatusCode")
     private int expectedStatusCode;
+    
+    @JsonProperty("expectedMessage")
+    private String expectedMessage;
+    
 }

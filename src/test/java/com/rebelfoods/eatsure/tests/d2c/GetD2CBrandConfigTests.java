@@ -32,4 +32,19 @@ public class GetD2CBrandConfigTests extends BaseTest {
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
     }
+
+    @Test(description = "Verify Get D2C Brand Config API returns error response when name header is missing", dataProvider = "missingNameGetD2CBrandConfigData", dataProviderClass = GetD2CBrandConfigDataProvider.class, groups = {"d2cRegression"})  
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGetD2CBrandConfigWithMissingName(GetD2CBrandConfigTestData testData) {
+        
+        Response response = GetD2CBrandConfigAPI.get(testData.getName(), testData.getClientOs(), testData.getAppVersion(), testData.getDeviceId());
+
+          VerifyGetD2CBrandConfigResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .validateMessage(testData.getExpectedMessage())
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+    }
 }
