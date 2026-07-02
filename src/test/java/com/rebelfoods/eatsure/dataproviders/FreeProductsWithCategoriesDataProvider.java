@@ -35,9 +35,14 @@ public class FreeProductsWithCategoriesDataProvider {
         return filterByTestType("mustHave");
     }
 
-     @DataProvider(name = "missingStoreIdFreeProductsWithCategoriesData")
+    @DataProvider(name = "missingStoreIdFreeProductsWithCategoriesData")
     public static Object[][] getMissingStoreIdData() {
         return filterByTestType("missingStoreId");
+    }
+
+    @DataProvider(name = "schemaValidationFreeProductsWithCategoriesData")
+    public static Object[][] getSchemaValidationData() {
+        return filterByTestType("schemaValidation");
     }
 
      private static Object[][] filterByTestType(String testType) {

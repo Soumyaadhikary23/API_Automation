@@ -24,7 +24,7 @@ public class VerifyFreeProductsWithCategoriesResponse extends VerifyResponse<Ver
         return this;
     }
     
-    @Step("Validate message is: {expectedMessage}")
+    @Step("Validate message contains: {expectedMessage}")
     public VerifyFreeProductsWithCategoriesResponse validateMessage(String expectedMessage) {
         String actualMessage = response.jsonPath().getString("message");
         softAssertions.assertThat(actualMessage)

@@ -44,6 +44,21 @@ public class FreeProductsWithCategoriesTests {
           .validateErrorCode(testData.getExpectedErrorCode())
           .assertAll();
 
-          log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
+          log.info("Negative validation completed successfully"); 
+    }
+
+    @Test(description = "Validate Schema for Free Products With Categories API", dataProvider = "schemaValidationFreeProductsWithCategoriesData", dataProviderClass = FreeProductsWithCategoriesDataProvider.class, groups = {"freeProductsWithCategoriesTests"}) 
+
+    public void testFreeProductsWithCategoriesSchemaValidation(FreeProductsWithCategoriesTestData testData) {
+        
+        Response response = FreeProductsWithCategoriesAPI.get(testData.getStoreId(), testData.getBrandId(), testData.getTotalAmount(), testData.getDeviceId(), testData.getClientOs(), testData.getAppVersion());
+
+          VerifyFreeProductsWithCategoriesResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .matchesSchema("schemas/free-products-with-categories-schema.json")
+          .assertAll();
+
+          log.info("Schema validation completed successfully"); 
     }
 }

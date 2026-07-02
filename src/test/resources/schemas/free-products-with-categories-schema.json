@@ -1,0 +1,514 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated Schema",
+  "type": "object",
+  "properties": {
+    "free_products": {
+      "type": "object",
+      "properties": {
+        "unlocked_title": {
+          "type": "string"
+        },
+        "locked_title": {
+          "type": "string"
+        },
+        "unlocked_description": {
+          "type": "string"
+        },
+        "locked_description": {
+          "type": "string"
+        },
+        "secondary_description": {
+          "type": "string"
+        },
+        "order_place_title": {
+          "type": "string"
+        },
+        "order_place_subtitle": {
+          "type": "string"
+        },
+        "brand_listing_position": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "integer"
+            },
+            "repeat_interval": {
+              "type": "integer"
+            },
+            "end": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "start",
+            "repeat_interval",
+            "end"
+          ]
+        },
+        "product_listing_position": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "integer"
+            },
+            "repeat_interval": {
+              "type": "integer"
+            },
+            "end": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "start",
+            "repeat_interval",
+            "end"
+          ]
+        },
+        "nudge": {
+          "type": "string"
+        },
+        "tooltip": {
+          "type": "string"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "category_id": {
+                "type": "integer"
+              },
+              "min_threshold": {
+                "type": "integer"
+              },
+              "max_threshold": {
+                "type": "integer"
+              },
+              "user_category_type": {
+                "type": "integer"
+              },
+              "min_selection": {
+                "type": "integer"
+              },
+              "max_selection": {
+                "type": "integer"
+              },
+              "tags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "title": {
+                "type": "string"
+              },
+              "header_title": {
+                "type": "string"
+              },
+              "header_subtitle": {
+                "type": "string"
+              },
+              "products": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "product_id": {
+                      "type": "integer"
+                    },
+                    "product_name": {
+                      "type": "string"
+                    },
+                    "hsn_code": {
+                      "type": "string"
+                    },
+                    "product_imageUrl": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "image_es": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "image_es_mobweb": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "benefits": {
+                      "type": "string"
+                    },
+                    "sure_points": {
+                      "type": "integer"
+                    },
+                    "product_category_id": {
+                      "type": "integer"
+                    },
+                    "small_description": {
+                      "type": "string"
+                    },
+                    "big_description": {
+                      "type": "string"
+                    },
+                    "is_veg": {
+                      "type": "integer"
+                    },
+                    "is_customizable": {
+                      "type": "integer"
+                    },
+                    "is_customizable_group": {
+                      "type": "integer"
+                    },
+                    "customization_limit": {
+                      "type": "null"
+                    },
+                    "spice_level": {
+                      "type": "null"
+                    },
+                    "bought_count": {
+                      "type": "null"
+                    },
+                    "rating": {
+                      "type": "integer"
+                    },
+                    "count_of_rating": {
+                      "type": "integer"
+                    },
+                    "is_available": {
+                      "type": "integer"
+                    },
+                    "is_active": {
+                      "type": "integer"
+                    },
+                    "is_back_calculate_tax": {
+                      "type": "integer"
+                    },
+                    "tax_category": {
+                      "type": "integer"
+                    },
+                    "price": {
+                      "type": "integer"
+                    },
+                    "eatsure_exclusive_savings": {
+                      "type": "integer"
+                    },
+                    "store_id": {
+                      "type": "integer"
+                    },
+                    "brand_id": {
+                      "type": "integer"
+                    },
+                    "client_source_id": {
+                      "type": "integer"
+                    },
+                    "offer_price": {
+                      "type": "integer"
+                    },
+                    "details": {
+                      "type": "object",
+                      "properties": {
+                        "big_description": {
+                          "type": "null"
+                        },
+                        "nutritional": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "tags": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "nutritional_information": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "ingredients": {
+                          "type": "null"
+                        },
+                        "preparation_steps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "facts": {
+                          "type": "string"
+                        },
+                        "nutritional_information_header": {
+                          "type": "string"
+                        },
+                        "nutritional_information_message": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "nutritional",
+                        "tags",
+                        "nutritional_information",
+                        "preparation_steps",
+                        "facts",
+                        "nutritional_information_header",
+                        "nutritional_information_message"
+                      ]
+                    },
+                    "feature_tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "preparation_time": {
+                      "type": "integer"
+                    },
+                    "tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "promo_tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "ml_tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "offer_tags": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "is_featured": {
+                      "type": "integer"
+                    },
+                    "brand_name": {
+                      "type": "string"
+                    },
+                    "brand_banner_image": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "brand_logo_image": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "brand_rectangle_logo": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "brand_banner_image_es": {
+                      "type": "string"
+                    },
+                    "brand_banner_image_large": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "sequence": {
+                      "type": "integer"
+                    },
+                    "display_price": {
+                      "type": "integer"
+                    },
+                    "share": {
+                      "type": "null"
+                    },
+                    "product_feedback": {
+                      "type": "null"
+                    },
+                    "product_code": {
+                      "type": "string"
+                    },
+                    "menu_specific_code": {
+                      "type": "string"
+                    },
+                    "is_switched_off": {
+                      "type": "integer"
+                    },
+                    "switch_off_msg": {
+                      "type": "string"
+                    },
+                    "brand_display_name": {
+                      "type": "string"
+                    },
+                    "is_free_product": {
+                      "type": "boolean"
+                    },
+                    "is_variation": {
+                      "type": "integer"
+                    },
+                    "is_advance_order": {
+                      "type": "boolean"
+                    },
+                    "is_crosslisted": {
+                      "type": "boolean"
+                    },
+                    "images": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "image_url": {
+                            "type": "string",
+                            "format": "uri"
+                          },
+                          "sequence": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "image_url",
+                          "sequence"
+                        ]
+                      }
+                    },
+                    "price_without_tax": {
+                      "type": "integer"
+                    },
+                    "tax_amount": {
+                      "type": "integer"
+                    },
+                    "is_default": {
+                      "type": "integer"
+                    },
+                    "image": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "sequence_id": {
+                      "type": "integer"
+                    },
+                    "carousel_display_order": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "product_id",
+                    "product_name",
+                    "hsn_code",
+                    "product_imageUrl",
+                    "image_es",
+                    "image_es_mobweb",
+                    "benefits",
+                    "sure_points",
+                    "product_category_id",
+                    "small_description",
+                    "big_description",
+                    "is_veg",
+                    "is_customizable",
+                    "is_customizable_group",
+                    "rating",
+                    "count_of_rating",
+                    "is_available",
+                    "is_active",
+                    "is_back_calculate_tax",
+                    "tax_category",
+                    "price",
+                    "eatsure_exclusive_savings",
+                    "store_id",
+                    "brand_id",
+                    "client_source_id",
+                    "offer_price",
+                    "details",
+                    "feature_tags",
+                    "preparation_time",
+                    "tags",
+                    "promo_tags",
+                    "ml_tags",
+                    "offer_tags",
+                    "is_featured",
+                    "brand_name",
+                    "brand_banner_image",
+                    "brand_logo_image",
+                    "brand_rectangle_logo",
+                    "brand_banner_image_es",
+                    "brand_banner_image_large",
+                    "sequence",
+                    "display_price",
+                    "product_code",
+                    "menu_specific_code",
+                    "is_switched_off",
+                    "switch_off_msg",
+                    "brand_display_name",
+                    "is_free_product",
+                    "is_variation",
+                    "is_advance_order",
+                    "is_crosslisted",
+                    "images",
+                    "price_without_tax",
+                    "tax_amount",
+                    "is_default",
+                    "image",
+                    "sequence_id",
+                    "carousel_display_order"
+                  ]
+                }
+              },
+              "position": {
+                "type": "integer"
+              },
+              "is_category_open": {
+                "type": "boolean"
+              },
+              "required_surepoints": {
+                "type": "integer"
+              },
+              "category_title": {
+                "type": "string"
+              },
+              "sub_title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "category_id",
+              "min_threshold",
+              "max_threshold",
+              "user_category_type",
+              "min_selection",
+              "max_selection",
+              "tags",
+              "title",
+              "header_title",
+              "header_subtitle",
+              "products",
+              "position",
+              "is_category_open",
+              "required_surepoints",
+              "category_title",
+              "sub_title"
+            ]
+          }
+        }
+      },
+      "required": [
+        "unlocked_title",
+        "locked_title",
+        "unlocked_description",
+        "locked_description",
+        "secondary_description",
+        "order_place_title",
+        "order_place_subtitle",
+        "brand_listing_position",
+        "product_listing_position",
+        "nudge",
+        "tooltip",
+        "categories"
+      ]
+    }
+  },
+  "required": [
+    "free_products"
+  ]
+}

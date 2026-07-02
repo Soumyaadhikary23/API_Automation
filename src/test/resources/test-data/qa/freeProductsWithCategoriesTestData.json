@@ -34,6 +34,17 @@
       "expectedStatus": "failed",
       "expectedMessage": "Invalid store id",
       "expectedErrorCode": 400
+    },
+    {
+      "testName": "Free Products With Categories - Schema Validation",
+      "testType": "schemaValidation",
+      "brandId": 134,
+      "totalAmount": 1314,
+      "appVersion": "10408",
+      "storeId": 12339,
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200
     }
   ]
 }
