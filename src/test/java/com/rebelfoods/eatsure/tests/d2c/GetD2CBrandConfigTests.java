@@ -37,7 +37,7 @@ public class GetD2CBrandConfigTests extends BaseTest {
     @Severity(SeverityLevel.CRITICAL)
     public void testGetD2CBrandConfigWithMissingName(GetD2CBrandConfigTestData testData) {
         
-        Response response = GetD2CBrandConfigAPI.get(testData.getName(), testData.getClientOs(), testData.getAppVersion(), testData.getDeviceId());
+        Response response = GetD2CBrandConfigAPI.getWithoutName(testData.getClientOs(), testData.getAppVersion(), testData.getDeviceId());
 
           VerifyGetD2CBrandConfigResponse.assertThat(response)
           .statusCodeIs(testData.getExpectedStatusCode())
