@@ -17,7 +17,7 @@ public class FreeProductsWithCategoriesAPI {
 
         return given()
         .spec(SpecFactory.getForThanos().build())
-        .basePath(ApiConfigFactory.getConfig().v1())
+        .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().store())
         .queryParam("store_id", storeId)
         .queryParam("brand_id", brandId)
         .queryParam("total_amount", totalAmount)

@@ -57,6 +57,9 @@ public interface ApiConfig extends Config {
     @Key("customer")
     String customer();
 
+    @Key("store")
+    String store();
+
     @Key("GENERATE_OTP")
     String generateOtp();
 
