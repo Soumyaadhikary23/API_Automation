@@ -29,4 +29,21 @@ public class FreeProductsWithCategoriesTests {
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
     }
+
+    @Test(description = "Verify Free Products With Categories API returns HTTP 400 error response for missing store id in api parameters", dataProvider = "missingStoreIdFreeProductsWithCategoriesData", dataProviderClass = FreeProductsWithCategoriesDataProvider.class, groups = {"freeProductsWithCategoriesTests"}) 
+
+    public void testFreeProductsWithCategoriesWithoutStoreId(FreeProductsWithCategoriesTestData testData) {
+        
+        Response response = FreeProductsWithCategoriesAPI.getWithoutStoreId(testData.getBrandId(), testData.getTotalAmount(), testData.getDeviceId(), testData.getClientOs(), testData.getAppVersion());
+
+          VerifyFreeProductsWithCategoriesResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .validateStatus(testData.getExpectedStatus())
+          .validateMessage(testData.getExpectedMessage())
+          .validateErrorCode(testData.getExpectedErrorCode())
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
+    }
 }

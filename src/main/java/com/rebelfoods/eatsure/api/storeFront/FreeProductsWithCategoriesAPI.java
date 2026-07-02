@@ -36,4 +36,26 @@ public class FreeProductsWithCategoriesAPI {
         .response();
     }
 
+    public static Response getWithoutStoreId(String brandId, Integer totalAmount, String deviceId, String clientOs, String appVersion) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().store())
+        .queryParam("brand_id", brandId)
+        .queryParam("total_amount", totalAmount)
+        .queryParam("app_version", appVersion)
+        .queryParam("device_id",deviceId)
+        .queryParam("client_os",clientOs)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().freeProductsWithCategories())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
+
 }

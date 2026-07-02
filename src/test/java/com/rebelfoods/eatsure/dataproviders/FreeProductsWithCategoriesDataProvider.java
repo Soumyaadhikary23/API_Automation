@@ -35,6 +35,11 @@ public class FreeProductsWithCategoriesDataProvider {
         return filterByTestType("mustHave");
     }
 
+     @DataProvider(name = "missingStoreIdFreeProductsWithCategoriesData")
+    public static Object[][] getMissingStoreIdData() {
+        return filterByTestType("missingStoreId");
+    }
+
      private static Object[][] filterByTestType(String testType) {
         FreeProductsWithCategoriesTestDataWrapper wrapper = loadFreeProductsWithCategoriesTestData();
         return wrapper.getTestData().stream()

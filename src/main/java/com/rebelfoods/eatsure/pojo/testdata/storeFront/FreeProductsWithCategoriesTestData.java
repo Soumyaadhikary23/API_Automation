@@ -34,4 +34,14 @@ public class FreeProductsWithCategoriesTestData {
 
     @JsonProperty("expectedStatusCode")
     private Integer expectedStatusCode;
+    
+    @JsonProperty("expectedStatus")
+    private String expectedStatus;
+    
+    @JsonProperty("expectedMessage")
+    private String expectedMessage;
+    
+    @JsonProperty("expectedErrorCode")
+    private Integer expectedErrorCode;
 }
+

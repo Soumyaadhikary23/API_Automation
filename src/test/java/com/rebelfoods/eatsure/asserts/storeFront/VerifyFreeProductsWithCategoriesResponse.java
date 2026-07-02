@@ -14,4 +14,33 @@ public class VerifyFreeProductsWithCategoriesResponse extends VerifyResponse<Ver
         return new VerifyFreeProductsWithCategoriesResponse(response);
     }
 
+    @Step("Validate status is: {expectedStatus}")
+    public VerifyFreeProductsWithCategoriesResponse validateStatus(String expectedStatus) {
+        String actualStatus = response.jsonPath().getString("status");
+        softAssertions.assertThat(actualStatus)
+                .describedAs("status")
+                .isEqualTo(expectedStatus);
+
+        return this;
+    }
+    
+    @Step("Validate message is: {expectedMessage}")
+    public VerifyFreeProductsWithCategoriesResponse validateMessage(String expectedMessage) {
+        String actualMessage = response.jsonPath().getString("message");
+        softAssertions.assertThat(actualMessage)
+                .describedAs("message")
+                .contains(expectedMessage);
+
+        return this;
+    }
+
+    @Step("Validate error_code is: {expectedErrorCode}")
+    public VerifyFreeProductsWithCategoriesResponse validateErrorCode(Integer expectedErrorCode) {
+        Integer actualErrorCode = response.jsonPath().getInt("error_code");
+        softAssertions.assertThat(actualErrorCode)
+                .describedAs("error_code")
+                .isEqualTo(expectedErrorCode);
+
+        return this;
+    }
 }
