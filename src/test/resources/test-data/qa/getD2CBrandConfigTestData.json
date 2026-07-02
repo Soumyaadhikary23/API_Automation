@@ -1,0 +1,67 @@
+{
+  "testData": [
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Behrouz - Android",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Behrouz - iOS",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_ios",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Ovenstory - Android",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "ovenstory_android",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Valid Request - Ovenstory - iOS",
+      "testType": "mustHave",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "ovenstory_ios",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Get D2C Brand Config - Negative - Missing Name in Headers",
+      "testType": "missingName",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Something went wrong!!"
+    },
+    {
+      "testName": "Get D2C Brand Config - Negative - Missing Client OS in Headers",
+      "testType": "missingClientOs",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "expectedStatusCode": 400,
+      "expectedMessage": "Something went wrong!!"
+    },
+    {
+      "testName": "Get D2C Brand Config - Schema Validation - Behrouz - Android",
+      "testType": "schemaValidation",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 200
+    }
+  ]
+}

@@ -68,4 +68,7 @@ public interface ApiConfig extends Config {
     
     @Key("GET_ALL_ADDRESSES")
     String getAllAddresses();
+
+    @Key("GET_D2C_BRAND_CONFIG")
+    String getD2CBrandConfig();
 }

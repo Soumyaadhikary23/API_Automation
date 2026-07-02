@@ -1,0 +1,991 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated Schema",
+  "type": "object",
+  "properties": {
+    "brand": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "logoUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "hostname": {
+          "type": "string"
+        },
+        "favIconUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "footerLogoUrl": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "logoUrl",
+        "hostname",
+        "favIconUrl",
+        "description",
+        "footerLogoUrl"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "ios": {
+              "type": "string",
+              "format": "uri"
+            },
+            "android": {
+              "type": "string",
+              "format": "uri"
+            },
+            "twitter": {
+              "type": "string",
+              "format": "uri"
+            },
+            "youtube": {
+              "type": "string",
+              "format": "uri"
+            },
+            "facebook": {
+              "type": "string",
+              "format": "uri"
+            },
+            "instagram": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "ios",
+            "android",
+            "twitter",
+            "youtube",
+            "facebook",
+            "instagram"
+          ]
+        },
+        "footer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sequence": {
+                "type": "integer"
+              },
+              "linkCollectionList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "heading": {
+                      "type": "string"
+                    },
+                    "sequence": {
+                      "type": "integer"
+                    },
+                    "collectionList": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "linkUrl": {
+                            "type": "string"
+                          },
+                          "linkText": {
+                            "type": "string"
+                          },
+                          "linkType": {
+                            "type": "string"
+                          },
+                          "sequence": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "linkUrl",
+                          "linkText",
+                          "linkType",
+                          "sequence"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "heading",
+                    "sequence",
+                    "collectionList"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "sequence",
+              "linkCollectionList"
+            ]
+          }
+        },
+        "brandId": {
+          "type": "integer"
+        },
+        "logoUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "clientOs": {
+          "type": "string"
+        },
+        "telephone": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "parentBrand": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "brandId": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "name",
+            "brandId"
+          ]
+        },
+        "clientSource": {
+          "type": "integer"
+        },
+        "searchBrands": {
+          "type": "string"
+        },
+        "legacyBrandId": {
+          "type": "integer"
+        },
+        "defaultStoreId": {
+          "type": "integer"
+        },
+        "homepageMetadata": {
+          "type": "object",
+          "properties": {
+            "mobile": {
+              "type": "object",
+              "properties": {
+                "sliderData": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string"
+                      },
+                      "banner_image": {
+                        "type": "string",
+                        "format": "uri"
+                      }
+                    },
+                    "required": [
+                      "text",
+                      "banner_image"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "sliderData"
+              ]
+            },
+            "desktop": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "banner_image": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "required": [
+                "heading",
+                "banner_image"
+              ]
+            }
+          },
+          "required": [
+            "mobile",
+            "desktop"
+          ]
+        },
+        "rebelPlusBrandId": {
+          "type": "integer"
+        },
+        "instructionPlaceholderText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "email",
+        "links",
+        "footer",
+        "brandId",
+        "logoUrl",
+        "clientOs",
+        "telephone",
+        "description",
+        "parentBrand",
+        "clientSource",
+        "searchBrands",
+        "legacyBrandId",
+        "defaultStoreId",
+        "homepageMetadata",
+        "rebelPlusBrandId",
+        "instructionPlaceholderText"
+      ]
+    },
+    "theme": {
+      "type": "object",
+      "properties": {
+        "fonts": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "fontFace": {
+              "type": "string"
+            },
+            "familyUrl": {
+              "type": "string",
+              "format": "uri"
+            },
+            "fontSizes": {
+              "type": "object",
+              "properties": {
+                "h1": {
+                  "type": "string"
+                },
+                "h2": {
+                  "type": "string"
+                },
+                "h3": {
+                  "type": "string"
+                },
+                "h4": {
+                  "type": "string"
+                },
+                "h5": {
+                  "type": "string"
+                },
+                "h6": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "h1",
+                "h2",
+                "h3",
+                "h4",
+                "h5",
+                "h6"
+              ]
+            },
+            "fontWeight": {
+              "type": "object",
+              "properties": {
+                "fontBold": {
+                  "type": "string"
+                },
+                "fontLight": {
+                  "type": "string"
+                },
+                "fontRegular": {
+                  "type": "string"
+                },
+                "fontSemibold": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fontBold",
+                "fontLight",
+                "fontRegular",
+                "fontSemibold"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "fontFace",
+            "familyUrl",
+            "fontSizes",
+            "fontWeight"
+          ]
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "btnCTA": {
+              "type": "object",
+              "properties": {
+                "primary": {
+                  "type": "object",
+                  "properties": {
+                    "bgColor": {
+                      "type": "string"
+                    },
+                    "textColor": {
+                      "type": "string"
+                    },
+                    "borderColor": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "textColor",
+                    "borderColor"
+                  ]
+                },
+                "secondary": {
+                  "type": "object",
+                  "properties": {
+                    "bgColor": {
+                      "type": "string"
+                    },
+                    "textColor": {
+                      "type": "string"
+                    },
+                    "borderColor": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "textColor",
+                    "borderColor"
+                  ]
+                },
+                "tertiary_cta": {
+                  "type": "object",
+                  "properties": {
+                    "bgColor": {
+                      "type": "string"
+                    },
+                    "textColor": {
+                      "type": "string"
+                    },
+                    "borderColor": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "textColor",
+                    "borderColor"
+                  ]
+                },
+                "primaryDeactive": {
+                  "type": "object",
+                  "properties": {
+                    "bgColor": {
+                      "type": "string"
+                    },
+                    "textColor": {
+                      "type": "string"
+                    },
+                    "borderColor": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "textColor",
+                    "borderColor"
+                  ]
+                },
+                "secondaryDeactive": {
+                  "type": "object",
+                  "properties": {
+                    "bgColor": {
+                      "type": "string"
+                    },
+                    "textColor": {
+                      "type": "string"
+                    },
+                    "borderColor": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "bgColor",
+                    "textColor",
+                    "borderColor"
+                  ]
+                }
+              },
+              "required": [
+                "primary",
+                "secondary",
+                "tertiary_cta",
+                "primaryDeactive",
+                "secondaryDeactive"
+              ]
+            },
+            "global": {
+              "type": "object",
+              "properties": {
+                "links": {
+                  "type": "string"
+                },
+                "cart_bg": {
+                  "type": "string"
+                },
+                "bgPrimary": {
+                  "type": "string"
+                },
+                "iconColor": {
+                  "type": "string"
+                },
+                "titleText": {
+                  "type": "string"
+                },
+                "primaryText": {
+                  "type": "string"
+                },
+                "cart_bg_text": {
+                  "type": "string"
+                },
+                "tertiaryText": {
+                  "type": "string"
+                },
+                "secondaryText": {
+                  "type": "string"
+                },
+                "separator_primary": {
+                  "type": "string"
+                },
+                "separator_tertiary": {
+                  "type": "string"
+                },
+                "separator_secondary": {
+                  "type": "string"
+                },
+                "floating_dialog_text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "links",
+                "cart_bg",
+                "bgPrimary",
+                "iconColor",
+                "titleText",
+                "primaryText",
+                "cart_bg_text",
+                "tertiaryText",
+                "secondaryText",
+                "separator_primary",
+                "separator_tertiary",
+                "separator_secondary",
+                "floating_dialog_text"
+              ]
+            },
+            "add_btn": {
+              "type": "object",
+              "properties": {
+                "bgColor": {
+                  "type": "string"
+                },
+                "iconColor": {
+                  "type": "string"
+                },
+                "textColor": {
+                  "type": "string"
+                },
+                "borderColor": {
+                  "type": "string"
+                },
+                "bgSecondColor": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bgColor",
+                "iconColor",
+                "textColor",
+                "borderColor",
+                "bgSecondColor"
+              ]
+            },
+            "NavModes": {
+              "type": "object",
+              "properties": {
+                "bgColor": {
+                  "type": "string"
+                },
+                "textColor": {
+                  "type": "string"
+                },
+                "btnBgColor": {
+                  "type": "string"
+                },
+                "borderColor": {
+                  "type": "string"
+                },
+                "textColorSecondary": {
+                  "type": "string"
+                },
+                "borderColorSecondary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bgColor",
+                "textColor",
+                "btnBgColor",
+                "borderColor",
+                "textColorSecondary",
+                "borderColorSecondary"
+              ]
+            },
+            "card_info": {
+              "type": "object",
+              "properties": {
+                "card_bg": {
+                  "type": "string"
+                },
+                "titleText": {
+                  "type": "string"
+                },
+                "card_border": {
+                  "type": "string"
+                },
+                "primaryText": {
+                  "type": "string"
+                },
+                "tertiaryText": {
+                  "type": "string"
+                },
+                "secondaryText": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "card_bg",
+                "titleText",
+                "card_border",
+                "primaryText",
+                "tertiaryText",
+                "secondaryText"
+              ]
+            },
+            "brandColors": {
+              "type": "object",
+              "properties": {
+                "senary": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "string"
+                },
+                "quinary": {
+                  "type": "string"
+                },
+                "tertiary": {
+                  "type": "string"
+                },
+                "secondary": {
+                  "type": "string"
+                },
+                "quaternary": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "senary",
+                "primary",
+                "quinary",
+                "tertiary",
+                "secondary",
+                "quaternary"
+              ]
+            },
+            "notification": {
+              "type": "object",
+              "properties": {
+                "bgPrimary": {
+                  "type": "string"
+                },
+                "titleText": {
+                  "type": "string"
+                },
+                "primaryText": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "bgPrimary",
+                "titleText",
+                "primaryText"
+              ]
+            }
+          },
+          "required": [
+            "btnCTA",
+            "global",
+            "add_btn",
+            "NavModes",
+            "card_info",
+            "brandColors",
+            "notification"
+          ]
+        },
+        "image_urls": {
+          "type": "object",
+          "properties": {
+            "camera": {
+              "type": "string"
+            },
+            "dine_in": {
+              "type": "string"
+            },
+            "delivery": {
+              "type": "string"
+            },
+            "gps_icon": {
+              "type": "string"
+            },
+            "login_bg": {
+              "type": "string"
+            },
+            "signup_bg": {
+              "type": "string"
+            },
+            "verify_bg": {
+              "type": "string"
+            },
+            "share_icon": {
+              "type": "string"
+            },
+            "address_pin": {
+              "type": "string"
+            },
+            "bike_daytime": {
+              "type": "string",
+              "format": "uri"
+            },
+            "cart_dine_in": {
+              "type": "string"
+            },
+            "location_pin": {
+              "type": "string"
+            },
+            "cart_delivery": {
+              "type": "string"
+            },
+            "colored_cross": {
+              "type": "string"
+            },
+            "food_on_train": {
+              "type": "string"
+            },
+            "taxes_charges": {
+              "type": "string"
+            },
+            "tracking_home": {
+              "type": "string",
+              "format": "uri"
+            },
+            "quality_checks": {
+              "type": "string"
+            },
+            "tracking_store": {
+              "type": "string",
+              "format": "uri"
+            },
+            "location_circle": {
+              "type": "string"
+            },
+            "order_confirmed": {
+              "type": "string"
+            },
+            "order_delivered": {
+              "type": "string"
+            },
+            "rider_at_station": {
+              "type": "string"
+            },
+            "cart_food_on_train": {
+              "type": "string"
+            },
+            "tracking_store_map": {
+              "type": "string"
+            },
+            "cooking_in_progress": {
+              "type": "string"
+            },
+            "profile_placeholder": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "camera",
+            "dine_in",
+            "delivery",
+            "gps_icon",
+            "login_bg",
+            "signup_bg",
+            "verify_bg",
+            "share_icon",
+            "address_pin",
+            "bike_daytime",
+            "cart_dine_in",
+            "location_pin",
+            "cart_delivery",
+            "colored_cross",
+            "food_on_train",
+            "taxes_charges",
+            "tracking_home",
+            "quality_checks",
+            "tracking_store",
+            "location_circle",
+            "order_confirmed",
+            "order_delivered",
+            "rider_at_station",
+            "cart_food_on_train",
+            "tracking_store_map",
+            "cooking_in_progress",
+            "profile_placeholder"
+          ]
+        },
+        "pageWrapper": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "fonts",
+        "colors",
+        "image_urls",
+        "pageWrapper"
+      ]
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "food": {
+          "type": "object",
+          "properties": {
+            "Veg": {
+              "type": "string"
+            },
+            "Non Veg": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "Veg",
+            "Non Veg"
+          ]
+        },
+        "sort": {
+          "type": "object",
+          "properties": {
+            "Price": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "oneOf": [
+      {
+        "type": "object",
+        "required": ["ASC"],
+        "properties": {
+          "ASC": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["DSC"],
+        "properties": {
+          "DSC": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+                  }
+                }
+              },
+              "required": [
+                "key",
+                "options"
+              ]
+            },
+            "Spice": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+    "oneOf": [
+      {
+        "type": "object",
+        "required": ["ASC"],
+        "properties": {
+          "ASC": {
+            "type": "string"
+          }
+        }
+      },
+      {
+        "type": "object",
+        "required": ["DSC"],
+        "properties": {
+          "DSC": {
+            "type": "string"
+          }
+        }
+      }
+    ]
+  }
+                }
+              },
+              "required": [
+                "key",
+                "options"
+              ]
+            }
+          },
+          "required": [
+            "Price",
+            "Spice"
+          ]
+        }
+      },
+      "required": [
+        "food",
+        "sort"
+      ]
+    },
+    "loyalty": {
+      "type": "object",
+      "properties": {
+        "surepoints": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "surepoints"
+      ]
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "eatsurance": {
+          "type": "integer"
+        },
+        "breadcrumbs": {
+          "type": "integer"
+        },
+        "locality_page": {
+          "type": "integer"
+        },
+        "slash_pricing": {
+          "type": "integer"
+        },
+        "help_and_support_enabled": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "eatsurance",
+        "breadcrumbs",
+        "locality_page",
+        "slash_pricing",
+        "help_and_support_enabled"
+      ]
+    },
+    "constants": {
+      "type": "object",
+      "properties": {
+        "GAId": {
+          "type": "string"
+        },
+        "GTMId": {
+          "type": "string"
+        },
+        "cleverTapId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "GAId",
+        "GTMId",
+        "cleverTapId"
+      ]
+    },
+    "brand_id": {
+      "type": "string"
+    },
+    "hostname": {
+      "type": "string"
+    },
+    "client_os": {
+      "type": "string"
+    },
+    "is_parent_brand": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "brand",
+    "metadata",
+    "theme",
+    "filters",
+    "loyalty",
+    "features",
+    "constants",
+    "brand_id",
+    "hostname",
+    "client_os",
+    "is_parent_brand"
+  ]
+}

@@ -6,7 +6,6 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
-import com.rebelfoods.eatsure.asserts.cart.VerifyCancellationPolicyResponse;
 
 @Slf4j
 public class VerifyGetAllAddressesResponse extends VerifyResponse<VerifyGetAllAddressesResponse> {
