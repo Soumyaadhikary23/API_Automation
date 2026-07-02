@@ -53,6 +53,15 @@
       "deviceId": "ac8690852763e9c5",
       "expectedStatusCode": 400,
       "expectedMessage": "Something went wrong!!"
+    },
+    {
+      "testName": "Get D2C Brand Config - Schema Validation - Behrouz - Android",
+      "testType": "schemaValidation",
+      "name": "config",
+      "appVersion": "10408",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "behrouz_android",
+      "expectedStatusCode": 200
     }
   ]
 }

@@ -62,4 +62,18 @@ public class GetD2CBrandConfigTests extends BaseTest {
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
     }
+
+    @Test(description = "Verify response schema for Get D2C Brand Config API", dataProvider = "schemaValidationGetD2CBrandConfigData", dataProviderClass = GetD2CBrandConfigDataProvider.class, groups = {"d2cRegression"})  
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGetD2CBrandConfigWithSchemaValidation(GetD2CBrandConfigTestData testData) {
+        
+        Response response = GetD2CBrandConfigAPI.get(testData.getName(), testData.getClientOs(), testData.getAppVersion(), testData.getDeviceId());
+
+          VerifyGetD2CBrandConfigResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .matchesSchema("schemas/get_d2c_brand_config_schema.json")
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+    }
 }

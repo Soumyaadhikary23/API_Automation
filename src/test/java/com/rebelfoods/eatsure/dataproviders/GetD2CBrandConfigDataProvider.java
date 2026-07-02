@@ -41,6 +41,11 @@ public class GetD2CBrandConfigDataProvider {
     public static Object[][] getMissingClientOsData() {
         return filterByTestType("missingClientOs");
     }
+
+    @DataProvider(name = "schemaValidationGetD2CBrandConfigData")
+    public static Object[][] getSchemaValidationData() {
+        return filterByTestType("schemaValidation");
+    }
     
      private static Object[][] filterByTestType(String testType) {
         GetD2CBrandConfigTestDataWrapper wrapper = loadGetD2CBrandConfigTestData();
