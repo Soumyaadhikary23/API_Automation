@@ -1,0 +1,15 @@
+{
+  "testData": [
+    {
+      "testName": "Free Products With Categories - Valid Request - Android",
+      "testType": "mustHave",
+      "brandId": 134,
+      "totalAmount": 1314,
+      "appVersion": "10408",
+      "storeId": 12339,
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200
+    }
+  ]
+}

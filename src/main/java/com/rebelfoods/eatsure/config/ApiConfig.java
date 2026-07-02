@@ -71,4 +71,8 @@ public interface ApiConfig extends Config {
 
     @Key("GET_D2C_BRAND_CONFIG")
     String getD2CBrandConfig();
+    
+    @Key("FREE_PRODUCTS_WITH_CATEGORIES")
+    String freeProductsWithCategories();
 }
+

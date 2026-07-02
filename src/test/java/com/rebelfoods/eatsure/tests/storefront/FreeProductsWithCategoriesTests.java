@@ -1,0 +1,32 @@
+package com.rebelfoods.eatsure.tests.storefront;
+
+import lombok.extern.slf4j.Slf4j;
+import io.qameta.allure.Feature;
+import io.restassured.response.Response;
+
+import org.testng.annotations.Test;
+
+import com.rebelfoods.eatsure.api.storefront.FreeProductsWithCategoriesAPI;
+import com.rebelfoods.eatsure.asserts.storefront.VerifyFreeProductsWithCategoriesResponse;
+import com.rebelfoods.eatsure.dataproviders.FreeProductsWithCategoriesDataProvider;
+import com.rebelfoods.eatsure.pojo.testdata.storefront.FreeProductsWithCategoriesTestData;
+
+@Feature("Free Products With Categories - API tests[/v4/store/free_products_with_categories.json]")
+@Slf4j
+@Test(groups = {"RegressionTest", "storeFrontRegression"})
+public class FreeProductsWithCategoriesTests {
+
+    @Test(description = "Verify Free Products With Categories API returns success response with correct data across platforms", dataProvider = "mustHaveFreeProductsWithCategoriesData", dataProviderClass = FreeProductsWithCategoriesDataProvider.class, groups = {"freeProductsWithCategoriesTests"}) 
+
+    public void testFreeProductsWithCategoriesAcrossPlatforms(FreeProductsWithCategoriesTestData testData) {
+        
+        Response response = FreeProductsWithCategoriesAPI.get(testData.getStoreId(), testData.getBrandId(), testData.getTotalAmount(), testData.getDeviceId(), testData.getClientOs(), testData.getAppVersion());
+
+          VerifyFreeProductsWithCategoriesResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
+    }
+}
