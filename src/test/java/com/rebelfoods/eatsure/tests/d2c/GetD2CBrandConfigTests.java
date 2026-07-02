@@ -47,4 +47,19 @@ public class GetD2CBrandConfigTests extends BaseTest {
 
           log.info("All validations completed successfully for {} platform", testData.getClientOs());  
     }
+    
+    @Test(description = "Verify Get D2C Brand Config API returns error response when client_os header is missing", dataProvider = "missingClientOsGetD2CBrandConfigData", dataProviderClass = GetD2CBrandConfigDataProvider.class, groups = {"d2cRegression"})  
+    @Severity(SeverityLevel.CRITICAL)
+    public void testGetD2CBrandConfigWithMissingClientOs(GetD2CBrandConfigTestData testData) {
+        
+        Response response = GetD2CBrandConfigAPI.getWithoutClientOs(testData.getName(), testData.getAppVersion(), testData.getDeviceId());
+
+          VerifyGetD2CBrandConfigResponse.assertThat(response)
+          .statusCodeIs(testData.getExpectedStatusCode())
+          .responseTimeIsLessThan(5000L)
+          .validateMessage(testData.getExpectedMessage())
+          .assertAll();
+
+          log.info("All validations completed successfully for {} platform", testData.getClientOs());  
+    }
 }
