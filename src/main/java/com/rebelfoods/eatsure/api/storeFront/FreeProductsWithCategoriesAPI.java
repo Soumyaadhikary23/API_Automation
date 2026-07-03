@@ -26,6 +26,7 @@ public class FreeProductsWithCategoriesAPI {
         .queryParam("app_version", appVersion)
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
+        .queryParam("long_range_enabled_virtual_stores", "")
         .log()
         .ifValidationFails()
         .when()
