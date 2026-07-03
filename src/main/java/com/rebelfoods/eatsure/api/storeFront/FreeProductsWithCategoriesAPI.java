@@ -1,5 +1,6 @@
 package com.rebelfoods.eatsure.api.storefront;
 
+import com.rebelfoods.eatsure.auth.TokenManager;
 import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 
@@ -24,6 +25,7 @@ public class FreeProductsWithCategoriesAPI {
         .queryParam("app_version", appVersion)
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
+        .header("darthvader", TokenManager.getToken(clientOs))
         .log()
         .ifValidationFails()
         .when()
@@ -46,6 +48,7 @@ public class FreeProductsWithCategoriesAPI {
         .queryParam("app_version", appVersion)
         .queryParam("device_id",deviceId)
         .queryParam("client_os",clientOs)
+        .header("darthvader", TokenManager.getToken(clientOs))
         .log()
         .ifValidationFails()
         .when()
