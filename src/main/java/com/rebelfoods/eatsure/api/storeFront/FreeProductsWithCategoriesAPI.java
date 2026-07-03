@@ -19,7 +19,7 @@ public class FreeProductsWithCategoriesAPI {
         return given()
         .spec(SpecFactory.getForThanos().build())
         .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().store())
-        .header("darthvader", TokenManager.getToken(clientOs))
+        .queryParam("darthvader", TokenManager.getToken(clientOs))
         .queryParam("store_id", storeId)
         .queryParam("Brand-Id", brandId)
         .queryParam("total_amount", totalAmount)
