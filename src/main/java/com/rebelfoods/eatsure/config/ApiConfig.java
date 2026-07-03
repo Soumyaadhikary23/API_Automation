@@ -57,6 +57,9 @@ public interface ApiConfig extends Config {
     @Key("customer")
     String customer();
 
+    @Key("store")
+    String store();
+
     @Key("GENERATE_OTP")
     String generateOtp();
 
@@ -71,4 +74,8 @@ public interface ApiConfig extends Config {
 
     @Key("GET_D2C_BRAND_CONFIG")
     String getD2CBrandConfig();
+    
+    @Key("FREE_PRODUCTS_WITH_CATEGORIES")
+    String freeProductsWithCategories();
 }
+
