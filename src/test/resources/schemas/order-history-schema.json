@@ -462,7 +462,7 @@
                       "type": "string"
                     },
                     "amount": {
-                      "type": "integer"
+                      "type": "number"
                     },
                     "sequence": {
                       "type": "integer"
@@ -2035,7 +2035,7 @@
                   "type": "string"
                 },
                 "amount": {
-                  "type": "integer"
+                  "type": "number"
                 },
                 "sequence": {
                   "type": "integer"
@@ -2141,7 +2141,6 @@
           "linked_rebel_plus_order_crn_list",
           "order_attributes",
           "savings_metadata",
-          "surge_charges",
           "delivery_notes",
           "savings_breakup",
           "packaging_charges",
