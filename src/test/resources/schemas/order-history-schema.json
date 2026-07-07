@@ -15,16 +15,16 @@
             "type": "null"
           },
           "delivered_time": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "out_for_delivery_time": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "cooked_time": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "router_done": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "uts_link_msg": {
             "type": "null"
@@ -735,7 +735,7 @@
             "format": "date-time"
           },
           "on_time_delivery": {
-            "type": "null"
+            "type": ["integer","null"]
           },
           "transaction_id": {
             "type": "null"
@@ -969,7 +969,7 @@
                         "type": "integer"
                       },
                       "order_line_discount": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "is_container_product": {
                         "type": "boolean"
@@ -1913,7 +1913,7 @@
             "type": "integer"
           },
           "coupon": {
-            "type": "null"
+            "type": ["object","null"]
           },
           "early_threshold": {
             "type": "integer"
