@@ -276,7 +276,7 @@
                     "type": "string"
                   },
                   "rainIntensity": {
-                    "type": "integer"
+                    "type": "number"
                   },
                   "additionalCharges": {
                     "type": "object",
@@ -321,7 +321,6 @@
                       }
                     },
                     "required": [
-                      "platform",
                       "packaging"
                     ]
                   }
