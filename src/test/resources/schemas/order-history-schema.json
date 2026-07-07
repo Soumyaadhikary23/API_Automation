@@ -607,7 +607,7 @@
             "type": "string"
           },
           "comments": {
-            "type": "string"
+            "type": ["string", "null"]
           },
           "order_source": {
             "type": "string"
@@ -738,7 +738,7 @@
             "type": ["integer","null"]
           },
           "transaction_id": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "tax": {
             "type": "array",
