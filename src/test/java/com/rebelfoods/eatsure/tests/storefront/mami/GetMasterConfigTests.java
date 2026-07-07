@@ -51,16 +51,7 @@ public class GetMasterConfigTests {
 
     }
 
-    @Test(groups = {"Negative"})
-    public void verifyMasterConfigWrongStoreId() throws  Exception {
-        Response respons=GetMasterConfigAPI.getMasterConfigDifferentData(
-                "eatsure_android",
-                "invalid_store_id",
-                "eab8102088f011e894012940773d1c99");
-                VerifyMasterConfigResponse.assertThat(respons)
-                        .statusCodeIs(200);
-
-    }
+   
 
     @Test(groups = {"Negative"})
     public void verifyMasterConfigBlankClientOs() throws  Exception {

@@ -66,10 +66,15 @@ public interface ApiConfig extends Config {
     @Key("GET_CUSTOMER_ALL_DETAILS")
     String getCustomerAllDetails();
 
+
+
     @Key("GET_MASTER_CONFIG")
     String getMasterConfig();
 
     @Key("GET_EATSURE_BRANDS_WITH_INFO")
     String getEatsureBrandsWithInfo();
+
+    @Key("v3_loyalty")
+    String v3_loyalty();
 
 }

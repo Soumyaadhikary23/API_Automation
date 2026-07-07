@@ -1,0 +1,388 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Loyalty Card API Schema",
+  "type": "object",
+  "required": [
+    "error_code",
+    "data"
+  ],
+  "properties": {
+    "error_code": {
+      "type": "integer"
+    },
+    "data": {
+      "type": "object",
+      "required": [
+        "loyalty_card_data",
+        "top_nav_ui_meta_data",
+        "loyalty_savings_copies",
+        "customer_migration_data"
+      ],
+      "properties": {
+        "loyalty_card_data": {
+          "type": "object",
+          "required": [
+            "card_type",
+            "benefits",
+            "title",
+            "cta_text",
+            "sub_title"
+          ],
+          "properties": {
+            "card_type": {
+              "type": "string"
+            },
+            "benefits": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "plan_id",
+                  "name",
+                  "description",
+                  "type",
+                  "display_order",
+                  "icon_url",
+                  "mov"
+                ],
+                "properties": {
+                  "plan_id": {
+                    "type": "integer"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "display_order": {
+                    "type": "integer"
+                  },
+                  "icon_url": {
+                    "type": "string"
+                  },
+                  "mov": {
+                    "type": "integer"
+                  }
+                }
+              }
+            },
+            "title": {
+              "type": "string"
+            },
+            "cta_text": {
+              "type": "string"
+            },
+            "sub_title": {
+              "type": "string"
+            },
+            "footer_bar": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "cta_text": {
+                  "type": "string"
+                },
+                "bg_gradient_color": {
+                  "type": "object",
+                  "properties": {
+                    "start_color": {
+                      "type": "string"
+                    },
+                    "end_color": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "block_title": {
+              "type": "string"
+            },
+            "card_meta_data": {
+              "type": "object",
+              "properties": {
+                "elite_icon_lottie": {
+                  "type": "string"
+                },
+                "top_bg_gradient_color": {
+                  "type": "object",
+                  "properties": {
+                    "start_color": {
+                      "type": "string"
+                    },
+                    "end_color": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "bottom_bg_gradient_color": {
+                  "type": "object",
+                  "properties": {
+                    "start_color": {
+                      "type": "string"
+                    },
+                    "end_color": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "benefits_tag_text": {
+              "type": "string"
+            },
+            "benefits_tag_gradient": {
+              "type": "object",
+              "properties": {
+                "start_color": {
+                  "type": "string"
+                },
+                "end_color": {
+                  "type": "string"
+                }
+              }
+            },
+            "loyalty_enhancement_cta_text": {
+              "type": "string"
+            },
+            "loyalty_enhancement_block_title": {
+              "type": "string"
+            },
+            "plan_data": {
+              "type": "object",
+              "properties": {
+                "loyalty_plan_id": {
+                  "type": "integer"
+                },
+                "plan_name": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "integer"
+                },
+                "ui_meta_data": {
+                  "type": "object",
+                  "properties": {
+                    "border_color": {
+                      "type": "string"
+                    },
+                    "free_dish_icon": {
+                      "type": "string"
+                    },
+                    "average_savings": {
+                      "type": "integer"
+                    },
+                    "bottom_gradient": {
+                      "type": "object",
+                      "properties": {
+                        "start_color": {
+                          "type": "string"
+                        },
+                        "end_color": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "elite_icon_lottie": {
+                      "type": "string"
+                    },
+                    "expiry_alert_color": {
+                      "type": "string"
+                    },
+                    "free_delivery_icon": {
+                      "type": "string"
+                    },
+                    "profile_description": {
+                      "type": "string"
+                    },
+                    "background_color_top": {
+                      "type": "string"
+                    },
+                    "free_dish_icon_silver": {
+                      "type": "string"
+                    },
+                    "expiry_alert_threshold": {
+                      "type": "integer"
+                    },
+                    "background_color_footer": {
+                      "type": "string"
+                    },
+                    "background_color_header": {
+                      "type": "string"
+                    },
+                    "free_delivery_icon_silver": {
+                      "type": "string"
+                    },
+                    "muting_threshold_for_savings": {
+                      "type": "integer"
+                    },
+                    "free_product_unlocked_description": {
+                      "type": "string"
+                    },
+                    "eligible_for_sure_pass_progress_bar_variant_data": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "sub_title": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "top_nav_ui_meta_data": {
+          "type": "object",
+          "properties": {
+            "bg_gradient_color": {
+              "type": "object",
+              "properties": {
+                "start_color": {
+                  "type": "string"
+                },
+                "end_color": {
+                  "type": "string"
+                }
+              }
+            },
+            "bg_texture": {
+              "type": "string"
+            },
+            "nav_button_image": {
+              "type": "string"
+            }
+          }
+        },
+        "loyalty_savings_copies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "sub_title": {
+                "type": "string"
+              },
+              "bg_color": {
+                "type": "string"
+              },
+              "border_color": {
+                "type": "string"
+              },
+              "icon_url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "customer_migration_data": {
+          "type": "object",
+          "properties": {
+            "surepoint_migration_stage": {
+              "type": "string"
+            },
+            "announce_date": {
+              "type": "string"
+            },
+            "sunset_date": {
+              "type": "string"
+            },
+            "migration_notice_viewed_date": {
+              "type": "string"
+            },
+            "days_between_notice_to_sunset": {
+              "type": "integer"
+            },
+            "loyalty_status": {
+              "type": "string"
+            },
+            "loyalty_expiry_date": {
+              "type": "string"
+            },
+            "completion_date": {
+              "type": "string"
+            },
+            "loyalty_savings": {
+              "type": "integer"
+            },
+            "loyalty_type": {
+              "type": "string"
+            },
+            "loyalty_renew_count": {
+              "type": "integer"
+            },
+            "total_days_since_loyalty_expired": {
+              "type": "integer"
+            },
+            "loyalty_extended_months": {
+              "type": "integer"
+            },
+            "order_count_with_membership": {
+              "type": "integer"
+            },
+            "nudge_type": {
+              "type": "string"
+            },
+            "surepoints_balance": {
+              "type": "integer"
+            },
+            "is_sp_migration_enabled": {
+              "type": "boolean"
+            },
+            "surepoint_snapshot_before_announcement": {
+              "type": "integer"
+            },
+            "announcement_date": {
+              "type": "string"
+            },
+            "total_days_since_seen": {
+              "type": "integer"
+            },
+            "total_days_to_sunset": {
+              "type": "integer"
+            },
+            "extended_months": {
+              "type": "integer"
+            },
+            "total_days_to_extension_activation": {
+              "type": "integer"
+            },
+            "membership_price": {
+              "type": "integer"
+            },
+            "membership_strike_price": {
+              "type": "integer"
+            },
+            "membership_period": {
+              "type": "integer"
+            },
+            "total_days_seen_to_sunset": {
+              "type": "integer"
+            },
+            "days_to_loyalty_expiry": {
+              "type": "integer"
+            },
+            "extension_offered_for_migration": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    }
+  }
+}

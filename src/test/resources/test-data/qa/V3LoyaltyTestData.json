@@ -1,0 +1,13 @@
+{
+  "testData": [
+    {
+      "testName": "Get v3 loyalty  - Valid Request - Android",
+      "testType": "mustHave",
+      "clientOs": "eatsure_android",
+      "storeId": "10629",
+      "expectedStatusCode": 200,
+      "expectedMessage": "SUCCESS"
+
+    }
+  ]
+}

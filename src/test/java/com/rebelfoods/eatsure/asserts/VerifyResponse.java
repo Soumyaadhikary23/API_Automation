@@ -6,8 +6,6 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import org.assertj.core.api.Assertions;
 import org.assertj.core.api.SoftAssertions;
 
-
-
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
@@ -36,6 +34,7 @@ public abstract class VerifyResponse<SELF_TYPE extends VerifyResponse<?>> {
         return selfType;
     }
 
+    @Step("Validate response schema")
     public SELF_TYPE matchesSchema(String fileClassPath) {
         softAssertions
                 .assertThat(response.then().body(matchesJsonSchemaInClasspath(fileClassPath)))
