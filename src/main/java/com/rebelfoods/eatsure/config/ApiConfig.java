@@ -63,18 +63,19 @@ public interface ApiConfig extends Config {
     @Key("VERIFY_OTP")
     String verifyOtp();
 
-    @Key("GET_CUSTOMER_ALL_DETAILS")
-    String getCustomerAllDetails();
-
-
-
-    @Key("GET_MASTER_CONFIG")
-    String getMasterConfig();
-
     @Key("GET_EATSURE_BRANDS_WITH_INFO")
     String getEatsureBrandsWithInfo();
 
     @Key("v3_loyalty")
     String v3_loyalty();
 
+
+    @Key("GET_ALL_ADDRESSES")
+    String getAllAddresses();
+
+    @Key("GET_D2C_BRAND_CONFIG")
+    String getD2CBrandConfig();
+
+    @Key("FREE_PRODUCTS_WITH_CATEGORIES")
+    String freeProductsWithCategories();
 }
