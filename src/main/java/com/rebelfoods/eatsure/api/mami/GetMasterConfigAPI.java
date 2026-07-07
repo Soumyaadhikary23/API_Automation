@@ -9,7 +9,7 @@ import static io.restassured.RestAssured.given;
 
 public final class GetMasterConfigAPI {
 
-    public GetMasterConfigAPI(){
+    private GetMasterConfigAPI(){
 
     }
     public static Response get(String clientOs,String storeId,String anakin) {
@@ -41,7 +41,8 @@ public final class GetMasterConfigAPI {
                 .queryParam("client_os", ClientOS)
                 .queryParam("store_id", StoreId)
                 .queryParam("anakin", anakin)
-                .log().all()
+                .log()
+                .ifValidationFails()
                 .when()
                 .get(ApiConfigFactory.getConfig().getMasterConfig())
                 .then()

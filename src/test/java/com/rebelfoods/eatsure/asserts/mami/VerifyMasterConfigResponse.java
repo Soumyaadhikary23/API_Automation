@@ -19,11 +19,9 @@ public class VerifyMasterConfigResponse extends VerifyResponse<VerifyMasterConfi
 
     @Step("Validate response schema")
     public VerifyMasterConfigResponse validateSchema() {
-
-        response.then()
-                .assertThat()
-                .body(matchesJsonSchemaInClasspath("schemas/get-master-config-schema.json"));
-
+        softAssertions.assertThat(response.then().body(matchesJsonSchemaInClasspath("schemas/get-master-config-schema.json")))
+                .describedAs("Schema validation")
+                .isNotNull();
         return selfType;
     }
 

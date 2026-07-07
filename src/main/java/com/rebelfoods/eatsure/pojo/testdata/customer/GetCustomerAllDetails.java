@@ -9,10 +9,7 @@ import lombok.Data;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class GetCustomerAllDetails {
 
-
-
-
-@JsonProperty("testName")
+    @JsonProperty("testName")
     private String testName;
 
     @JsonProperty("testType")

@@ -25,11 +25,9 @@ public class VerifyGetCustomerAllDetails extends VerifyResponse<VerifyGetCustome
 
     @Step("Validate response schema")
     public VerifyGetCustomerAllDetails validateSchema() {
-
-        response.then()
-                .assertThat()
-                .body(matchesJsonSchemaInClasspath("schemas/customer-all-details.json"));
-
+        softAssertions.assertThat(response.then().body(matchesJsonSchemaInClasspath("schemas/customer-all-details.json")))
+                .describedAs("Schema validation")
+                .isNotNull();
         return selfType;
     }
      @Step("Validate code is: {expectedCode}")
