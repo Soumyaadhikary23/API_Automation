@@ -806,12 +806,10 @@
                   "type": "string"
                 },
                 "brand_banner_image": {
-                  "type": "string",
-                  "format": "uri"
+                  "type": ["string","null"]
                 },
                 "brand_logo": {
-                  "type": "string",
-                  "format": "uri"
+                  "type": ["string","null"]
                 },
                 "service_type": {
                   "type": "string"
@@ -865,10 +863,10 @@
                   "type": "null"
                 },
                 "business_entity_address": {
-                  "type": "string"
+                  "type": ["string","null"]
                 },
                 "business_entity_name": {
-                  "type": "string"
+                  "type": ["string","null"]
                 },
                 "used_wallet_amount": {
                   "type": "number"
