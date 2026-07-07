@@ -626,7 +626,7 @@
             "type": "null"
           },
           "gcm_id": {
-            "type": "null"
+            "type": ["string","null"]
           },
           "promised_time": {
             "type": "integer"
@@ -1433,7 +1433,6 @@
                 "brand_banner_image",
                 "brand_logo",
                 "service_type",
-                "is_partner",
                 "order_id",
                 "future_order_flag",
                 "order_date",
