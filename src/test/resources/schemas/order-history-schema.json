@@ -345,7 +345,6 @@
               "parent_order_crn",
               "isWinbackCustomer",
               "savingsMetadata",
-              "loyaltyFeeInvoiceNumber",
               "loyaltyPlanId",
               "is_multi_unit_delivery",
               "additionalData"
@@ -672,7 +671,7 @@
             "type": "integer"
           },
           "cart_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "price_with_tax": {
             "type": "number"
@@ -1078,10 +1077,6 @@
                       "is_variation_product",
                       "receipt_description",
                       "tax_category",
-                      "image",
-                      "preparation_time",
-                      "is_active",
-                      "is_back_calculate_tax",
                       "price",
                       "offer_price",
                       "product_item_type",
@@ -1110,16 +1105,10 @@
                       "actual_price",
                       "product_price",
                       "actual_price_with_tax",
-                      "service_type",
                       "cart_display_price",
                       "tax",
                       "order_line_sequence_id",
-                      "child_customization_groups",
-                      "cart_total_display_price",
-                      "offer_tags",
-                      "sure_points_applied_value",
-                      "es_exclusive_savings",
-                      "price_without_es_exclusive_savings"
+                      "child_customization_groups"
                     ]
                   }
                 },
