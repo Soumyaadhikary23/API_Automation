@@ -533,31 +533,31 @@
             "type": "object",
             "properties": {
               "coupon_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "sure_points_applied_value": {
-                "type": "integer"
+                "type": "number"
               },
               "combo_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "es_exclusive_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "total_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "free_product_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "bxgy_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "delivery_savings": {
-                "type": "integer"
+                "type": "number"
               },
               "total_es_exclusive_savings": {
-                "type": "integer"
+                "type": "number"
               }
             },
             "required": [
@@ -573,16 +573,16 @@
             ]
           },
           "packaging_charges": {
-            "type": "integer"
+            "type": "number"
           },
           "packaging_charges_tax": {
             "type": "number"
           },
           "platform_fee": {
-            "type": "integer"
+            "type": "number"
           },
           "loyalty_fee": {
-            "type": "integer"
+            "type": "number"
           },
           "order_crn": {
             "type": "integer"
@@ -648,25 +648,25 @@
             "type": "string"
           },
           "service_fee": {
-            "type": "integer"
+            "type": "number"
           },
           "tax_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "total_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "delivery_charges": {
-            "type": "integer"
+            "type": "number"
           },
           "actual_delivery_charges": {
-            "type": "integer"
+            "type": "number"
           },
           "payable_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "net_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "cart_amount": {
             "type": "number"
@@ -681,19 +681,19 @@
             "type": "string"
           },
           "driver_tip_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "due_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "round_off": {
-            "type": "integer"
+            "type": "number"
           },
           "gross_amount": {
             "type": "number"
           },
           "change_value": {
-            "type": "integer"
+            "type": "number"
           },
           "client_source_id": {
             "type": "integer"
@@ -718,7 +718,7 @@
             "type": "string"
           },
           "transaction_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "odc_id": {
             "type": "null"
@@ -875,7 +875,7 @@
                   "type": "string"
                 },
                 "used_wallet_amount": {
-                  "type": "integer"
+                  "type": "number"
                 },
                 "brand_wallet_used": {
                   "type": "integer"
@@ -947,7 +947,7 @@
                         "type": "integer"
                       },
                       "cust_discount_amount": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "product_type": {
                         "type": "string"
@@ -1010,7 +1010,7 @@
                         "type": "string"
                       },
                       "cart_display_price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "tax": {
                         "type": "array",
@@ -1048,7 +1048,7 @@
                         }
                       },
                       "cart_total_display_price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "offer_tags": {
                         "type": "array",
@@ -1057,13 +1057,13 @@
                         }
                       },
                       "sure_points_applied_value": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "es_exclusive_savings": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "price_without_es_exclusive_savings": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "customer_id": {
                         "type": "null"
@@ -1428,7 +1428,7 @@
                   "type": "number"
                 },
                 "service_charges": {
-                  "type": "integer"
+                  "type": "number"
                 }
               },
               "required": [
@@ -1770,13 +1770,13 @@
             ]
           },
           "discount_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "total_product_count": {
             "type": "integer"
           },
           "used_wallet_amount": {
-            "type": "integer"
+            "type": "number"
           },
           "brand_wallet_used": {
             "type": "integer"
@@ -1989,7 +1989,7 @@
             ]
           },
           "sure_points_value": {
-            "type": "integer"
+            "type": "number"
           },
           "order_benefits": {
             "type": "array",
