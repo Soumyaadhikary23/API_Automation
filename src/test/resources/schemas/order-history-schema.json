@@ -80,7 +80,7 @@
                 "type": "boolean"
               },
               "parent_order_crn": {
-                "type": "integer"
+                "type": ["integer","null"]
               },
               "isWinbackCustomer": {
                 "type": "boolean"
