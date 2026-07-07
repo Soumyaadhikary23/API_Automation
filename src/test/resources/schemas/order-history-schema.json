@@ -2061,7 +2061,7 @@
               "type": "object",
               "properties": {
                 "parent_order_crn": {
-                  "type": "integer"
+                  "type": ["integer","null"]
                 },
                 "paid_by": {
                   "type": "string"
