@@ -196,7 +196,7 @@
                           "type": "string"
                         },
                         "amount": {
-                          "type": "integer"
+                          "type": "number"
                         },
                         "sequence": {
                           "type": "integer"
@@ -523,7 +523,7 @@
           "surge_charges": {
             "type": "array",
             "items": {
-              "type": "object"
+              "type": "object", "null"
             }
           },
           "delivery_notes": {
