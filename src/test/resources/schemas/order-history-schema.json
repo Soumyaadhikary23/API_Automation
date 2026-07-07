@@ -327,8 +327,6 @@
                   }
                 },
                 "required": [
-                  "rainCategory",
-                  "rainIntensity",
                   "additionalCharges"
                 ]
               }
