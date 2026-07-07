@@ -1843,7 +1843,7 @@
                 "type": "string"
               },
               "phone_number": {
-                "type": "string"
+                "type": ["string", "null"]
               },
               "recipient_name": {
                 "type": "string"
@@ -1941,7 +1941,7 @@
                 "format": "email"
               },
               "phone_number": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "name": {
                 "type": "string"
