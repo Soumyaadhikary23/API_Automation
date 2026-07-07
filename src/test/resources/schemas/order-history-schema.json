@@ -215,7 +215,7 @@
                           "properties": {}
                         },
                         "strike_through_amount": {
-                          "type": "integer"
+                          "type": "number"
                         }
                       },
                       "required": [
@@ -478,7 +478,7 @@
                       "properties": {}
                     },
                     "strike_through_amount": {
-                      "type": "integer"
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -2040,7 +2040,7 @@
                   "properties": {}
                 },
                 "strike_through_amount": {
-                  "type": "integer"
+                  "type": "number"
                 }
               },
               "required": [
