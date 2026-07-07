@@ -327,8 +327,6 @@
                   }
                 },
                 "required": [
-                  "loyaltyFee",
-                  "platformName",
                   "rainCategory",
                   "rainIntensity",
                   "additionalCharges"
