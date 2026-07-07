@@ -15,4 +15,25 @@ public class VerifyOrderHistoryResponse extends VerifyResponse<VerifyOrderHistor
         return new VerifyOrderHistoryResponse(response);
     }
 
+    @Step("Validate message is: {expectedMessage}")
+    public VerifyOrderHistoryResponse validateMessage(String expectedMessage) {
+
+        String actualMessage = response.jsonPath().getString("message");
+        softAssertions.assertThat(actualMessage)
+        .describedAs("message")
+        .isEqualTo(expectedMessage);
+        
+        return this;
+    }
+
+    @Step("Validate errorCode is: {expectedErrorCode}")
+    public VerifyOrderHistoryResponse validateErrorCode(Integer expectedErrorCode) {
+
+        Integer actualErrorCode = response.jsonPath().getInt("errorCode");
+        softAssertions.assertThat(actualErrorCode)
+        .describedAs("errorCode")
+        .isEqualTo(expectedErrorCode);
+        
+        return this;
+    }
 }

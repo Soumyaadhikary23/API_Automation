@@ -36,4 +36,26 @@ public class OrderHistoryAPI {
         .extract()
         .response();
     }
+
+    public static Response getWithoutClientOs(String customerId, String appVersion, String deviceId, String clientOs, String brandId) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v4())
+        .queryParam("customer_id", customerId)
+        .queryParam("darthvader", TokenManager.getToken(clientOs))
+        .queryParam("app_version", appVersion)
+        .queryParam("device_id", deviceId)
+        .queryParam("brand_id", brandId)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().orderHistory())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
 }

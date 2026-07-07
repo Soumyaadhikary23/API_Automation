@@ -32,6 +32,11 @@ public class OrderHistoryTestData {
 
     @JsonProperty("expectedStatusCode")
     private int expectedStatusCode;
-    
+
+    @JsonProperty("expectedMessage")
+    private String expectedMessage;
+
+    @JsonProperty("expectedErrorCode")
+    private int expectedErrorCode;
     
 }

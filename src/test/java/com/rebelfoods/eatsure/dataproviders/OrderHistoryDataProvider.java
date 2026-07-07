@@ -29,9 +29,14 @@ public class OrderHistoryDataProvider {
         }
     }
 
-     @DataProvider(name = "mustHaveOrderHistoryData")
+    @DataProvider(name = "mustHaveOrderHistoryData")
     public static Object[][] getMustHaveData() {
         return filterByTestType("mustHave");
+    }
+
+    @DataProvider(name = "missingClientOsOrderHistoryData")
+    public static Object[][] getMissingClientOsData() {
+        return filterByTestType("missingClientOs");
     }
     
     private static Object[][] filterByTestType(String testType) {
