@@ -138,13 +138,13 @@
                                 }
                               },
                               "cartDisplayPrice": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "couponOfferPrice": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "cartTotalDisplayPrice": {
-                                "type": "integer"
+                                "type": "number"
                               },
                               "surePointsAppliedValue": {
                                 "type": "integer"
@@ -403,13 +403,13 @@
                             }
                           },
                           "cartDisplayPrice": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "couponOfferPrice": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "cartTotalDisplayPrice": {
-                            "type": "integer"
+                            "type": "number"
                           },
                           "surePointsAppliedValue": {
                             "type": "integer"
@@ -900,7 +900,7 @@
                         "type": "string"
                       },
                       "hsn_code": {
-                        "type": "null"
+                        "type": ["string", "null"]
                       },
                       "tax_category": {
                         "type": "integer"
@@ -919,10 +919,10 @@
                         "type": "integer"
                       },
                       "price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "offer_price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "product_item_type": {
                         "type": "string"
@@ -988,7 +988,7 @@
                         "type": "number"
                       },
                       "price_without_tax_customization": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "gross_amount_with_customization": {
                         "type": "number"
@@ -1000,10 +1000,10 @@
                         "type": "number"
                       },
                       "actual_price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "product_price": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "actual_price_with_tax": {
                         "type": "number"
