@@ -15,7 +15,7 @@ import com.rebelfoods.eatsure.pojo.testdata.ordering.OrderHistoryTestData;
 @Test(groups = {"RegressionTest", "orderingRegression"})
 public class OrderHistoryTests {
 
-    @Test(description = "Verify Order History API returns success response for customer having past orders", dataProvider = "mustHaveOrderHistoryData", dataProviderClass = OrderHistoryDataProvider.class, groups = {"orderHistoryTests"}) 
+    @Test(description = "Verify Order History API returns success response across platforms for customer having past orders", dataProvider = "mustHaveOrderHistoryData", dataProviderClass = OrderHistoryDataProvider.class, groups = {"orderHistoryTests"}) 
 
     public void testOrderHistoryForCustomerWithPastOrders(OrderHistoryTestData testData) {
 
@@ -24,6 +24,7 @@ public class OrderHistoryTests {
         VerifyOrderHistoryResponse.assertThat(response)
         .statusCodeIs(testData.getExpectedStatusCode())
         .responseTimeIsLessThan(5000L)
+        .matchesSchema("schemas/order-history-schema.json")
         .assertAll();
 
         log.info("All validations completed successfully for {} platform", testData.getClientOs()); 
