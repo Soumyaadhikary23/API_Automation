@@ -335,7 +335,6 @@
               "isPriorityOrder",
               "deliveryChargeInvoiceNumber",
               "surePointsBalance",
-              "isBulkOrder",
               "isLoyaltyMember",
               "parent_order_crn",
               "isWinbackCustomer",
