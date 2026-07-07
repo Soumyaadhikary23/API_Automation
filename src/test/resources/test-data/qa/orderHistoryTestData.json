@@ -27,6 +27,7 @@
       "brandId": 134,
       "appVersion": "10395",
       "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
       "expectedStatusCode": 401,
       "expectedMessage": "Invalid/Missing auth token/client os",
       "expectedErrorCode": 401
