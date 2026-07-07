@@ -523,7 +523,7 @@
           "surge_charges": {
             "type": "array",
             "items": {
-              "type": "object", "null"
+              "type": ["object", "null"]
             }
           },
           "delivery_notes": {
