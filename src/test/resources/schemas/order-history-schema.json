@@ -1072,7 +1072,6 @@
                       }
                     },
                     "required": [
-                      "product_id",
                       "name",
                       "is_variation_product",
                       "receipt_description",
