@@ -2,7 +2,6 @@ package com.rebelfoods.eatsure.dataproviders;
 
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
 import com.rebelfoods.eatsure.pojo.testdata.ordering.OrderHistoryTestDataWrapper;
-import com.rebelfoods.eatsure.pojo.testdata.storefront.GetEatsureBrandsWithInfoTestDataWrapper;
 import com.fasterxml.jackson.databind.ObjectMapper; 
 
 import lombok.extern.slf4j.Slf4j;

@@ -1,0 +1,44 @@
+package com.rebelfoods.eatsure.dataproviders;
+
+import com.rebelfoods.eatsure.config.factory.ConfigFactory;
+import com.rebelfoods.eatsure.pojo.testdata.mami.StorefrontTestDataWrapper;
+import com.rebelfoods.eatsure.pojo.testdata.ordering.OrderHistoryTestDataWrapper;
+
+import org.testng.annotations.DataProvider;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+public class StorefrontDataProvider {
+
+    private static StorefrontTestDataWrapper loadStorefrontTestData() {
+
+        String environment = ConfigFactory.getConfig().environment();
+        String filePath = System.getProperty("user.dir") + "/src/test/resources/test-data/" + environment + "/storefrontTestData.json";
+
+         System.out.println("File path: " + filePath);
+
+         ObjectMapper mapper = new ObjectMapper();
+        try {
+            return mapper.readValue(new File(filePath), StorefrontTestDataWrapper.class);
+        } catch (Exception e) {
+            log.error("Failed to load test data from: {}", filePath, e);
+            throw new RuntimeException("Failed to load test data", e);
+        }
+    }
+
+    @DataProvider(name = "mustHaveStorefrontData")
+    public static Object[][] getMustHaveData() {
+        return filterByTestType("mustHave");
+    }
+
+    private static Object[][] filterByTestType(String testType) {
+        StorefrontTestDataWrapper testData = loadStorefrontTestData();
+        return testData.getTestData().stream()
+                .filter(testDataItem -> testDataItem.getTestType().equals(testType))
+                .map(testDataItem -> new Object[]{testDataItem})
+                .toArray(Object[][]::new);
+    }
+}

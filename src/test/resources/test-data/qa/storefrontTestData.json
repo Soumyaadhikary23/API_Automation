@@ -1,0 +1,26 @@
+{
+  "testData": [
+    {
+      "testName": "Storefront - Valid Request - Android",
+      "testType": "mustHave",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    },
+    {
+      "testName": "Storefront - Valid Request - iOS",
+      "testType": "mustHave",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_ios",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    }
+  ]
+}
