@@ -1802,7 +1802,7 @@
                 "type": "string"
               },
               "city_name": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "street_or_locality": {
                 "type": "string"
@@ -1829,7 +1829,7 @@
                 "type": "null"
               },
               "state_name": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "delivery_instruction": {
                 "type": "null"
