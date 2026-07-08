@@ -36,7 +36,7 @@
                 "type": "integer"
               },
               "brand_id": {
-                "type": "integer"
+               "type": ["integer", "string"]
               },
               "client_os": {
                 "type": "string"
@@ -126,11 +126,7 @@
                           "show": {
                             "type": "boolean"
                           }
-                        },
-                        "required": [
-                          "type",
-                          "show"
-                        ]
+                        }
                       }
                     }
                   },
@@ -209,7 +205,7 @@
                       "type": "string"
                     },
                     "brand_id": {
-                      "type": "integer"
+                      "type": ["integer", "string"]
                     }
                   }
                 }
@@ -226,15 +222,11 @@
               "store_id",
               "brand_id",
               "client_os",
-              "ui_meta_data",
               "section_type",
               "type",
               "page_type",
               "is_active",
-              "content_type",
-              "render_data",
-              "store_slug",
-              "city_slug"
+              "render_data"
             ]
           }
         }
