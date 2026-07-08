@@ -291,7 +291,7 @@
                             "type": "number"
                           },
                           "taxPercentage": {
-                            "type": "integer"
+                            "type": ["integer", "string"]
                           }
                         },
                         "required": [
