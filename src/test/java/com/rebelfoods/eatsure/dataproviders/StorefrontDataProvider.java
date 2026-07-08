@@ -49,6 +49,11 @@ public class StorefrontDataProvider {
         return filterByTestType("missingClientOs");
     }
 
+    @DataProvider(name = "invalidStoreIdStorefrontData")
+    public static Object[][] getInvalidStoreIdData() {
+        return filterByTestType("invalidStoreId");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         StorefrontTestDataWrapper testData = loadStorefrontTestData();
         return testData.getTestData().stream()

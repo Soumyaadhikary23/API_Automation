@@ -75,5 +75,21 @@ public class StorefrontTests {
 
         log.info("Storefront API negative validation completed successfully"); 
     }
+    
+    @Test(description = "Verify Storefront API returns correct response with empty data when store id is invalid", groups = {"storefrontTests", "mamiRegression"}, dataProvider = "invalidStoreIdStorefrontData", dataProviderClass = StorefrontDataProvider.class) 
+    public void testStorefrontWithInvalidStoreId(StorefrontTestData testData) {
+       
+         Response response = StorefrontAPI.get(testData.getBrandId(), testData.getStoreId(), testData.getDeviceId(), testData.getClientOs());
+
+        VerifyStorefrontResponse.assertThat(response)
+        .statusCodeIs(testData.getExpectedStatusCode())
+        .responseTimeIsLessThan(5000L)
+        .validateCode(testData.getExpectedCode())
+        .validateMessage(testData.getExpectedMessage())
+        .validatePageSections(testData.getExpectedPageSections())
+        .assertAll();
+
+        log.info("Storefront API negative validation completed successfully"); 
+    }
 
 }

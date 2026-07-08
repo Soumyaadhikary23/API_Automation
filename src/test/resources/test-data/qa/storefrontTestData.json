@@ -51,6 +51,18 @@
       "expectedStatusCode": 200,
       "expectedCode": 1105,
       "expectedMessage": "Invalid Client Os!"
+    },
+    {
+      "testName": "Storefront - Negative - Invalid Store ID",
+      "testType": "invalidStoreId",
+      "brandId": "134",
+      "storeId": "12339000",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK",
+      "expectedPageSections": []
     }
   ]
 }

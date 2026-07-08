@@ -1,5 +1,7 @@
 package com.rebelfoods.eatsure.pojo.testdata.mami;
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
@@ -32,4 +34,7 @@ public class StorefrontTestData {
 
     @JsonProperty("expectedMessage")
     private String expectedMessage;
+
+    @JsonProperty("expectedPageSections")
+    private List<String> expectedPageSections;
 }
