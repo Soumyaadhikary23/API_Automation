@@ -1067,7 +1067,6 @@
                       "name",
                       "is_variation_product",
                       "receipt_description",
-                      "tax_category",
                       "price",
                       "offer_price",
                       "product_item_type",
@@ -1268,8 +1267,7 @@
                           }
                         },
                         "required": [
-                          "value",
-                          "tax_category"
+                          "value"
                         ]
                       }
                     },
@@ -1615,8 +1613,7 @@
                     }
                   },
                   "required": [
-                    "value",
-                    "tax_category"
+                    "value"
                   ]
                 }
               },
