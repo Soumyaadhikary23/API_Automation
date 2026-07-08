@@ -78,14 +78,11 @@ public interface ApiConfig extends Config {
 
     @Key("GET_D2C_BRAND_CONFIG")
     String getD2CBrandConfig();
-
+    
     @Key("FREE_PRODUCTS_WITH_CATEGORIES")
     String freeProductsWithCategories();
 
-    @Key("GET_MASTER_CONFIG")
-    String getMasterConfig();
-
-    @Key("GET_CUSTOMER_ALL_DETAILS")
-    String getCustomerAllDetails();
-
+    @Key("ORDER_HISTORY")
+    String orderHistory();
 }
+
