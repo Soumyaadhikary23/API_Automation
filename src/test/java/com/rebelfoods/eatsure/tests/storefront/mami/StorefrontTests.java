@@ -12,7 +12,7 @@ import com.rebelfoods.eatsure.pojo.testdata.mami.StorefrontTestData;
 
 @Feature("Storefront - API tests[/v4/mami/storefront.json]")
 @Slf4j
-@Test(groups = {"RegressionTest", "storefrontRegression"})
+@Test(groups = {"RegressionTest", "storeFrontRegression", "mamiRegression"})
 public class StorefrontTests {
 
     @Test(description = "Verify Storefront API returns success response across all platforms", groups = {"storefrontTests", "mamiRegression"}, dataProvider = "mustHaveStorefrontData", dataProviderClass = StorefrontDataProvider.class) 
