@@ -34,6 +34,16 @@ public class StorefrontDataProvider {
         return filterByTestType("mustHave");
     }
 
+    @DataProvider(name = "missingStoreIdStorefrontData")
+    public static Object[][] getMissingStoreIdData() {
+        return filterByTestType("missingStoreId");
+    }
+
+    @DataProvider(name = "missingBrandIdStorefrontData")
+    public static Object[][] getMissingBrandIdData() {
+        return filterByTestType("missingBrandId");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         StorefrontTestDataWrapper testData = loadStorefrontTestData();
         return testData.getTestData().stream()

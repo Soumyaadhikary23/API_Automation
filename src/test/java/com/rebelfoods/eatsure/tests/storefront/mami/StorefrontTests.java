@@ -24,11 +24,41 @@ public class StorefrontTests {
         .statusCodeIs(testData.getExpectedStatusCode())
         .responseTimeIsLessThan(5000L)
         .matchesSchema("schemas/storefront-schema.json")
-        .validateCode(testData.getExpectedStatusCode())
+        .validateCode(testData.getExpectedCode())
         .validateMessage(testData.getExpectedMessage())
         .assertAll();
 
         log.info("Storefront API validations completed successfully for {} platform", testData.getClientOs()); 
+    }
+
+    @Test(description = "Verify Storefront API returns error response when store id is missing in API params", groups = {"storefrontTests", "mamiRegression"}, dataProvider = "missingStoreIdStorefrontData", dataProviderClass = StorefrontDataProvider.class) 
+    public void testStorefrontWithMissingStoreId(StorefrontTestData testData) {
+       
+         Response response = StorefrontAPI.getWithoutStoreId(testData.getBrandId(), testData.getDeviceId(), testData.getClientOs());
+
+        VerifyStorefrontResponse.assertThat(response)
+        .statusCodeIs(testData.getExpectedStatusCode())
+        .responseTimeIsLessThan(5000L)
+        .validateCode(testData.getExpectedCode())
+        .validateMessage(testData.getExpectedMessage())
+        .assertAll();
+
+        log.info("Storefront API negative validation completed successfully"); 
+    }
+
+    @Test(description = "Verify Storefront API returns error response when brand id is missing in API params", groups = {"storefrontTests", "mamiRegression"}, dataProvider = "missingBrandIdStorefrontData", dataProviderClass = StorefrontDataProvider.class) 
+    public void testStorefrontWithMissingBrandId(StorefrontTestData testData) {
+       
+         Response response = StorefrontAPI.getWithoutBrandId(testData.getStoreId(), testData.getDeviceId(), testData.getClientOs());
+
+        VerifyStorefrontResponse.assertThat(response)
+        .statusCodeIs(testData.getExpectedStatusCode())
+        .responseTimeIsLessThan(5000L)
+        .validateCode(testData.getExpectedCode())
+        .validateMessage(testData.getExpectedMessage())
+        .assertAll();
+
+        log.info("Storefront API negative validation completed successfully"); 
     }
 
 }

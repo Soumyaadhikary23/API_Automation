@@ -34,4 +34,46 @@ public class StorefrontAPI {
         .response();
     }
 
+    public static Response getWithoutStoreId(String brandId, String deviceId, String clientOs) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().mami())
+        .queryParam("brand_id", brandId)
+        .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
+        .queryParam("device_id", deviceId)
+        .queryParam("client_os",clientOs)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().storefront())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
+
+    public static Response getWithoutBrandId(String storeId, String deviceId, String clientOs) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().mami())
+        .queryParam("store_id", storeId)
+        .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
+        .queryParam("device_id", deviceId)
+        .queryParam("client_os",clientOs)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().storefront())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
+
 }

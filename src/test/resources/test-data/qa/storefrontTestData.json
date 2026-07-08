@@ -21,6 +21,26 @@
       "expectedStatusCode": 200,
       "expectedCode": 0,
       "expectedMessage": "OK"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Store ID",
+      "testType": "missingStoreId",
+      "brandId": "134",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 1109,
+      "expectedMessage": "Invalid Store Id!"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Brand ID",
+      "testType": "missingBrandId",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 1108,
+      "expectedMessage": "Invalid Brand Id!"
     }
   ]
 }
