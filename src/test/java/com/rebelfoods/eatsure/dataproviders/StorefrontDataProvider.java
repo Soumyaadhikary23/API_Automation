@@ -44,6 +44,11 @@ public class StorefrontDataProvider {
         return filterByTestType("missingBrandId");
     }
 
+    @DataProvider(name = "missingClientOsStorefrontData")
+    public static Object[][] getMissingClientOsData() {
+        return filterByTestType("missingClientOs");
+    }
+
     private static Object[][] filterByTestType(String testType) {
         StorefrontTestDataWrapper testData = loadStorefrontTestData();
         return testData.getTestData().stream()

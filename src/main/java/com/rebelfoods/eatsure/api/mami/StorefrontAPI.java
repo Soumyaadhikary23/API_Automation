@@ -76,4 +76,25 @@ public class StorefrontAPI {
         .response();
     }
 
+    public static Response getWithoutClientOs(String storeId, String brandId, String deviceId) {
+
+        return given()
+        .spec(SpecFactory.getForThanos().build())
+        .basePath(ApiConfigFactory.getConfig().v4() + ApiConfigFactory.getConfig().mami())
+        .queryParam("store_id", storeId)
+        .queryParam("brand_id", brandId)
+        .queryParam("anakin", ApiConfigFactory.getConfig().anakin())
+        .queryParam("device_id", deviceId)
+        .log()
+        .ifValidationFails()
+        .when()
+        .get(ApiConfigFactory.getConfig().storefront())
+        .then()
+        .log()
+        .ifError()
+        .spec(SpecFactory.getResponseSpec().build())
+        .extract()
+        .response();
+    }
+
 }

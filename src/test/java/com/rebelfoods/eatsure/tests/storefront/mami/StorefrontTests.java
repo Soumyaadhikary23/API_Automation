@@ -61,4 +61,19 @@ public class StorefrontTests {
         log.info("Storefront API negative validation completed successfully"); 
     }
 
+    @Test(description = "Verify Storefront API returns error response when client os is missing in API params", groups = {"storefrontTests", "mamiRegression"}, dataProvider = "missingClientOsStorefrontData", dataProviderClass = StorefrontDataProvider.class) 
+    public void testStorefrontWithMissingClientOs(StorefrontTestData testData) {
+       
+         Response response = StorefrontAPI.getWithoutClientOs(testData.getBrandId(), testData.getStoreId(), testData.getDeviceId());
+
+        VerifyStorefrontResponse.assertThat(response)
+        .statusCodeIs(testData.getExpectedStatusCode())
+        .responseTimeIsLessThan(5000L)
+        .validateCode(testData.getExpectedCode())
+        .validateMessage(testData.getExpectedMessage())
+        .assertAll();
+
+        log.info("Storefront API negative validation completed successfully"); 
+    }
+
 }

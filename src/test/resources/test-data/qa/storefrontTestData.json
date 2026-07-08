@@ -40,7 +40,17 @@
       "clientOs": "eatsure_android",
       "expectedStatusCode": 200,
       "expectedCode": 1108,
-      "expectedMessage": "Invalid Brand Id!"
+      "expectedMessage": "Invalid  Brand Id!"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Client OS",
+      "testType": "missingClientOs",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "expectedStatusCode": 200,
+      "expectedCode": 1105,
+      "expectedMessage": "Invalid Client Os!"
     }
   ]
 }
