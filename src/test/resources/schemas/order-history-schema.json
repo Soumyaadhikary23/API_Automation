@@ -1532,13 +1532,13 @@
                 "type": "integer"
               },
               "global_store_id": {
-                "type": "null"
+                "type": ["string","null"]
               },
               "fssai_no": {
-                "type": "null"
+                "type": ["string","null"]
               },
               "fssai_valid_upto": {
-                "type": "null"
+                "type": ["string","null"]
               },
               "city_name": {
                 "type": ["string","null"]
