@@ -45,10 +45,10 @@
                 "type": "integer"
               },
               "ui_meta_data": {
-                "type": "object",
+                "type": ["object", "null"],
                 "properties": {
                   "header": {
-                    "type": "object",
+                    "type": ["object", "null"],
                     "properties": {
                       "header_text": {
                         "type": "object",
@@ -60,13 +60,13 @@
                     ]
                   },
                   "grid": {
-                    "type": "object",
+                    "type": ["object", "null"],
                     "properties": {
                       "max_rows": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "max_columns": {
-                        "type": "integer"
+                        "type": "number"
                       },
                       "matrix": {
                         "type": "string"
@@ -80,15 +80,7 @@
                       "min_tile_count_for_design_change": {
                         "type": "integer"
                       }
-                    },
-                    "required": [
-                      "max_rows",
-                      "max_columns",
-                      "matrix",
-                      "matrix_id",
-                      "total_tile_count",
-                      "min_tile_count_for_design_change"
-                    ]
+                    }
                   },
                   "card_meta_data": {
                     "type": "object",
@@ -140,22 +132,10 @@
                           "show"
                         ]
                       }
-                    },
-                    "required": [
-                      "background_image_url",
-                      "background_color",
-                      "open",
-                      "start_colour",
-                      "end_colour",
-                      "type",
-                      "card_size",
-                      "is_animation",
-                      "animation_url",
-                      "coachmark_metadata"
-                    ]
+                    }
                   },
                   "call_to_action": {
-                    "type": "object",
+                    "type": ["object", "null"],
                     "properties": {
                       "type": {
                         "type": "string"
@@ -176,27 +156,12 @@
                       "web_deeplink": {
                         "type": "string"
                       }
-                    },
-                    "required": [
-                      "type",
-                      "open",
-                      "call_to_action_text",
-                      "is_cta",
-                      "app_deeplink",
-                      "web_deeplink"
-                    ]
+                    }
                   },
                   "card_type": {
                     "type": "string"
                   }
-                },
-                "required": [
-                  "header",
-                  "grid",
-                  "card_meta_data",
-                  "call_to_action",
-                  "card_type"
-                ]
+                }
               },
               "section_type": {
                 "type": "integer"
@@ -211,10 +176,10 @@
                 "type": "integer"
               },
               "content_type": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "render_data": {
-                "type": "array",
+                "type": ["array","object"],
                 "items": {
                   "type": "object",
                   "properties": {
@@ -246,18 +211,7 @@
                     "brand_id": {
                       "type": "integer"
                     }
-                  },
-                  "required": [
-                    "id",
-                    "image",
-                    "name",
-                    "sequence",
-                    "app_deeplink",
-                    "web_deeplink",
-                    "discount_info",
-                    "brand_name",
-                    "brand_id"
-                  ]
+                  }
                 }
               },
               "store_slug": {
@@ -268,12 +222,10 @@
               }
             },
             "required": [
-              "id",
               "name",
               "store_id",
               "brand_id",
               "client_os",
-              "sequence",
               "ui_meta_data",
               "section_type",
               "type",
