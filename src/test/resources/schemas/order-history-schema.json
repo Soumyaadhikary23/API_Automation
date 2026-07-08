@@ -1541,16 +1541,16 @@
                 "type": "null"
               },
               "city_name": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "state": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "postal_code": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "state_code": {
-                "type": "string"
+                "type": ["string","null"]
               },
               "latitude": {
                 "type": "number"
