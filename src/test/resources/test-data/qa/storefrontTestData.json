@@ -1,0 +1,68 @@
+{
+  "testData": [
+    {
+      "testName": "Storefront - Valid Request - Android",
+      "testType": "mustHave",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    },
+    {
+      "testName": "Storefront - Valid Request - iOS",
+      "testType": "mustHave",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_ios",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Store ID",
+      "testType": "missingStoreId",
+      "brandId": "134",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 1109,
+      "expectedMessage": "Invalid Store Id!"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Brand ID",
+      "testType": "missingBrandId",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 1108,
+      "expectedMessage": "Invalid  Brand Id!"
+    },
+    {
+      "testName": "Storefront - Negative - Missing Client OS",
+      "testType": "missingClientOs",
+      "brandId": "134",
+      "storeId": "12339",
+      "deviceId": "ac8690852763e9c5",
+      "expectedStatusCode": 200,
+      "expectedCode": 1105,
+      "expectedMessage": "Invalid Client Os!"
+    },
+    {
+      "testName": "Storefront - Negative - Invalid Store ID",
+      "testType": "invalidStoreId",
+      "brandId": "134",
+      "storeId": "12339000",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200,
+      "expectedCode": 0,
+      "expectedMessage": "OK",
+      "expectedPageSections": []
+    }
+  ]
+}

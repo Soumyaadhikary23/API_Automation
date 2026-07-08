@@ -80,5 +80,8 @@ public interface ApiConfig extends Config {
 
     @Key("ORDER_HISTORY")
     String orderHistory();
+
+    @Key("STOREFRONT")
+    String storefront();
 }
 
