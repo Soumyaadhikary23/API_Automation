@@ -1,0 +1,36 @@
+{
+  "testData": [
+    {
+      "testName": "Order History - Valid Request - Customer with order history - Android",
+      "testType": "mustHave",
+      "customerId": "10024328",
+      "brandId": 134,
+      "appVersion": "10395",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Order History - Valid Request - Customer with order history - iOS",
+      "testType": "mustHave",
+      "customerId": "10024328",
+      "brandId": 134,
+      "appVersion": "10395",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_ios",
+      "expectedStatusCode": 200
+    },
+    {
+      "testName": "Order History - Negative - Missing Client OS",
+      "testType": "missingClientOs",
+      "customerId": "10024328",
+      "brandId": 134,
+      "appVersion": "10395",
+      "deviceId": "ac8690852763e9c5",
+      "clientOs": "eatsure_android",
+      "expectedStatusCode": 401,
+      "expectedMessage": "Invalid/Missing auth token/client os",
+      "expectedErrorCode": 401
+    }
+]
+}

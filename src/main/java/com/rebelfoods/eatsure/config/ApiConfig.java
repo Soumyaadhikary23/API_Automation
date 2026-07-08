@@ -77,5 +77,8 @@ public interface ApiConfig extends Config {
     
     @Key("FREE_PRODUCTS_WITH_CATEGORIES")
     String freeProductsWithCategories();
+
+    @Key("ORDER_HISTORY")
+    String orderHistory();
 }
 
