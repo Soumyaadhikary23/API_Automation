@@ -84,5 +84,8 @@ public interface ApiConfig extends Config {
 
     @Key("ORDER_HISTORY")
     String orderHistory();
+
+    @Key("GET_MASTER_CONFIG")
+    String getMasterConfig();
 }
 
