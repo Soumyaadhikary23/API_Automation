@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Generated Schema",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "integer"
+    },
+    "message": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "total_pages": {
+          "type": "integer"
+        },
+        "total_records": {
+          "type": "integer"
+        },
+        "end_of_sections": {
+          "type": "boolean"
+        },
+        "page_sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "store_id": {
+                "type": "integer"
+              },
+              "brand_id": {
+               "type": ["integer", "string"]
+              },
+              "client_os": {
+                "type": "string"
+              },
+              "sequence": {
+                "type": "integer"
+              },
+              "ui_meta_data": {
+                "type": ["object", "null"],
+                "properties": {
+                  "header": {
+                    "type": ["object", "null"],
+                    "properties": {
+                      "header_text": {
+                        "type": "object",
+                        "properties": {}
+                      }
+                    },
+                    "required": [
+                      "header_text"
+                    ]
+                  },
+                  "grid": {
+                    "type": ["object", "null"],
+                    "properties": {
+                      "max_rows": {
+                        "type": "number"
+                      },
+                      "max_columns": {
+                        "type": "number"
+                      },
+                      "matrix": {
+                        "type": "string"
+                      },
+                      "matrix_id": {
+                        "type": "integer"
+                      },
+                      "total_tile_count": {
+                        "type": "integer"
+                      },
+                      "min_tile_count_for_design_change": {
+                        "type": "integer"
+                      }
+                    }
+                  },
+                  "card_meta_data": {
+                    "type": "object",
+                    "properties": {
+                      "background_image_url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "desktop_background_image_url": {
+                        "type": "null"
+                      },
+                      "background_color": {
+                        "type": "string"
+                      },
+                      "open": {
+                        "type": "string"
+                      },
+                      "start_colour": {
+                        "type": "string"
+                      },
+                      "end_colour": {
+                        "type": "string"
+                      },
+                      "type": {
+                        "type": "string"
+                      },
+                      "card_size": {
+                        "type": "string"
+                      },
+                      "is_animation": {
+                        "type": "boolean"
+                      },
+                      "animation_url": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "coachmark_metadata": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "show": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "call_to_action": {
+                    "type": ["object", "null"],
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "open": {
+                        "type": "string"
+                      },
+                      "call_to_action_text": {
+                        "type": "object",
+                        "properties": {}
+                      },
+                      "is_cta": {
+                        "type": "boolean"
+                      },
+                      "app_deeplink": {
+                        "type": "string"
+                      },
+                      "web_deeplink": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "card_type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "section_type": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "page_type": {
+                "type": "string"
+              },
+              "is_active": {
+                "type": "integer"
+              },
+              "content_type": {
+                "type": ["string","null"]
+              },
+              "render_data": {
+                "type": ["array","object"],
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer"
+                    },
+                    "image": {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "sequence": {
+                      "type": "integer"
+                    },
+                    "app_deeplink": {
+                      "type": "string"
+                    },
+                    "web_deeplink": {
+                      "type": "string"
+                    },
+                    "discount_info": {
+                      "type": "string"
+                    },
+                    "brand_name": {
+                      "type": "string"
+                    },
+                    "brand_id": {
+                      "type": ["integer", "string"]
+                    }
+                  }
+                }
+              },
+              "store_slug": {
+                "type": "string"
+              },
+              "city_slug": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "store_id",
+              "brand_id",
+              "client_os",
+              "section_type",
+              "type",
+              "page_type",
+              "is_active",
+              "render_data"
+            ]
+          }
+        }
+      },
+      "required": [
+        "total_pages",
+        "total_records",
+        "end_of_sections",
+        "page_sections"
+      ]
+    },
+    "trace_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "data",
+    "trace_id"
+  ]
+}
