@@ -8,12 +8,12 @@ import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 
 import io.restassured.response.Response;
 
-public final class GetCustomerAllDetailsAPI {
+public class GetCustomerAllDetailsAPI {
 
     private GetCustomerAllDetailsAPI() {
     }
 
-    public static Response getCustomerAllDetails(String appVersion, String deviceId, String clientOs) {
+    public static Response get(String appVersion, String deviceId, String clientOs) {
         return given(SpecFactory.getForThanos().build())
                 .basePath(ApiConfigFactory.getConfig().v3() + ApiConfigFactory.getConfig().customer())
                 .queryParam("app_version", appVersion)
@@ -34,15 +34,10 @@ public final class GetCustomerAllDetailsAPI {
                 .response();
     }
 
-    public static Response getCustomerAllDetailsWithCustomToken(
-            String appVersion,
-            String deviceId,
-            String clientOs,
-            String token) {
+    public static Response getWithCustomToken(String appVersion, String deviceId, String clientOs, String token) {
 
         return given(SpecFactory.getForThanos().build())
-                .basePath(ApiConfigFactory.getConfig().v3()
-                        + ApiConfigFactory.getConfig().customer())
+                .basePath(ApiConfigFactory.getConfig().v3() + ApiConfigFactory.getConfig().customer())
                 .queryParam("app_version", appVersion)
                 .queryParam("device_id", deviceId)
                 .queryParam("client_os", clientOs)
@@ -54,7 +49,8 @@ public final class GetCustomerAllDetailsAPI {
                 .when()
                 .get(ApiConfigFactory.getConfig().getCustomerAllDetails())
                 .then()
-                .log().all()
+                .log()
+                .all()
                 .extract()
                 .response();
     }

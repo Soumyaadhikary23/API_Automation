@@ -27,7 +27,7 @@ public class GetCustomerAllDetailsTests {
 
         log.info("=== Must-Have: {} ===", testData.getTestName());
 
-        Response response = GetCustomerAllDetailsAPI.getCustomerAllDetails(
+        Response response = GetCustomerAllDetailsAPI.get(
                 testData.getAppVersion(),
                 testData.getDeviceId(),
                 testData.getClientOs());
@@ -49,7 +49,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithInvalidToken() {
 
         Response response =
-                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -65,7 +65,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithBlankToken() {
 
         Response response =
-                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -79,7 +79,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithNullToken() {
 
         Response response =
-                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -93,7 +93,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithInvalidClientOs() {
 
         Response response =
-                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "windows",
@@ -109,7 +109,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithBlankClientOs() {
 
         Response response =
-                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "",
