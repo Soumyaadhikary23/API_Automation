@@ -88,10 +88,10 @@ public interface ApiConfig extends Config {
     @Key("STOREFRONT")
     String storefront();
 
-    @Key("GET_Master_Config")
+    @Key("GET_MASTER_CONFIG")
     String getMasterConfig();
 
-    @Key("Get_Customer_details")
+    @Key("GET_CUSTOMER_ALL_DETAILS")
     String getCustomerAllDetails();
 
 }

@@ -1,13 +1,8 @@
-git # Eatsure API Test Automation - Agentic IDE Guide
-
-## Purpose
+Eatsure API Test Automation - Agentic IDE Guide
+Purpose
 This guide enables AI-powered IDEs (like Windsurf, Cursor, GitHub Copilot) to automatically generate complete API test implementations from cURL commands for the Eatsure Platform. Follow this guide sequentially to ensure framework consistency.
 
----
-
-## Quick Reference: Framework File Locations
-
-```
+Quick Reference: Framework File Locations
 API Endpoints         → src/test/resources/api.properties
 Config Interface      → src/main/java/com/rebelfoods/eatsure/config/ApiConfig.java
 Request Entities      → src/main/java/com/rebelfoods/eatsure/entities/{module}/
@@ -16,149 +11,80 @@ API Classes           → src/main/java/com/rebelfoods/eatsure/api/{module}/
 Assertion Classes     → src/test/java/com/rebelfoods/eatsure/asserts/{module}/
 Test Classes          → src/test/java/com/rebelfoods/eatsure/tests/{module}/
 Test Data             → src/test/resources/test-data/{environment}/
-```
+Input Format: cURL Command
+Expected Input Example:
 
----
-
-## Input Format: cURL Command
-
-**Expected Input Example:**
-```bash
 curl --location 'https://eatsure.qa.faasos.io/storefront/get_store_data' \
 --header 'Content-Type: application/json' \
 --header 'client_os: eatsure_android' \
 --data '{
-    "lat": "12.9716",
-    "long": "77.5946",
-    "store_id": "STORE001"
+"lat": "12.9716",
+"long": "77.5946",
+"store_id": "STORE001"
 }'
-```
-
----
-
-## Step-by-Step Implementation Process
-
-### STEP 1: Parse cURL Command
-
+Step-by-Step Implementation Process
+STEP 1: Parse cURL Command
 Extract the following information:
 
-| Element | Extract From | Example |
-|---------|-------------|---------|
-| **HTTP Method** | curl method flag | `POST` (from `--location` or `-X POST`) |
-| **Base URL** | URL domain | `https://eatsure.qa.faasos.io` |
-| **Base Path** | URL path prefix | `/storefront` |
-| **Endpoint Path** | URL endpoint | `/get_store_data` |
-| **Headers** | `--header` flags | `Content-Type`, `token`, `uid` |
-| **Request Body** | `--data` flag | JSON payload |
-| **Authentication** | Presence of `token`/`uid` | Required if `token` header exists |
-| **Query Params** | URL query string | From `?param=value` |
-| **Path Params** | URL path variables | From `/resource/{id}` |
+Element	Extract From	Example
+HTTP Method	curl method flag	POST (from --location or -X POST)
+Base URL	URL domain	https://eatsure.qa.faasos.io
+Base Path	URL path prefix	/storefront
+Endpoint Path	URL endpoint	/get_store_data
+Headers	--header flags	Content-Type, token, uid
+Request Body	--data flag	JSON payload
+Authentication	Presence of token/uid	Required if token header exists
+Query Params	URL query string	From ?param=value
+Path Params	URL path variables	From /resource/{id}
+Action: Parse the cURL and store extracted data in a structured format.
 
-**Action**: Parse the cURL and store extracted data in a structured format.
+STEP 2: Determine Module Name
+Rules: 1. Extract module name from endpoint path 2. Use singular form (e.g., order not orders) 3. If endpoint has multiple segments, use the primary resource (e.g., /v2/grn/accept → module is grn)
 
----
+Example Mappings: - /storefront/get_store_data → Module: storeFront - /storefront/get_menu → Module: menu - /order/place_order → Module: order - /customer/get_profile → Module: customer
 
-### STEP 2: Determine Module Name
+Action: Determine moduleName = extracted from endpoint
 
-**Rules:**
-1. Extract module name from endpoint path
-2. Use singular form (e.g., `order` not `orders`)
-3. If endpoint has multiple segments, use the primary resource (e.g., `/v2/grn/accept` → module is `grn`)
+STEP 3: Add Endpoint to api.properties
+File: src/test/resources/api.properties
 
-**Example Mappings:**
-- `/storefront/get_store_data` → Module: `storeFront`
-- `/storefront/get_menu` → Module: `menu`
-- `/order/place_order` → Module: `order`
-- `/customer/get_profile` → Module: `customer`
+Rules: 1. Property name: lowercase with underscores 2. Value: endpoint path only (no base URL) 3. Use path parameter placeholders: {paramName}
 
-**Action**: Determine `moduleName` = extracted from endpoint
+Template:
 
----
-
-### STEP 3: Add Endpoint to `api.properties`
-
-**File**: `src/test/resources/api.properties`
-
-**Rules:**
-1. Property name: lowercase with underscores
-2. Value: endpoint path only (no base URL)
-3. Use path parameter placeholders: `{paramName}`
-
-**Template:**
-```properties
 {endpoint_name}={endpoint_path}
-```
+Example:
 
-**Example:**
-```properties
 get_store_data=/get_store_data
 get_menu=/get_menu
 place_order=/place_order
-```
+Action: 1. Read existing api.properties 2. Check if endpoint already exists 3. If not, append new property at the end 4. Preserve existing content
 
-**Action**: 
-1. Read existing `api.properties`
-2. Check if endpoint already exists
-3. If not, append new property at the end
-4. Preserve existing content
+STEP 4: Update ApiConfig.java
+File: src/main/java/com/rebelfoods/eatsure/config/ApiConfig.java
 
----
+Rules: 1. Method name: camelCase version of property name 2. Return type: Always String 3. Use @Key annotation with property name
 
-### STEP 4: Update `ApiConfig.java`
+Template:
 
-**File**: `src/main/java/com/rebelfoods/eatsure/config/ApiConfig.java`
-
-**Rules:**
-1. Method name: camelCase version of property name
-2. Return type: Always `String`
-3. Use `@Key` annotation with property name
-
-**Template:**
-```java
 @Key("{property_name}")
 String {methodName}();
-```
+Example:
 
-**Example:**
-```java
 @Key("get_store_data")
 String getStoreData();
 
 @Key("get_menu")
 String getMenu();
-```
+Action: 1. Read existing ApiConfig.java 2. Find the closing brace before the last } 3. Add new method before the closing brace 4. Maintain alphabetical order if possible
 
-**Action**:
-1. Read existing `ApiConfig.java`
-2. Find the closing brace before the last `}`
-3. Add new method before the closing brace
-4. Maintain alphabetical order if possible
+STEP 5: Create Request Entity POJOs
+File: src/main/java/com/rebelfoods/eatsure/entities/{module}/{RequestName}.java
 
----
+Rules: 1. Class name: PascalCase + Request suffix (e.g., CreateOrderRequest) 2. Always include these annotations: - @Data - @AllArgsConstructor - @NoArgsConstructor - @Builder(setterPrefix = "set") - @JsonInclude(JsonInclude.Include.NON_NULL) 3. Field annotations: - @JsonProperty("json_field_name") - Maps JSON fields - @PodamStringValue(strValue = "default_value") - For test data generation - @PodamCollection(nbrElements = X) - For collections 4. Field types: - Use wrapper types (Integer, Double, Boolean) - Use String for dates - Create nested objects for complex structures
 
-### STEP 5: Create Request Entity POJOs
+Template:
 
-**File**: `src/main/java/com/rebelfoods/eatsure/entities/{module}/{RequestName}.java`
-
-**Rules:**
-1. Class name: PascalCase + `Request` suffix (e.g., `CreateOrderRequest`)
-2. Always include these annotations:
-   - `@Data`
-   - `@AllArgsConstructor`
-   - `@NoArgsConstructor`
-   - `@Builder(setterPrefix = "set")`
-   - `@JsonInclude(JsonInclude.Include.NON_NULL)`
-3. Field annotations:
-   - `@JsonProperty("json_field_name")` - Maps JSON fields
-   - `@PodamStringValue(strValue = "default_value")` - For test data generation
-   - `@PodamCollection(nbrElements = X)` - For collections
-4. Field types:
-   - Use wrapper types (`Integer`, `Double`, `Boolean`)
-   - Use `String` for dates
-   - Create nested objects for complex structures
-
-**Template:**
-```java
 package com.rebelfoods.eatsure.entities.{module};
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -184,10 +110,8 @@ public class {RequestName} {
 
     // Repeat for all fields
 }
-```
+Example from cURL:
 
-**Example from cURL**:
-```java
 package com.rebelfoods.eatsure.entities.storeFront;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -219,16 +143,10 @@ public class GetStoreDataRequest {
     @JsonProperty("store_id")
     private String storeId;
 }
-```
+Action: 1. Create directory if not exists: src/main/java/com/rebelfoods/eatsure/entities/{module}/ 2. Parse JSON from cURL body 3. Create main request class 4. Create nested classes for complex objects (e.g., OrderItem, DeliveryAddress)
 
-**Action**:
-1. Create directory if not exists: `src/main/java/com/rebelfoods/eatsure/entities/{module}/`
-2. Parse JSON from cURL body
-3. Create main request class
-4. Create nested classes for complex objects (e.g., `OrderItem`, `DeliveryAddress`)
+Nested Object Example:
 
-**Nested Object Example**:
-```java
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -247,25 +165,13 @@ public class StoreLocation {
     @JsonProperty("city_name")
     private String cityName;
 }
-```
+STEP 6: Create Request Builder
+File: src/main/java/com/rebelfoods/eatsure/builders/{Module}RequestBuilder.java
 
----
+Rules: 1. Class name: {Module}RequestBuilder (e.g., OrderRequestBuilder) 2. Make class final with private constructor 3. Provide static factory methods: - getDefault() - Returns request with auto-generated data - getWithCustomData(...) - Returns request with specific data - getWithInvalidData() - For negative tests - getWithMissingFields() - For negative tests
 
-### STEP 6: Create Request Builder
+Template:
 
-**File**: `src/main/java/com/rebelfoods/eatsure/builders/{Module}RequestBuilder.java`
-
-**Rules:**
-1. Class name: `{Module}RequestBuilder` (e.g., `OrderRequestBuilder`)
-2. Make class `final` with private constructor
-3. Provide static factory methods:
-   - `getDefault()` - Returns request with auto-generated data
-   - `getWithCustomData(...)` - Returns request with specific data
-   - `getWithInvalidData()` - For negative tests
-   - `getWithMissingFields()` - For negative tests
-
-**Template:**
-```java
 package com.rebelfoods.eatsure.builders;
 
 import com.rebelfoods.eatsure.entities.{module}.{RequestName};
@@ -279,10 +185,10 @@ public final class {Module}RequestBuilder {
     public static {RequestName} getDefault() {
         {RequestName} request = new PodamFactoryImpl()
                 .manufacturePojo({RequestName}.class);
-        
+
         // Override specific fields if needed
         // request.setFieldName(value);
-        
+
         return request;
     }
 
@@ -305,71 +211,46 @@ public final class {Module}RequestBuilder {
                 .build();
     }
 }
-```
+Action: 1. Create file in src/main/java/com/rebelfoods/eatsure/builders/ 2. Implement at least getDefault() method 3. Add 2-3 custom data methods based on use case
 
-**Action**:
-1. Create file in `src/main/java/com/rebelfoods/eatsure/builders/`
-2. Implement at least `getDefault()` method
-3. Add 2-3 custom data methods based on use case
+STEP 7: Create API Class
+File: src/main/java/com/rebelfoods/eatsure/api/{module}/{Module}API.java
 
----
+Rules: 1. Class name: {Module}API in PascalCase (e.g., OrderAPI, GrnAPI) 2. Make class final 3. Implement builder pattern for authentication: - Private constructor accepting UserType - Static factory method useAs(UserType userType) - Private field userType 4. Method types: - Static methods: For non-authenticated endpoints - Instance methods: For authenticated endpoints 5. Always return Response object 6. Use SpecFactory for request specifications 7. Use ApiConfigFactory.getConfig() for endpoints
 
-### STEP 7: Create API Class
+Template - Static Method (No Auth):
 
-**File**: `src/main/java/com/rebelfoods/eatsure/api/{module}/{Module}API.java`
-
-**Rules:**
-1. Class name: `{Module}API` in PascalCase (e.g., `OrderAPI`, `GrnAPI`)
-2. Make class `final`
-3. Implement builder pattern for authentication:
-   - Private constructor accepting `UserType`
-   - Static factory method `useAs(UserType userType)`
-   - Private field `userType`
-4. Method types:
-   - **Static methods**: For non-authenticated endpoints
-   - **Instance methods**: For authenticated endpoints
-5. Always return `Response` object
-6. Use `SpecFactory` for request specifications
-7. Use `ApiConfigFactory.getConfig()` for endpoints
-
-**Template - Static Method (No Auth)**:
-```java
 public static Response {methodName}({RequestName} request) {
-    return given()
-            .spec(SpecFactory.get().build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .body(request)
-            .log().ifValidationFails()
-            .when()
-            .{httpMethod}(ApiConfigFactory.getConfig().{endpointMethod}())
-            .then()
-            .log().ifError()
-            .extract()
-            .response();
+return given()
+.spec(SpecFactory.get().build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.body(request)
+.log().ifValidationFails()
+.when()
+.{httpMethod}(ApiConfigFactory.getConfig().{endpointMethod}())
+.then()
+.log().ifError()
+.extract()
+.response();
 }
-```
+Template - Instance Method (With Auth):
 
-**Template - Instance Method (With Auth)**:
-```java
 public Response {methodName}({params}) {
-    return given()
-            .spec(SpecFactory.getSpecFor(this.userType).build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .body(request)
-            .log().ifValidationFails()
-            .when()
-            .{httpMethod}(ApiConfigFactory.getConfig().{endpointMethod}())
-            .then()
-            .log().ifError()
-            .extract()
-            .response();
+return given()
+.spec(SpecFactory.getSpecFor(this.userType).build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.body(request)
+.log().ifValidationFails()
+.when()
+.{httpMethod}(ApiConfigFactory.getConfig().{endpointMethod}())
+.then()
+.log().ifError()
+.extract()
+.response();
 }
-```
+Complete Example:
 
-**Complete Example**:
-
-```java
-package com.rebelfoods.eatsure.api.storefront;
+package com.rebelfoods.eatsure.api.storeFront;
 
 import static io.restassured.RestAssured.given;
 
@@ -407,42 +288,21 @@ public final class GetStoreDataAPI {
                 .response();
     }
 }
-```
+Decision Logic for Authentication:
 
-**Decision Logic for Authentication**:
-```
 IF cURL has 'token' or 'uid' headers:
-    → Use instance method with SpecFactory.getSpecFor(this.userType)
+→ Use instance method with SpecFactory.getSpecFor(this.userType)
 ELSE:
-    → Use static method with SpecFactory.get()
-```
+→ Use static method with SpecFactory.get()
+Action: 1. Create directory if needed: src/main/java/com/rebelfoods/eatsure/api/{module}/ 2. Create API class file 3. Implement builder pattern 4. Add method corresponding to cURL endpoint 5. Determine if authentication is needed based on headers
 
-**Action**:
-1. Create directory if needed: `src/main/java/com/rebelfoods/eatsure/api/{module}/`
-2. Create API class file
-3. Implement builder pattern
-4. Add method corresponding to cURL endpoint
-5. Determine if authentication is needed based on headers
+STEP 8: Create Custom Assertion Class
+File: src/test/java/com/rebelfoods/eatsure/asserts/{module}/Verify{Action}Response.java
 
----
+Rules: 1. Class name: Verify{Action}Response (e.g., VerifyCreateOrderResponse) 2. Extend VerifyResponse<YourClassName> 3. Private constructor accepting Response 4. Static factory method assertThat(Response response) 5. Each assertion method: - Returns this (fluent interface) - Uses @Step annotation with description - Uses softAssertions.assertThat() - Uses .describedAs() for field name
 
-### STEP 8: Create Custom Assertion Class
+Template:
 
-**File**: `src/test/java/com/rebelfoods/eatsure/asserts/{module}/Verify{Action}Response.java`
-
-**Rules:**
-1. Class name: `Verify{Action}Response` (e.g., `VerifyCreateOrderResponse`)
-2. Extend `VerifyResponse<YourClassName>`
-3. Private constructor accepting `Response`
-4. Static factory method `assertThat(Response response)`
-5. Each assertion method:
-   - Returns `this` (fluent interface)
-   - Uses `@Step` annotation with description
-   - Uses `softAssertions.assertThat()`
-   - Uses `.describedAs()` for field name
-
-**Template**:
-```java
 package com.rebelfoods.eatsure.asserts.{module};
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
@@ -486,20 +346,11 @@ public class Verify{Action}Response extends VerifyResponse<Verify{Action}Respons
         return this;
     }
 }
-```
+Common Assertion Methods to Include: 1. {resource}IsCreated() - For POST endpoints 2. {resource}IsUpdated() - For PUT endpoints 3. {resource}IsDeleted() - For DELETE endpoints 4. {fieldName}Is({Type} expected) - For specific field validation 5. errorMessageContains(String msg) - For negative tests 6. {fieldName}IsNotNull() - For existence checks
 
-**Common Assertion Methods to Include**:
-1. `{resource}IsCreated()` - For POST endpoints
-2. `{resource}IsUpdated()` - For PUT endpoints
-3. `{resource}IsDeleted()` - For DELETE endpoints
-4. `{fieldName}Is({Type} expected)` - For specific field validation
-5. `errorMessageContains(String msg)` - For negative tests
-6. `{fieldName}IsNotNull()` - For existence checks
+Example:
 
-**Example**:
-
-```java
-package com.rebelfoods.eatsure.asserts.storefront;
+package com.rebelfoods.eatsure.asserts.storeFront;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
 import io.qameta.allure.Step;
@@ -550,77 +401,60 @@ public class VerifyGetStoreDataResponse extends VerifyResponse<VerifyGetStoreDat
         return this;
     }
 }
-```
+Action: 1. Create directory if needed: src/test/java/com/rebelfoods/eatsure/asserts/{module}/ 2. Create assertion class 3. Implement at least 3-4 common assertion methods 4. Include error assertion for negative tests
 
-**Action**:
-1. Create directory if needed: `src/test/java/com/rebelfoods/eatsure/asserts/{module}/`
-2. Create assertion class
-3. Implement at least 3-4 common assertion methods
-4. Include error assertion for negative tests
+STEP 9: Create Test Data JSON (Optional - For Data-Driven Testing)
+File: src/test/resources/test-data/{environment}/{module}-data.json
 
----
+Rules: 1. Wrap data in an array under a key: "{module}Data" 2. Include scenario field for description 3. Include expectedStatus field 4. Include all request fields
 
-### STEP 9: Create Test Data JSON (Optional - For Data-Driven Testing)
+Template:
 
-**File**: `src/test/resources/test-data/{environment}/{module}-data.json`
-
-**Rules:**
-1. Wrap data in an array under a key: `"{module}Data"`
-2. Include `scenario` field for description
-3. Include `expectedStatus` field
-4. Include all request fields
-
-**Template**:
-```json
 {
-    "{module}Data": [
-        {
-            "scenario": "Valid {Resource}",
-            "field1": "value1",
-            "field2": "value2",
-            "expectedStatus": 200
-        },
-        {
-            "scenario": "Invalid {Field}",
-            "field1": "invalid_value",
-            "field2": "value2",
-            "expectedStatus": 400
-        }
-    ]
-}
-```
-
-**Example**:
-```json
+"{module}Data": [
 {
-    "orderData": [
-        {
-            "scenario": "Valid Order",
-            "customerId": "CUST001",
-            "paymentMethod": "CARD",
-            "totalAmount": 200.0,
-            "expectedStatus": 200
-        },
-        {
-            "scenario": "Invalid Customer ID",
-            "customerId": "",
-            "paymentMethod": "CARD",
-            "totalAmount": 200.0,
-            "expectedStatus": 400
-        },
-        {
-            "scenario": "Invalid Payment Method",
-            "customerId": "CUST001",
-            "paymentMethod": "INVALID",
-            "totalAmount": 200.0,
-            "expectedStatus": 400
-        }
-    ]
+"scenario": "Valid {Resource}",
+"field1": "value1",
+"field2": "value2",
+"expectedStatus": 200
+},
+{
+"scenario": "Invalid {Field}",
+"field1": "invalid_value",
+"field2": "value2",
+"expectedStatus": 400
 }
-```
+]
+}
+Example:
 
-**Wrapper POJO**:
-```java
+{
+"orderData": [
+{
+"scenario": "Valid Order",
+"customerId": "CUST001",
+"paymentMethod": "CARD",
+"totalAmount": 200.0,
+"expectedStatus": 200
+},
+{
+"scenario": "Invalid Customer ID",
+"customerId": "",
+"paymentMethod": "CARD",
+"totalAmount": 200.0,
+"expectedStatus": 400
+},
+{
+"scenario": "Invalid Payment Method",
+"customerId": "CUST001",
+"paymentMethod": "INVALID",
+"totalAmount": 200.0,
+"expectedStatus": 400
+}
+]
+}
+Wrapper POJO:
+
 package com.rebelfoods.spark.entities.{module};
 
 import lombok.AllArgsConstructor;
@@ -632,12 +466,10 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class {Module}DataWrapper {
-    private List<{Module}Data> {module}Data;
+private List<{Module}Data> {module}Data;
 }
-```
+Data POJO:
 
-**Data POJO**:
-```java
 package com.rebelfoods.spark.entities.{module};
 
 import lombok.AllArgsConstructor;
@@ -648,131 +480,103 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class {Module}Data {
-    private String scenario;
-    private String field1;
-    private String field2;
-    private Integer expectedStatus;
+private String scenario;
+private String field1;
+private String field2;
+private Integer expectedStatus;
 }
-```
+Action: 1. Create JSON file at src/test/resources/test-data/qa/{module}-data.json 2. Include 3-5 test scenarios (mix of positive and negative) 3. Create wrapper and data POJOs
 
-**Action**:
-1. Create JSON file at `src/test/resources/test-data/qa/{module}-data.json`
-2. Include 3-5 test scenarios (mix of positive and negative)
-3. Create wrapper and data POJOs
+STEP 10: Create Test Class
+File: src/test/java/com/rebelfoods/eatsure/tests/{module}/{Module}Tests.java
 
----
+Rules: 1. Class name: {Module}Tests (e.g., OrderTests) 2. Add class-level annotations: - @Feature("Module Name") - @Slf4j 3. Test method structure: - Name: test{Action}{Scenario} (e.g., testCreateOrderWithValidData) - Annotations: @Test, @Severity - Groups: Module-specific + category 4. Must include: - At least 1 positive test - At least 1 negative test - Optional: 1 data-driven test - Optional: 1 E2E test
 
-### STEP 10: Create Test Class
+Template - Positive Test:
 
-**File**: `src/test/java/com/rebelfoods/eatsure/tests/{module}/{Module}Tests.java`
-
-**Rules:**
-1. Class name: `{Module}Tests` (e.g., `OrderTests`)
-2. Add class-level annotations:
-   - `@Feature("Module Name")`
-   - `@Slf4j`
-3. Test method structure:
-   - Name: `test{Action}{Scenario}` (e.g., `testCreateOrderWithValidData`)
-   - Annotations: `@Test`, `@Severity`
-   - Groups: Module-specific + category
-4. Must include:
-   - At least 1 positive test
-   - At least 1 negative test
-   - Optional: 1 data-driven test
-   - Optional: 1 E2E test
-
-**Template - Positive Test**:
-```java
-@Test(groups = {"{Module}Regression", "Smoke"}, 
-      description = "Verify {action} with valid data")
+@Test(groups = {"{Module}Regression", "Smoke"},
+description = "Verify {action} with valid data")
 @Severity(SeverityLevel.CRITICAL)
 public void test{Action}WithValidData() {
-    log.info("=== Test: {Action} with Valid Data ===");
-    
+log.info("=== Test: {Action} with Valid Data ===");
+
     // Arrange
     {Request} request = {Module}RequestBuilder.getDefault();
-    
+
     // Act
     Response response = {Module}API.{method}(request);
-    
+
     // Assert
     Verify{Action}Response.assertThat(response)
             .statusCodeIs(200)
             .{resource}IsCreated()
             .messageIs("ok")
             .assertAll();
-    
+
     log.info("{Resource} created successfully");
 }
-```
+Template - Negative Test:
 
-**Template - Negative Test**:
-```java
-@Test(groups = {"{Module}Regression", "NegativeTests"}, 
-      description = "Verify {action} fails with invalid data")
+@Test(groups = {"{Module}Regression", "NegativeTests"},
+description = "Verify {action} fails with invalid data")
 @Severity(SeverityLevel.NORMAL)
 public void test{Action}WithInvalidData() {
-    log.info("=== Test: {Action} with Invalid Data (Negative) ===");
-    
+log.info("=== Test: {Action} with Invalid Data (Negative) ===");
+
     // Arrange
     {Request} request = {Module}RequestBuilder.getWithInvalidData();
-    
+
     // Act
     Response response = {Module}API.{method}(request);
-    
+
     // Assert
     Verify{Action}Response.assertThat(response)
             .statusCodeIs(400)
             .errorMessageContains("invalid")
             .assertAll();
-    
+
     log.info("Validation failed as expected");
 }
-```
+Template - Data-Driven Test:
 
-**Template - Data-Driven Test**:
-```java
 @DataProvider(name = "{module}DataProvider")
 public Object[][] get{Module}Data() {
-    String environment = ConfigFactory.getConfig().environment();
-    String filePath = String.format("test-data/%s/{module}-data.json", environment);
-    {Module}DataWrapper wrapper = JsonDataReader.readJsonFile(filePath, {Module}DataWrapper.class);
-    return wrapper.get{Module}Data().stream()
-            .map(data -> new Object[]{data})
-            .toArray(Object[][]::new);
+String environment = ConfigFactory.getConfig().environment();
+String filePath = String.format("test-data/%s/{module}-data.json", environment);
+{Module}DataWrapper wrapper = JsonDataReader.readJsonFile(filePath, {Module}DataWrapper.class);
+return wrapper.get{Module}Data().stream()
+.map(data -> new Object[]{data})
+.toArray(Object[][]::new);
 }
 
-@Test(dataProvider = "{module}DataProvider", 
-      groups = {"{Module}Regression", "DataDriven"},
-      description = "Verify {action} with multiple scenarios")
+@Test(dataProvider = "{module}DataProvider",
+groups = {"{Module}Regression", "DataDriven"},
+description = "Verify {action} with multiple scenarios")
 @Severity(SeverityLevel.CRITICAL)
 public void test{Action}WithDataProvider({Module}Data data) {
-    log.info("=== Test: {} ===", data.getScenario());
-    
+log.info("=== Test: {} ===", data.getScenario());
+
     // Arrange
     {Request} request = {Module}RequestBuilder.getWithCustomData(data.getField1(), data.getField2());
-    
+
     // Act
     Response response = {Module}API.{method}(request);
-    
+
     // Assert
     Verify{Action}Response.assertThat(response)
             .statusCodeIs(data.getExpectedStatus())
             .assertAll();
-    
+
     log.info("Scenario '{}' completed", data.getScenario());
 }
-```
+Complete Example:
 
-**Complete Example**:
-
-```java
 package com.rebelfoods.eatsure.tests.storeFront;
 
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
-import com.rebelfoods.eatsure.api.storefront.GetStoreDataAPI;
-import com.rebelfoods.eatsure.asserts.storefront.VerifyGetStoreDataResponse;
+import com.rebelfoods.eatsure.api.storeFront.GetStoreDataAPI;
+import com.rebelfoods.eatsure.asserts.storeFront.VerifyGetStoreDataResponse;
 import com.rebelfoods.eatsure.constants.FrameworkConstants.CLIENT_OS;
 import com.rebelfoods.eatsure.builders.StoreRequestBuilder;
 import com.rebelfoods.eatsure.config.factory.ConfigFactory;
@@ -790,8 +594,8 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class GetStoreDataTests {
 
-    @Test(groups = {"storeFrontRegression", "Smoke"},
-            description = "Verify get store data with valid coordinates")
+    @Test(groups = {"storeFrontRegression", "Smoke"}, 
+          description = "Verify get store data with valid coordinates")
     @Severity(SeverityLevel.CRITICAL)
     public void testGetStoreDataWithValidCoordinates() {
         log.info("=== Test: Get Store Data with Valid Coordinates ===");
@@ -809,8 +613,8 @@ public class GetStoreDataTests {
         log.info("Store data retrieved successfully");
     }
 
-    @Test(groups = {"storeFrontRegression", "NegativeTests"},
-            description = "Verify get store data fails with invalid coordinates")
+    @Test(groups = {"storeFrontRegression", "NegativeTests"}, 
+          description = "Verify get store data fails with invalid coordinates")
     @Severity(SeverityLevel.NORMAL)
     public void testGetStoreDataWithInvalidCoordinates() {
         log.info("=== Test: Get Store Data with Invalid Coordinates (Negative) ===");
@@ -827,8 +631,8 @@ public class GetStoreDataTests {
         log.info("Store data retrieval failed as expected");
     }
 
-    @Test(groups = {"storeFrontRegression", "NegativeTests"},
-            description = "Verify get store data fails with missing coordinates")
+    @Test(groups = {"storeFrontRegression", "NegativeTests"}, 
+          description = "Verify get store data fails with missing coordinates")
     @Severity(SeverityLevel.NORMAL)
     public void testGetStoreDataWithMissingCoordinates() {
         log.info("=== Test: Get Store Data with Missing Coordinates (Negative) ===");
@@ -855,9 +659,9 @@ public class GetStoreDataTests {
                 .toArray(Object[][]::new);
     }
 
-    @Test(dataProvider = "storeDataProvider",
-            groups = {"storeFrontRegression", "DataDriven"},
-            description = "Verify get store data with multiple scenarios")
+    @Test(dataProvider = "storeDataProvider", 
+          groups = {"storeFrontRegression", "DataDriven"},
+          description = "Verify get store data with multiple scenarios")
     @Severity(SeverityLevel.CRITICAL)
     public void testGetStoreDataWithDataProvider(StoreData data) {
         log.info("=== Test: {} ===", data.getScenario());
@@ -875,129 +679,94 @@ public class GetStoreDataTests {
         log.info("Scenario '{}' completed", data.getScenario());
     }
 }
-```
+Test Groups to Use: - {Module}Regression - Module-specific regression - Smoke - Quick smoke tests - NegativeTests - Error handling tests - DataDriven - Data provider tests - E2E - End-to-end workflows
 
-**Test Groups to Use**:
-- `{Module}Regression` - Module-specific regression
-- `Smoke` - Quick smoke tests
-- `NegativeTests` - Error handling tests
-- `DataDriven` - Data provider tests
-- `E2E` - End-to-end workflows
+Severity Levels: - BLOCKER - Critical functionality, blocks entire system - CRITICAL - Main functionality - NORMAL - Normal features - MINOR - Minor features - TRIVIAL - UI/cosmetic issues
 
-**Severity Levels**:
-- `BLOCKER` - Critical functionality, blocks entire system
-- `CRITICAL` - Main functionality
-- `NORMAL` - Normal features
-- `MINOR` - Minor features
-- `TRIVIAL` - UI/cosmetic issues
+Action: 1. Create directory: src/test/java/com/rebelfoods/eatsure/tests/{module}/ 2. Create test class 3. Implement at least 3 tests: 1 positive, 1 negative, 1 data-driven 4. Use appropriate groups and severity
 
-**Action**:
-1. Create directory: `src/test/java/com/rebelfoods/eatsure/tests/{module}/`
-2. Create test class
-3. Implement at least 3 tests: 1 positive, 1 negative, 1 data-driven
-4. Use appropriate groups and severity
-
----
-
-## Complete Implementation Checklist
-
+Complete Implementation Checklist
 When given a cURL command, execute these steps in order:
 
-- [ ] **STEP 1**: Parse cURL and extract all components
-- [ ] **STEP 2**: Determine module name from endpoint
-- [ ] **STEP 3**: Add endpoint to `api.properties`
-- [ ] **STEP 4**: Update `ApiConfig.java` with new method
-- [ ] **STEP 5**: Create request entity POJO(s) with all annotations
-- [ ] **STEP 6**: Create request builder with multiple factory methods
-- [ ] **STEP 7**: Create API class with appropriate authentication
-- [ ] **STEP 8**: Create custom assertion class with 3-5 methods
-- [ ] **STEP 9**: Create test data JSON (optional but recommended)
-- [ ] **STEP 10**: Create test class with minimum 3 tests
-
----
-
-## Example: Complete Flow from cURL to Tests
-
-### Input cURL:
-```bash
+STEP 1: Parse cURL and extract all components
+STEP 2: Determine module name from endpoint
+STEP 3: Add endpoint to api.properties
+STEP 4: Update ApiConfig.java with new method
+STEP 5: Create request entity POJO(s) with all annotations
+STEP 6: Create request builder with multiple factory methods
+STEP 7: Create API class with appropriate authentication
+STEP 8: Create custom assertion class with 3-5 methods
+STEP 9: Create test data JSON (optional but recommended)
+STEP 10: Create test class with minimum 3 tests
+Example: Complete Flow from cURL to Tests
+Input cURL:
 curl --location 'https://eatsure.qa.faasos.io/storefront/get_store_data' \
 --header 'Content-Type: application/json' \
 --header 'client_os: eatsure_android' \
 --data '{
-    "lat": "12.9716",
-    "long": "77.5946"
+"lat": "12.9716",
+"long": "77.5946"
 }'
-```
+Expected Output Structure:
+1. api.properties:
 
-### Expected Output Structure:
-
-**1. `api.properties`**:
-```properties
 create_shipment=/create_shipment
-```
+2. ApiConfig.java:
 
-**2. `ApiConfig.java`**:
-```java
 @Key("create_shipment")
 String createShipment();
-```
+3. CreateShipmentRequest.java:
 
-**3. `CreateShipmentRequest.java`**:
-```java
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder(setterPrefix = "set")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class CreateShipmentRequest {
-    @PodamStringValue(strValue = "ORD123")
-    @JsonProperty("order_id")
-    private String orderId;
-    
+@PodamStringValue(strValue = "ORD123")
+@JsonProperty("order_id")
+private String orderId;
+
     @PodamStringValue(strValue = "BlueDart")
     @JsonProperty("carrier")
     private String carrier;
-    
+
     @PodamStringValue(strValue = "BD123456")
     @JsonProperty("tracking_number")
     private String trackingNumber;
-    
+
     @PodamStringValue(strValue = "2026-01-20")
     @JsonProperty("estimated_delivery")
     private String estimatedDelivery;
 }
-```
+4. ShipmentRequestBuilder.java:
 
-**4. `ShipmentRequestBuilder.java`**:
-```java
 public final class ShipmentRequestBuilder {
-    private ShipmentRequestBuilder() {}
-    
+private ShipmentRequestBuilder() {}
+
     public static CreateShipmentRequest getDefault() {
         return new PodamFactoryImpl().manufacturePojo(CreateShipmentRequest.class);
     }
-    
+
     public static CreateShipmentRequest getWithInvalidOrderId() {
         CreateShipmentRequest request = getDefault();
         request.setOrderId("");
         return request;
     }
 }
-```
+5. ShipmentAPI.java:
 
-**5. `ShipmentAPI.java`**:
-```java
 public final class ShipmentAPI {
-    private final UserType userType;
-    
+private final UserType userType;
+
     private ShipmentAPI(UserType userType) {
         this.userType = userType;
     }
-    
+
     public static ShipmentAPI useAs(UserType userType) {
         return new ShipmentAPI(userType);
     }
-    
+
     public Response createShipment(CreateShipmentRequest request) {
         return given()
                 .spec(SpecFactory.getSpecFor(this.userType).build())
@@ -1012,19 +781,17 @@ public final class ShipmentAPI {
                 .response();
     }
 }
-```
+6. VerifyCreateShipmentResponse.java:
 
-**6. `VerifyCreateShipmentResponse.java`**:
-```java
 public class VerifyCreateShipmentResponse extends VerifyResponse<VerifyCreateShipmentResponse> {
-    private VerifyCreateShipmentResponse(Response response) {
-        super(VerifyCreateShipmentResponse.class, response);
-    }
-    
+private VerifyCreateShipmentResponse(Response response) {
+super(VerifyCreateShipmentResponse.class, response);
+}
+
     public static VerifyCreateShipmentResponse assertThat(Response response) {
         return new VerifyCreateShipmentResponse(response);
     }
-    
+
     @Step("Shipment is created")
     public VerifyCreateShipmentResponse shipmentIsCreated() {
         softAssertions.assertThat(response.jsonPath().getString("data.shipment_id"))
@@ -1032,209 +799,162 @@ public class VerifyCreateShipmentResponse extends VerifyResponse<VerifyCreateShi
         return this;
     }
 }
-```
+7. ShipmentTests.java:
 
-**7. `ShipmentTests.java`**:
-```java
 @Feature("Shipment Management")
 @Slf4j
 public class ShipmentTests {
-    
+
     @Test(groups = {"ShipmentRegression", "Smoke"})
     @Severity(SeverityLevel.CRITICAL)
     public void testCreateShipmentWithValidData() {
         CreateShipmentRequest request = ShipmentRequestBuilder.getDefault();
         Response response = ShipmentAPI.useAs(UserType.STOREMANAGER).createShipment(request);
-        
+
         VerifyCreateShipmentResponse.assertThat(response)
                 .statusCodeIs(200)
                 .shipmentIsCreated()
                 .assertAll();
     }
-    
+
     @Test(groups = {"ShipmentRegression", "NegativeTests"})
     @Severity(SeverityLevel.NORMAL)
     public void testCreateShipmentWithInvalidOrderId() {
         CreateShipmentRequest request = ShipmentRequestBuilder.getWithInvalidOrderId();
         Response response = ShipmentAPI.useAs(UserType.STOREMANAGER).createShipment(request);
-        
+
         VerifyCreateShipmentResponse.assertThat(response)
                 .statusCodeIs(400)
                 .assertAll();
     }
 }
-```
+Special Cases Handling
+Case 1: Path Parameters in URL
+cURL: curl 'https://spark.qa.faasos.io/v2/order/ORD123'
 
----
+api.properties:
 
-## Special Cases Handling
-
-### Case 1: Path Parameters in URL
-**cURL**: `curl 'https://spark.qa.faasos.io/v2/order/ORD123'`
-
-**api.properties**:
-```properties
 get_order=/order/{id}
-```
+API Method:
 
-**API Method**:
-```java
 public Response getOrder(String orderId) {
-    return given()
-            .spec(SpecFactory.getSpecFor(this.userType).build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .pathParam("id", orderId)  // Add this
-            .when()
-            .get(ApiConfigFactory.getConfig().getOrder())
-            // ...
+return given()
+.spec(SpecFactory.getSpecFor(this.userType).build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.pathParam("id", orderId)  // Add this
+.when()
+.get(ApiConfigFactory.getConfig().getOrder())
+// ...
 }
-```
+Case 2: Query Parameters
+cURL: curl 'https://spark.qa.faasos.io/v2/orders?page=1&limit=10'
 
-### Case 2: Query Parameters
-**cURL**: `curl 'https://spark.qa.faasos.io/v2/orders?page=1&limit=10'`
+API Method:
 
-**API Method**:
-```java
 public Response listOrders(int page, int limit) {
-    return given()
-            .spec(SpecFactory.getSpecFor(this.userType).build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .queryParam("page", page)
-            .queryParam("limit", limit)
-            .when()
-            .get(ApiConfigFactory.getConfig().listOrders())
-            // ...
+return given()
+.spec(SpecFactory.getSpecFor(this.userType).build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.queryParam("page", page)
+.queryParam("limit", limit)
+.when()
+.get(ApiConfigFactory.getConfig().listOrders())
+// ...
 }
-```
+Case 3: File Upload (Multipart)
+cURL:
 
-### Case 3: File Upload (Multipart)
-**cURL**:
-```bash
 curl --location 'https://spark.qa.faasos.io/v2/upload_document' \
 --header 'token: xyz' \
 --form 'file=@"/path/to/file.pdf"' \
 --form 'tag_name="invoice"'
-```
+API Method:
 
-**API Method**:
-```java
 public Response uploadDocument(String filePath, String tagName) {
-    File file = new File(filePath);
-    return given()
-            .spec(SpecFactory.getSpecFor(this.userType).build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .contentType("multipart/form-data")
-            .multiPart("file", file, "application/pdf")
-            .multiPart("tag_name", tagName)
-            .when()
-            .post(ApiConfigFactory.getConfig().uploadDocument())
-            // ...
+File file = new File(filePath);
+return given()
+.spec(SpecFactory.getSpecFor(this.userType).build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.contentType("multipart/form-data")
+.multiPart("file", file, "application/pdf")
+.multiPart("tag_name", tagName)
+.when()
+.post(ApiConfigFactory.getConfig().uploadDocument())
+// ...
 }
-```
+Case 4: Custom Headers
+cURL:
 
-### Case 4: Custom Headers
-**cURL**:
-```bash
 curl 'https://spark.qa.faasos.io/v2/orders' \
 --header 'token: xyz' \
 --header 'country_code: IND' \
 --header 'referer: https://spark.qa.faasos.io/orders'
-```
+API Method:
 
-**API Method**:
-```java
 public Response getOrders(String countryCode, String referer) {
-    return given()
-            .spec(SpecFactory.getSpecFor(this.userType).build())
-            .basePath(ApiConfigFactory.getConfig().v2())
-            .header("country_code", countryCode)
-            .header("referer", referer)
-            .when()
-            .get(ApiConfigFactory.getConfig().getOrders())
-            // ...
+return given()
+.spec(SpecFactory.getSpecFor(this.userType).build())
+.basePath(ApiConfigFactory.getConfig().v2())
+.header("country_code", countryCode)
+.header("referer", referer)
+.when()
+.get(ApiConfigFactory.getConfig().getOrders())
+// ...
 }
-```
+Case 5: Different HTTP Methods
+GET: .when().get(endpoint) POST: .when().post(endpoint) PUT: .when().put(endpoint) DELETE: .when().delete(endpoint) PATCH: .when().patch(endpoint)
 
-### Case 5: Different HTTP Methods
-
-**GET**: `.when().get(endpoint)`
-**POST**: `.when().post(endpoint)`
-**PUT**: `.when().put(endpoint)`
-**DELETE**: `.when().delete(endpoint)`
-**PATCH**: `.when().patch(endpoint)`
-
----
-
-## Naming Conventions Summary
-
-| Element | Convention | Example |
-|---------|-----------|---------|
-| Module Name | lowercase singular | `order`, `grn`, `shipment` |
-| Property Key | lowercase_underscore | `create_order`, `get_order_details` |
-| Config Method | camelCase | `createOrder()`, `getOrderDetails()` |
-| Request Class | PascalCase + Request | `CreateOrderRequest` |
-| Builder Class | PascalCase + RequestBuilder | `OrderRequestBuilder` |
-| API Class | PascalCase + API | `OrderAPI` |
-| Assertion Class | Verify + PascalCase + Response | `VerifyCreateOrderResponse` |
-| Test Class | PascalCase + Tests | `OrderTests` |
-| Test Method | test + Action + Scenario | `testCreateOrderWithValidData` |
-| JSON Field | lowercase_underscore | `customer_id`, `order_items` |
-| Java Field | camelCase | `customerId`, `orderItems` |
-
----
-
-## Validation Checklist
-
+Naming Conventions Summary
+Element	Convention	Example
+Module Name	lowercase singular	order, grn, shipment
+Property Key	lowercase_underscore	create_order, get_order_details
+Config Method	camelCase	createOrder(), getOrderDetails()
+Request Class	PascalCase + Request	CreateOrderRequest
+Builder Class	PascalCase + RequestBuilder	OrderRequestBuilder
+API Class	PascalCase + API	OrderAPI
+Assertion Class	Verify + PascalCase + Response	VerifyCreateOrderResponse
+Test Class	PascalCase + Tests	OrderTests
+Test Method	test + Action + Scenario	testCreateOrderWithValidData
+JSON Field	lowercase_underscore	customer_id, order_items
+Java Field	camelCase	customerId, orderItems
+Validation Checklist
 Before completing implementation, verify:
 
-- [ ] All imports are present and correct
-- [ ] Package names follow convention: `com.rebelfoods.spark.{layer}.{module}`
-- [ ] Lombok annotations are present on POJOs
-- [ ] Builder pattern uses `setterPrefix = "set"`
-- [ ] JSON field names match cURL payload
-- [ ] API methods return `Response` type
-- [ ] Authentication logic is correct (static vs instance)
-- [ ] Test classes have `@Feature` and `@Slf4j`
-- [ ] Test methods have `@Test`, groups, description, and `@Severity`
-- [ ] Assertions call `.assertAll()` at the end
-- [ ] Logging statements are present in tests
-- [ ] At least 1 positive and 1 negative test exists
-
----
-
-## Common Errors to Avoid
-
-1. **Missing `.assertAll()`**: Always call at the end of assertion chain
-2. **Wrong authentication type**: Check cURL headers for token/uid
-3. **Hardcoded values**: Use config files and builders
-4. **Missing package statement**: Always include correct package
-5. **Wrong import statements**: Ensure all imports are correct
-6. **Not using builder pattern**: Always use `Builder.getDefault()`
-7. **Missing Lombok annotations**: Required for all POJOs
-8. **Wrong test groups**: Use module-specific groups
-9. **No logging**: Add log statements in tests
-10. **Incomplete assertions**: Validate all critical fields
-
----
-
-## Final Notes for Agentic IDEs
-
-1. **Always follow the sequence**: Steps 1-10 in order
-2. **Never skip annotations**: They are critical for framework functionality
-3. **Maintain consistency**: Follow existing patterns in codebase
-4. **Generate complete files**: Don't leave placeholders or TODOs
-5. **Validate JSON syntax**: Ensure valid JSON in test data files
-6. **Check existing code**: Avoid duplicating existing endpoints/tests
-7. **Use appropriate imports**: Import only what's needed
-8. **Follow Java conventions**: Proper indentation, bracing, naming
-9. **Test immediately**: After generation, tests should be runnable
-10. **Document edge cases**: Add comments for complex logic only
-
----
-
-## Quick Command Reference
-
-```bash
+All imports are present and correct
+Package names follow convention: com.rebelfoods.spark.{layer}.{module}
+Lombok annotations are present on POJOs
+Builder pattern uses setterPrefix = "set"
+JSON field names match cURL payload
+API methods return Response type
+Authentication logic is correct (static vs instance)
+Test classes have @Feature and @Slf4j
+Test methods have @Test, groups, description, and @Severity
+Assertions call .assertAll() at the end
+Logging statements are present in tests
+At least 1 positive and 1 negative test exists
+Common Errors to Avoid
+Missing .assertAll(): Always call at the end of assertion chain
+Wrong authentication type: Check cURL headers for token/uid
+Hardcoded values: Use config files and builders
+Missing package statement: Always include correct package
+Wrong import statements: Ensure all imports are correct
+Not using builder pattern: Always use Builder.getDefault()
+Missing Lombok annotations: Required for all POJOs
+Wrong test groups: Use module-specific groups
+No logging: Add log statements in tests
+Incomplete assertions: Validate all critical fields
+Final Notes for Agentic IDEs
+Always follow the sequence: Steps 1-10 in order
+Never skip annotations: They are critical for framework functionality
+Maintain consistency: Follow existing patterns in codebase
+Generate complete files: Don't leave placeholders or TODOs
+Validate JSON syntax: Ensure valid JSON in test data files
+Check existing code: Avoid duplicating existing endpoints/tests
+Use appropriate imports: Import only what's needed
+Follow Java conventions: Proper indentation, bracing, naming
+Test immediately: After generation, tests should be runnable
+Document edge cases: Add comments for complex logic only
+Quick Command Reference
 # Run generated tests
 mvn clean test -Dtest={Module}Tests
 
@@ -1249,8 +969,4 @@ mvn clean test -Denvironment=staging
 
 # Run with groups
 mvn clean test -Dgroups={Module}Regression
-```
-
----
-
-**This guide ensures consistent, high-quality API test generation from cURL commands. Follow each step precisely for best results.**
+This guide ensures consistent, high-quality API test generation from cURL commands. Follow each step precisely for best results.
