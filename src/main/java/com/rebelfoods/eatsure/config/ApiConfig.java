@@ -72,7 +72,6 @@ public interface ApiConfig extends Config {
     @Key("v3_loyalty")
     String v3_loyalty();
 
-
     @Key("GET_ALL_ADDRESSES")
     String getAllAddresses();
 

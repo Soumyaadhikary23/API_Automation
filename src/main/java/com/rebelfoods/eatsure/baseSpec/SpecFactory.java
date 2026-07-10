@@ -39,6 +39,4 @@ public class SpecFactory {
                 .setBaseUri(StagingConfigFactory.getConfig().thanosBaseUrl());
     }
 
-
-
 }
