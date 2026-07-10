@@ -5,10 +5,11 @@ import com.rebelfoods.eatsure.baseSpec.SpecFactory;
 import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 import io.restassured.response.Response;
 import static io.restassured.RestAssured.given;
-public final class GetloyaltyV3API {
-    private GetloyaltyV3API() {
+public final class GetV3LoyaltyAPI {
 
+    private GetV3LoyaltyAPI() {
     }
+    
     public static Response get(String Store_id,String ClientOs) {
         return given(SpecFactory.getForThanos().build())
                     .basePath(ApiConfigFactory.getConfig().v3_loyalty())
