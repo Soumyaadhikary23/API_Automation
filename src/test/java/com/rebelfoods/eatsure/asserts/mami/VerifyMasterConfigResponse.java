@@ -1,7 +1,6 @@
 package com.rebelfoods.eatsure.asserts.mami;
 
 import com.rebelfoods.eatsure.asserts.VerifyResponse;
-import com.rebelfoods.eatsure.asserts.customer.VerifyGetCustomerAllDetails;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 

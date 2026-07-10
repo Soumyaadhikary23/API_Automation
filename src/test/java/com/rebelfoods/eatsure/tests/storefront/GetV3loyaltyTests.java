@@ -1,6 +1,6 @@
 package com.rebelfoods.eatsure.tests.storefront;
 
-import com.rebelfoods.eatsure.api.storefront.GetV3LoyaltyAPI;
+import com.rebelfoods.eatsure.api.storefront.GetloyaltyV3API;
 import com.rebelfoods.eatsure.asserts.storefront.VerifyV3loyaltyDataResponse;
 import com.rebelfoods.eatsure.dataproviders.v3loyaltyDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.storefront.GetV3loyaltyTestData;
@@ -14,14 +14,14 @@ import org.testng.annotations.Test;
 @Feature("StoreFront - Get V3 loaylty api - API tests[v3/loyalty.json]")
     @Severity(SeverityLevel.CRITICAL)
     @Slf4j
-    public class GetV3LoyaltyTests {
+    public class GetV3loyaltyTests {
 
         @Test(groups = {"RegressionTest", "storefrontRegression", "V3loyaltyRegression"},
                 dataProvider = "mustHaveV3loyaltyData",
                 dataProviderClass = v3loyaltyDataProvider.class)
         public void positiveV3loyaltyTests(GetV3loyaltyTestData testData) throws Exception {
             log.info("=== Must-Have: {} ===", testData.getTestName());
-            Response response= GetV3LoyaltyAPI.get(
+            Response response= GetloyaltyV3API.get(
                     testData.getStoreId(),
                     testData.getClientOs());
             VerifyV3loyaltyDataResponse.assertThat(response)
@@ -39,7 +39,7 @@ import org.testng.annotations.Test;
         }
         @Test(groups = {"Negative"})
         public void blankLoyaltyCradDataTests() {
-            Response response = GetV3LoyaltyAPI.withoutLoyaltyCardDataParam(
+            Response response = GetloyaltyV3API.withoutLoyaltyCardDataParam(
                     "online",
                     "10629",
                     1,
@@ -53,7 +53,7 @@ import org.testng.annotations.Test;
 
         @Test(groups = {"Negative"})
         public void withoutModeParamTest() {
-            Response response = GetV3LoyaltyAPI.withoutModeParam(
+            Response response = GetloyaltyV3API.withoutModeParam(
                     true,
                     "10629",
                     1,
@@ -66,7 +66,7 @@ import org.testng.annotations.Test;
 
         @Test(groups = {"Negative"})
         public void withoutStoreIdParamTest() {
-            Response response = GetV3LoyaltyAPI.withoutStoreIdParam(
+            Response response = GetloyaltyV3API.withoutStoreIdParam(
                     true,
                     "online",
                     1,
@@ -78,7 +78,7 @@ import org.testng.annotations.Test;
 
         @Test(groups = {"Negative"})
         public void withoutLoyaltyPhaseFourParamTest() {
-            Response response = GetV3LoyaltyAPI.withoutLoyaltyPhaseFourParam(
+            Response response = GetloyaltyV3API.withoutLoyaltyPhaseFourParam(
                     true,
                     "online",
                     "10629",
@@ -90,7 +90,7 @@ import org.testng.annotations.Test;
 
         @Test(groups = {"Negative"})
         public void withoutClientOsParamTest() {
-            Response response = GetV3LoyaltyAPI.withoutClientOsParam(
+            Response response = GetloyaltyV3API.withoutClientOsParam(
                     true,
                     "online",
                     "10629",
@@ -105,5 +105,4 @@ import org.testng.annotations.Test;
 
 
     }
-
 
