@@ -69,7 +69,7 @@ public interface ApiConfig extends Config {
     @Key("GET_EATSURE_BRANDS_WITH_INFO")
     String getEatsureBrandsWithInfo();
 
-    @Key("v3_loyalty")
+    @Key("V3_LOYALTY")
     String v3_loyalty();
 
     @Key("GET_ALL_ADDRESSES")
