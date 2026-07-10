@@ -1,8 +1,8 @@
 package com.rebelfoods.eatsure.tests.storefront;
 
 import com.rebelfoods.eatsure.api.storefront.GetloyaltyV3API;
-import com.rebelfoods.eatsure.asserts.storefront.VerifyV3loyaltyDataResponse;
-import com.rebelfoods.eatsure.dataproviders.v3loyaltyDataProvider;
+import com.rebelfoods.eatsure.asserts.storefront.VerifyV3LoyaltyResponse;
+import com.rebelfoods.eatsure.dataproviders.GetV3LoyaltyDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.storefront.GetV3loyaltyTestData;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
@@ -11,22 +11,22 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
 
-@Feature("StoreFront - Get V3 loaylty api - API tests[v3/loyalty.json]")
+@Feature("StoreFront - Get V3 Loyalty - API tests[v3/loyalty.json]")
     @Severity(SeverityLevel.CRITICAL)
     @Slf4j
-    public class GetV3loyaltyTests {
+    public class GetV3LoyaltyTests {
 
         @Test(groups = {"RegressionTest", "storefrontRegression", "V3loyaltyRegression"},
                 dataProvider = "mustHaveV3loyaltyData",
-                dataProviderClass = v3loyaltyDataProvider.class)
+                dataProviderClass = GetV3LoyaltyDataProvider.class)
         public void positiveV3loyaltyTests(GetV3loyaltyTestData testData) throws Exception {
             log.info("=== Must-Have: {} ===", testData.getTestName());
             Response response= GetloyaltyV3API.get(
                     testData.getStoreId(),
                     testData.getClientOs());
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(testData.getExpectedStatusCode())
-                    .validateSchema()
+                    .matchesSchema("schemas/v3-loyalty-schema.json")
                     .validateErrorCode()
                     .validateLoyaltyCardDataExists()
                     .validateCardType("new_customer")
@@ -44,11 +44,10 @@ import org.testng.annotations.Test;
                     "10629",
                     1,
                     "eatsure_android");
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(400)
                     .validateMissingLoyaltyParamsError()
                     .assertAll();
-
         }
 
         @Test(groups = {"Negative"})
@@ -58,7 +57,7 @@ import org.testng.annotations.Test;
                     "10629",
                     1,
                     "eatsure_android");
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(400)
                     .validateMissingModeParamError()
                     .assertAll();
@@ -71,7 +70,7 @@ import org.testng.annotations.Test;
                     "online",
                     1,
                     "eatsure_android");
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(200)
                     .assertAll();
         }
@@ -83,7 +82,7 @@ import org.testng.annotations.Test;
                     "online",
                     "10629",
                     "eatsure_android");
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(200)
                     .assertAll();
         }
@@ -95,14 +94,10 @@ import org.testng.annotations.Test;
                     "online",
                     "10629",
                     1);
-            VerifyV3loyaltyDataResponse.assertThat(response)
+            VerifyV3LoyaltyResponse.assertThat(response)
                     .statusCodeIs(400)
                     .containsValue("platform_name is required!")
                     .assertAll();
         }
 
-
-
-
     }
-

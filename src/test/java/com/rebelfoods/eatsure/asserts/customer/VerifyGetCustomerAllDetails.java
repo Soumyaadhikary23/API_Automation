@@ -8,8 +8,6 @@ import io.restassured.response.Response;
 import java.util.List;
 import java.util.Map;
 
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
-
 public class VerifyGetCustomerAllDetails extends VerifyResponse<VerifyGetCustomerAllDetails> {
 
     public VerifyGetCustomerAllDetails(Response response) {
@@ -21,15 +19,6 @@ public class VerifyGetCustomerAllDetails extends VerifyResponse<VerifyGetCustome
         return new VerifyGetCustomerAllDetails(response);
     }
 
-
-
-    @Step("Validate response schema")
-    public VerifyGetCustomerAllDetails validateSchema() {
-        softAssertions.assertThat(response.then().body(matchesJsonSchemaInClasspath("schemas/customer-all-details.json")))
-                .describedAs("Schema validation")
-                .isNotNull();
-        return selfType;
-    }
      @Step("Validate code is: {expectedCode}")
     public VerifyGetCustomerAllDetails validateCode(Integer expectedCode) {
         Integer actualCode = response.jsonPath().getInt("code");

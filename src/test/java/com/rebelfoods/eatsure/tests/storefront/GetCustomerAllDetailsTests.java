@@ -10,7 +10,7 @@ import io.qameta.allure.SeverityLevel;
 import org.testng.annotations.Test;
 import io.restassured.response.Response;
 
-import com.rebelfoods.eatsure.api.storefront.GetCustomerAllDetailsApi;
+import com.rebelfoods.eatsure.api.storefront.GetCustomerAllDetailsAPI;
 import com.rebelfoods.eatsure.dataproviders.GetCustomerAllDetailsDataProvider;
 
 @Feature("StoreFront - Get Customer All Details - API tests[/v3/customer/get_customer_all_details.json]")
@@ -18,7 +18,6 @@ import com.rebelfoods.eatsure.dataproviders.GetCustomerAllDetailsDataProvider;
 @Test(groups = {"RegressionTest", "cartRegression"})
 @Slf4j
 public class GetCustomerAllDetailsTests {
-
 
     @Test(groups = {"RegressionTest", "storefrontRegression", "getCustomerAllDetailsRegression"},
             dataProvider = "mustHaveGetCustomerAllDetailsData",
@@ -28,14 +27,14 @@ public class GetCustomerAllDetailsTests {
 
         log.info("=== Must-Have: {} ===", testData.getTestName());
 
-        Response response = GetCustomerAllDetailsApi.getCustomerAllDetails(
+        Response response = GetCustomerAllDetailsAPI.getCustomerAllDetails(
                 testData.getAppVersion(),
                 testData.getDeviceId(),
                 testData.getClientOs());
 
         VerifyGetCustomerAllDetails.assertThat(response)
                 .statusCodeIs(testData.getExpectedStatusCode2())
-                .validateSchema()
+                .matchesSchema("schemas/get-customer-all-details-schema.json")
                 .validateCustomerId()
                 .validatePhoneNumber()
                 .validateCustomerName()
@@ -50,7 +49,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithInvalidToken() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -66,7 +65,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithBlankToken() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -80,7 +79,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithNullToken() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "eatsure_android",
@@ -94,7 +93,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithInvalidClientOs() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "windows",
@@ -110,7 +109,7 @@ public class GetCustomerAllDetailsTests {
     public void verifyGetCustomerDetailsWithBlankClientOs() {
 
         Response response =
-                GetCustomerAllDetailsApi.getCustomerAllDetailsWithCustomToken(
+                GetCustomerAllDetailsAPI.getCustomerAllDetailsWithCustomToken(
                         "12.0.0",
                         "f2857420-63ec-11f1-9185-b7696b17a0e0",
                         "",
@@ -119,9 +118,4 @@ public class GetCustomerAllDetailsTests {
         VerifyGetCustomerAllDetails.assertThat(response)
                 .statusCodeIs(401);
     }
-
-
-
 }
-
-

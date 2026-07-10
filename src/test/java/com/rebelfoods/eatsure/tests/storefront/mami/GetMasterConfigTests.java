@@ -2,8 +2,8 @@ package com.rebelfoods.eatsure.tests.storefront.mami;
 
 
 import com.rebelfoods.eatsure.api.mami.GetMasterConfigAPI;
-import com.rebelfoods.eatsure.asserts.mami.VerifyMasterConfigResponse;
-import com.rebelfoods.eatsure.dataproviders.MasterConfigDataProvider;
+import com.rebelfoods.eatsure.asserts.mami.VerifyGetMasterConfigResponse;
+import com.rebelfoods.eatsure.dataproviders.GetMasterConfigDataProvider;
 import com.rebelfoods.eatsure.pojo.testdata.mami.GetMasterConfigTestData;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Severity;
@@ -12,14 +12,14 @@ import io.restassured.response.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.testng.annotations.Test;
 
-@Feature("StoreFront - Get MaterConfig - API tests[v3/mami/get_master_config.json]")
+@Feature("StoreFront - Get Master Config - API tests[v3/mami/get_master_config.json]")
 @Severity(SeverityLevel.CRITICAL)
 @Test(groups = {"RegressionTest", "cartRegression"})
 @Slf4j
 public class GetMasterConfigTests {
     @Test(groups = {"RegressionTest", "storefrontRegression", "getMasterConfigRegression"},
             dataProvider = "mustHaveGetMasterConfigData",
-            dataProviderClass = MasterConfigDataProvider.class)
+            dataProviderClass = GetMasterConfigDataProvider.class)
 
     public void mustHaveGetMasterConfigData(GetMasterConfigTestData testData) {
         log.info("=== Must-Have: {} ===", testData.getTestName());
@@ -28,10 +28,10 @@ public class GetMasterConfigTests {
                 testData.getStoreId(),
                 testData.getAnakin());
 
-        VerifyMasterConfigResponse.assertThat(respons)
+        VerifyGetMasterConfigResponse.assertThat(respons)
                 .statusCodeIs(testData.getExpectedStatusCode())
                 .responseTimeIsLessThan(500)
-                .validateSchema()
+                .matchesSchema("schemas/get-master-config-schema.json")
                 .validateStatus()
         ;
         log.info("GetCustomerAllDetails status code: {}", respons.getStatusCode());
@@ -45,7 +45,7 @@ public class GetMasterConfigTests {
                 "eatsure_android",
                 "",
                 "eab8102088f011e894012940773d1c99");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(400)
                         .validateErrorMessage("Please send valid store_id and/or client_os");
 
@@ -59,7 +59,7 @@ public class GetMasterConfigTests {
                 "",
                 "134",
                 "eab8102088f011e894012940773d1c99");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(400)
                         .validateErrorMessage("Please send valid store_id and/or client_os");
 
@@ -73,7 +73,7 @@ public class GetMasterConfigTests {
                 "eatsure_android",
                 "134",
                 "");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(401)
                         .validateErrorMessage("Invalid/Missing token");
 
@@ -85,7 +85,7 @@ public class GetMasterConfigTests {
                 "eatsure_android",
                 "134",
                 "invalid_token");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(401)
                         .validateErrorMessage("Invalid/Missing token");
 
@@ -98,7 +98,7 @@ public class GetMasterConfigTests {
                 "134",
                 "eab8102088f011e894012940773d1c99",
                 "client_os");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(400)
                         .validateErrorMessage("Please send valid store_id and/or client_os");
 
@@ -111,7 +111,7 @@ public class GetMasterConfigTests {
                 "134",
                 "eab8102088f011e894012940773d1c99",
                 "store_id");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(400)
                         .validateErrorMessage("Please send valid store_id and/or client_os");
 
@@ -124,7 +124,7 @@ public class GetMasterConfigTests {
                 "134",
                 "eab8102088f011e894012940773d1c99",
                 "anakin");
-                VerifyMasterConfigResponse.assertThat(respons)
+                VerifyGetMasterConfigResponse.assertThat(respons)
                         .statusCodeIs(401)
                         .validateErrorMessage("Invalid/Missing token");
 

@@ -4,28 +4,18 @@ import com.rebelfoods.eatsure.asserts.VerifyResponse;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+public class VerifyGetMasterConfigResponse extends VerifyResponse<VerifyGetMasterConfigResponse> {
+    public VerifyGetMasterConfigResponse(Response response) {
 
-public class VerifyMasterConfigResponse extends VerifyResponse<VerifyMasterConfigResponse> {
-    public VerifyMasterConfigResponse(Response response) {
-
-        super(VerifyMasterConfigResponse.class, response);
+        super(VerifyGetMasterConfigResponse.class, response);
     }
 
-    public static VerifyMasterConfigResponse assertThat(Response response) {
-        return new VerifyMasterConfigResponse(response);
-    }
-
-    @Step("Validate response schema")
-    public VerifyMasterConfigResponse validateSchema() {
-        softAssertions.assertThat(response.then().body(matchesJsonSchemaInClasspath("schemas/get-master-config-schema.json")))
-                .describedAs("Schema validation")
-                .isNotNull();
-        return selfType;
+    public static VerifyGetMasterConfigResponse assertThat(Response response) {
+        return new VerifyGetMasterConfigResponse(response);
     }
 
     @Step("Validate code is: {expectedCode}")
-    public VerifyMasterConfigResponse validateCode(Integer expectedCode) {
+    public VerifyGetMasterConfigResponse validateCode(Integer expectedCode) {
         Integer actualCode = response.jsonPath().getInt("code");
         softAssertions.assertThat(actualCode)
                 .describedAs("code")
@@ -34,7 +24,7 @@ public class VerifyMasterConfigResponse extends VerifyResponse<VerifyMasterConfi
     }
 
     @Step("Validate customer status")
-    public VerifyMasterConfigResponse validateStatus() {
+    public VerifyGetMasterConfigResponse validateStatus() {
 
         String status = response.jsonPath().getString("status");
 
@@ -46,7 +36,7 @@ public class VerifyMasterConfigResponse extends VerifyResponse<VerifyMasterConfi
     }
 
     @Step("Validate error message")
-    public VerifyMasterConfigResponse validateErrorMessage(String expectedMessage) {
+    public VerifyGetMasterConfigResponse validateErrorMessage(String expectedMessage) {
 
         String actualMessage = response.jsonPath().getString("Message");
         if (actualMessage == null) {

@@ -12,7 +12,7 @@ import java.io.IOException;
 
 
 @Slf4j
-public class MasterConfigDataProvider {
+public class GetMasterConfigDataProvider {
 
     private static GetMasterConfigTestWrapper.GetMasterConfigTestDataWrapper loadMasterConfigTestdata() {
         String environment = ConfigFactory.getConfig().environment();

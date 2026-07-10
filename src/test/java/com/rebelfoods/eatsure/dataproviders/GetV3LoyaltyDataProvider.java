@@ -9,10 +9,8 @@ import org.testng.annotations.DataProvider;
 import java.io.File;
 import java.io.IOException;
 
-
-
 @Slf4j
-public class v3loyaltyDataProvider {
+public class GetV3LoyaltyDataProvider {
 
     private static GetV3LoyaltyTestWrapper.GetV3LoyaltyTestDataWrapper loadV3loyaltyTestData() {
         String environment = ConfigFactory.getConfig().environment();

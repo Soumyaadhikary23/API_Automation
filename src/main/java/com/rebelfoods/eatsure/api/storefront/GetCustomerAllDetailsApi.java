@@ -8,9 +8,9 @@ import com.rebelfoods.eatsure.config.factory.ApiConfigFactory;
 
 import io.restassured.response.Response;
 
-public final class GetCustomerAllDetailsApi {
+public final class GetCustomerAllDetailsAPI {
 
-    private GetCustomerAllDetailsApi() {
+    private GetCustomerAllDetailsAPI() {
     }
 
     public static Response getCustomerAllDetails(String appVersion, String deviceId, String clientOs) {
