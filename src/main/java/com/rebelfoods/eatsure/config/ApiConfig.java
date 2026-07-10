@@ -87,5 +87,12 @@ public interface ApiConfig extends Config {
 
     @Key("STOREFRONT")
     String storefront();
+
+    @Key("GET_Master_Config")
+    String getMasterConfig();
+
+    @Key("Get_Customer_details")
+    String getCustomerAllDetails();
+
 }
 
